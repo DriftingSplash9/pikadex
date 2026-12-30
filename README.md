@@ -8,7 +8,9 @@ It is a personal project for a small group of people. This repository is its cod
 
 ## Try it
 
-You need [Node.js](https://nodejs.org) 22 or newer and a current browser.
+**Online: [pikadex.tc-ventures.ca](https://pikadex.tc-ventures.ca)**. Press Start the demo; there is no account to make.
+
+To run it on your own computer, you need [Node.js](https://nodejs.org) 22 or newer and a current browser.
 
 ```sh
 git clone https://github.com/DriftingSplash9/pikadex.git
