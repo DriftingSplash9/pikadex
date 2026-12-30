@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="/see.js?v=933b8cc3b4"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>My account · Pikadex</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=24ad62ef41">
+<!-- v33 accounts.
+     Everyone: change your own passphrase. The admin also adds people, sets a new passphrase for someone, turns access off or on,
+     and sees a short summary of what each person has. Passphrases are typed here by the person who will use them; the server keeps
+     only a PBKDF2 hash, so nobody (the admin included) can read one back. -->
+<style>
+:root{--ink:#18304a;--muted:#4f5f73;--glass:rgba(255,255,255,.8);--line:rgba(24,48,74,.16);--field:#fff;--accent:#2457d6;--bad:#b4233c;--ok:#11744a;
+  --sky1:#bfe3f7;--sky2:#eef8f1;color-scheme:light}
+.dark{--ink:#e6edf7;--muted:#a9b8cc;--glass:rgba(16,24,40,.84);--line:rgba(255,255,255,.16);--field:#0b1322;--accent:#8db3ff;--bad:#ff8fa3;--ok:#5ee39a;
+  --sky1:#0b1424;--sky2:#14202f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:600 16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed;min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 60px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+h1{font:700 28px/1.1 Fredoka,Nunito,sans-serif;margin:0;flex:1}
+h2{font:700 20px/1.2 Fredoka,Nunito,sans-serif;margin:0 0 10px}
+.back{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:20px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+form{display:grid;gap:10px;max-width:420px}
+label{font-weight:700}
+input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:inherit;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 15px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.dark .btn.main{color:#0b1424}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}.dark .btn.danger{color:#0b1424}
+summary.btn{display:inline-block;list-style:none}summary.btn::-webkit-details-marker{display:none}summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:default}
+.hint{color:var(--muted);font-size:15px;margin:4px 0 0}
+.msg{min-height:1.5em;margin:6px 0 0;font-weight:700}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted)}
+td .row{display:flex;flex-wrap:wrap;gap:6px}
+.off{color:var(--muted)}
+.sum{margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.sum ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:600px){ .hide-s{display:none} td .row .btn{padding:8px 12px} }
+</style>
+<link rel="stylesheet" href="/glass.css?v=272103f734">
+<script src="/mydata.js?v=cdc8437e56" defer></script>
+<script src="/scrollkeep.js?v=be8606d0ed" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="back" href="/" aria-label="Back to the binder" title="Back to the binder">←</a><h1>My account</h1></header>
+  <section class="tile" aria-labelledby="h-me">
+    <h2 id="h-me">Signed in as <span id="myname"></span></h2>
+    <form id="fpass" autocomplete="off">
+      <input type="text" name="username" id="myuser" autocomplete="username" hidden>
+      <label for="cur">Current passphrase</label>
+      <input id="cur" type="password" autocomplete="current-password" required>
+      <label for="np1">New passphrase</label>
+      <input id="np1" type="password" autocomplete="new-password" minlength="12" required aria-describedby="np-hint">
+      <label for="np2">New passphrase again</label>
+      <input id="np2" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="hint" id="np-hint">At least 12 characters. A few words in a row are easy to remember and hard to guess. Other devices signed in as you will need the new one.</p>
+      <div><button class="btn main">Change my passphrase</button></div>
+      <p class="msg" id="mpass" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <section class="tile" aria-labelledby="h-dl">
+    <h2 id="h-dl">Download my data</h2>
+    <p>Get a copy of everything saved in your account, as one zip file: your cards and Want list as spreadsheets, your card photos, and everything else (sealed boxes, target prices, virtual cards, game money, trades and battles) in one data file.</p>
+    <div><button class="btn main" id="dl" type="button">Download my data</button></div>
+    <p class="msg" id="mdl" role="status" aria-live="polite"></p>
+    <p>To put a copy back, or bring in a list from another card app, go to <a href="/#import">Import cards</a>.</p>
+  </section>
+  <section class="tile" id="del" hidden aria-labelledby="h-del">
+    <h2 id="h-del">Delete my account</h2>
+    <p>This deletes your account and everything in it. It can't be undone.</p>
+    <details id="deld"><summary class="btn">Delete my account…</summary>
+      <p><b>What gets deleted:</b></p>
+      <ul><li>Your sign-in name and passphrase</li>
+        <li>Your cards, Want list, target prices and sealed boxes</li>
+        <li>Your card photos</li>
+        <li>Your virtual cards and game money</li>
+        <li>Your virtual trades and online battles. They also disappear from the other person's list. Cards you already traded stay with them.</li></ul>
+      <p><b>What stays for a while:</b> older backup copies of the site. Only the person who runs the site can open them.</p>
+      <p>To use the site again you would need a new invite. Download your data first if you want to keep a copy.</p>
+      <form id="fdel" autocomplete="off">
+        <label for="dname">Type your name, <span id="dwho"></span>, to confirm</label>
+        <input id="dname" required autocomplete="off" autocapitalize="off" spellcheck="false">
+        <label for="dpass">Your passphrase</label>
+        <input id="dpass" type="password" required autocomplete="current-password">
+        <div><button class="btn danger">Delete my account for good</button></div>
+        <p class="msg" id="mdel" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+  </section>
+  <section class="tile" id="admin" hidden aria-labelledby="h-people">
+    <h2 id="h-people">People</h2>
+    <p class="hint">Each person has their own binder, Want list, sealed boxes, Virtual Collections and game money (new people start at $0). Nobody but you can see anyone else's cards or values.</p>
+    <div id="people"><p class="hint">Loading…</p></div>
+    <p class="msg" id="mpeople" role="status" aria-live="polite"></p>
+  </section>
+  <section class="tile" id="inv" hidden aria-labelledby="h-inv">
+    <h2 id="h-inv">Invite codes</h2>
+    <p class="hint">Make a code and send it to the person. They open the link, pick their own name and passphrase, and they're in. Each code works once and stops working after 14 days. You see a code only once, when you make it.</p>
+    <form id="finv" autocomplete="off">
+      <label for="inote">Who it's for (only you see this)</label>
+      <input id="inote" maxlength="80" placeholder="For example: Robin">
+      <div><button class="btn main">Make an invite code</button></div>
+      <p class="msg" id="minv" role="status" aria-live="polite"></p>
+    </form>
+    <div id="newinv" hidden></div>
+    <div id="invites"></div>
+  </section>
+  <section class="tile" id="add" hidden aria-labelledby="h-add">
+    <h2 id="h-add">Add a person</h2>
+    <form id="fadd" autocomplete="off">
+      <label for="aname">Name</label>
+      <input id="aname" maxlength="24" required aria-describedby="aname-hint" autocapitalize="words" spellcheck="false">
+      <p class="hint" id="aname-hint">They sign in with this name (capitals don't matter). Letters and numbers, starting with a letter.</p>
+      <label for="ap1">Their passphrase</label>
+      <input id="ap1" type="password" autocomplete="new-password" minlength="12" required>
+      <label for="ap2">Their passphrase again</label>
+      <input id="ap2" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="hint">Let them type it, or pick it together. They can change it on this page after signing in.</p>
+      <div><button class="btn main">Add this person</button></div>
+      <p class="msg" id="madd" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ME = window.PPB_ME || {id: '', name: '', role: ''};
+const LSK = k => { const u = ME.id; return u && u !== 'owner' ? 'u.' + u + '.' + k : k; };
+const prefs = (() => { try { return JSON.parse(localStorage.getItem(LSK('ppb-prefs')) || '{}'); } catch { return {}; } })();
+document.documentElement.classList.toggle('dark', document.documentElement.dataset.theme === 'dark');
+$('#myname').textContent = ME.name || '…'; $('#myuser').value = ME.id;
+const say = (el, text, ok) => { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'bad'); };
+async function call(method, path, body){
+  const r = await fetch(path, {method, credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json', 'X-Req': '1'}, body: body ? JSON.stringify(body) : undefined});
+  if (r.status === 401){ location.href = '/'; throw new Error('signed out'); }
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) throw Object.assign(new Error(j.detail || j.error || 'http ' + r.status), {code: j.error});
+  return j;
+}
+$('#fpass').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('#mpass'), b = e.target.querySelector('button');
+  if ($('#np1').value !== $('#np2').value){ say(m, 'The two new passphrases are not the same.'); $('#np2').focus(); return; }
+  b.disabled = true;
+  try { await call('POST', '/api/me/pass', {current: $('#cur').value, next: $('#np1').value}); e.target.reset(); say(m, 'Done. Use the new passphrase from now on.', true); }
+  catch (x){ say(m, x.code === 'wrong_current' ? 'The current passphrase isn’t right.' : x.code === 'weak' ? 'Use at least 12 characters.' : 'Couldn’t change it just now. Try again.'); }
+  b.disabled = false;
+});
+if (ME.role !== 'admin') return;
+$('#admin').hidden = false; $('#add').hidden = false; $('#inv').hidden = false;
+let USERS = [], open = null, sums = {};
+const n = (c, k) => (c && c[k]) || 0;
+function draw(){
+  $('#people').innerHTML = `<table><thead><tr><th>Name</th><th class="hide-s">Has</th><th>Actions</th></tr></thead><tbody>${USERS.map(u => {
+    const off = u.role === 'off', you = u.id === ME.id, s = sums[u.id];
+    return `<tr><td><b>${esc(u.name)}</b>${you ? ' (you)' : ''}<br><span class="hint">${u.role === 'admin' ? 'Admin' : off ? 'Access off' : 'Member'}</span></td>
+      <td class="hide-s">${n(u.counts, 'owned')} sets · ${n(u.counts, 'buylist')} on Want list · ${n(u.counts, 'vbinder')} virtual sets</td>
+      <td><div class="row">
+        <button class="btn" data-sum="${esc(u.id)}" aria-expanded="${open === u.id}">${open === u.id ? 'Hide summary' : 'Summary'}</button>
+        ${you ? '' : `<button class="btn" data-pass="${esc(u.id)}">New passphrase</button>
+        <button class="btn" data-access="${esc(u.id)}" data-on="${off ? 1 : 0}">${off ? 'Turn access on' : 'Turn access off'}</button>`}
+      </div>${open === u.id ? (s ? `<div class="sum"><b>${s.cards} card${s.cards === 1 ? '' : 's'} in ${s.sets} set${s.sets === 1 ? '' : 's'}</b>
+        <ul><li>Want list: ${s.buylist} to get</li><li>Sealed: ${s.sealed}</li><li>Virtual Collections: ${s.vcards} cards</li>
+        <li>Game money: ${s.wallet == null ? 'not started' : '$' + (+s.wallet).toLocaleString('en-CA', {maximumFractionDigits: 2})}${s.opened != null ? ` · ${s.opened} packs opened` : ''}</li></ul></div>` : '<p class="hint">Loading…</p>') : ''}</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+async function load(){ try { USERS = (await call('GET', '/api/admin/users')).users; draw(); } catch (x){ $('#people').innerHTML = `<p class="msg bad">Couldn’t load the list (${esc(x.message)}).</p>`; } }
+$('#people').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const m = $('#mpeople');
+  if (b.dataset.sum){ const id = b.dataset.sum; open = open === id ? null : id; draw();
+    if (open && !sums[id]) { try { sums[id] = await call('GET', `/api/admin/users/${id}/summary`); } catch { sums[id] = null; say(m, 'Couldn’t load the summary.'); } draw(); }
+    const nb = document.querySelector(`[data-sum="${CSS.escape(id)}"]`); if (nb) nb.focus(); return; }
+  if (b.dataset.pass){ const u = USERS.find(x => x.id === b.dataset.pass);
+    const p1 = prompt(`New passphrase for ${u.name} (at least 12 characters). Let them type it if they're with you.`); if (p1 == null) return;
+    if (p1.length < 12){ say(m, 'Use at least 12 characters.'); return; }
+    const p2 = prompt('Type it once more'); if (p2 == null) return; if (p1 !== p2){ say(m, 'The two passphrases are not the same.'); return; }
+    try { await call('POST', `/api/admin/users/${u.id}/pass`, {pass: p1}); say(m, `${u.name} has a new passphrase. Devices signed in as ${u.name} will ask for it.`, true); } catch { say(m, 'Couldn’t change it just now.'); } return; }
+  if (b.dataset.access){ const u = USERS.find(x => x.id === b.dataset.access), on = b.dataset.on === '1';
+    if (!on && !confirm(`Turn off ${u.name}'s access? They'll be signed out. Their cards and game stay saved, and you can turn access back on.`)) return;
+    try { await call('POST', `/api/admin/users/${u.id}/access`, {on}); say(m, on ? `${u.name} can sign in again.` : `${u.name} can't sign in now.`, true); await load(); } catch { say(m, 'Couldn’t change that just now.'); } }
+});
+$('#fadd').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('#madd'), b = e.target.querySelector('button');
+  if ($('#ap1').value !== $('#ap2').value){ say(m, 'The two passphrases are not the same.'); $('#ap2').focus(); return; }
+  b.disabled = true;
+  try { const j = await call('POST', '/api/admin/users', {name: $('#aname').value, pass: $('#ap1').value});
+    e.target.reset(); say(m, `Added. ${j.name} signs in with the name “${j.name}” and that passphrase.`, true); await load(); }
+  catch (x){ say(m, x.message && x.code !== 'bad_json' ? x.message : 'Couldn’t add them just now.'); }
+  b.disabled = false;
+});
+load();
+// v33.3: invite codes
+const day = t => new Date(t).toLocaleDateString('en-CA', {month: 'short', day: 'numeric'});
+async function loadInv(){
+  try { const j = await call('GET', '/api/admin/invites'), now = Date.now();
+    $('#invites').innerHTML = j.invites.length ? `<table><thead><tr><th>For</th><th>Made</th><th>Status</th><th></th></tr></thead><tbody>${j.invites.map(v => {
+      const st = v.used_by ? `Used by ${esc(v.used_by)}, ${day(v.used_at)}` : v.expires < now ? 'Expired' : `Open until ${day(v.expires)}`;
+      return `<tr><td>${esc(v.note || '—')}</td><td>${day(v.created)}</td><td>${st}</td><td>${!v.used_by && v.expires >= now ? `<button class="btn" data-cancel="${esc(v.id)}">Cancel</button>` : ''}</td></tr>`; }).join('')}</tbody></table>` : '<p class="hint">No codes made yet.</p>';
+  } catch (x){ $('#invites').innerHTML = `<p class="msg bad">Couldn’t load the codes (${esc(x.message)}).</p>`; }
+}
+$('#finv').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('#minv'), b = e.target.querySelector('button'); b.disabled = true;
+  try { const j = await call('POST', '/api/admin/invites', {note: $('#inote').value}), link = location.origin + j.link;
+    $('#newinv').hidden = false;
+    $('#newinv').innerHTML = `<div class="sum"><p>Code <b style="font-size:18px;letter-spacing:1px">${esc(j.code)}</b>${j.note ? ' for ' + esc(j.note) : ''}. Send them this link (it has the code in it):</p>
+      <p><input id="invlink" readonly value="${esc(link)}" style="width:100%" aria-label="Invite link"></p>
+      <div class="row"><button class="btn" id="copyinv" type="button">Copy the link</button></div></div>`;
+    $('#copyinv').addEventListener('click', async () => { try { await navigator.clipboard.writeText(link); say(m, 'Link copied.', true); } catch { $('#invlink').select(); say(m, 'Select the link and copy it.', true); } });
+    e.target.reset(); say(m, 'Made. Write the code down now: it won’t be shown again.', true); await loadInv(); }
+  catch { say(m, 'Couldn’t make a code just now.'); }
+  b.disabled = false;
+});
+$('#invites').addEventListener('click', async e => {
+  const b = e.target.closest('[data-cancel]'); if (!b) return;
+  if (!confirm('Cancel this code? Nobody will be able to use it.')) return;
+  try { await call('DELETE', '/api/admin/invites/' + b.dataset.cancel); say($('#minv'), 'Code cancelled.', true); await loadInv(); } catch { say($('#minv'), 'Couldn’t cancel it just now.'); }
+});
+loadInv();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+// The demo as a static site: no server code, no database. npm run demo:build, then npx wrangler deploy --config wrangler.demo.jsonc
+{
+  "name": "pikadex-demo",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" }
+}

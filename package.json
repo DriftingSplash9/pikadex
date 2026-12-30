@@ -1,0 +1,13 @@
+{
+  "name": "pikadex",
+  "private": true,
+  "description": "A trading-card collection tracker with a pack-opening game and a full card battle mode. Cloudflare Workers + D1, vanilla JS.",
+  "license": "MIT",
+  "scripts": {
+    "demo": "node demo/build.mjs && node demo/serve.mjs",
+    "demo:build": "node demo/build.mjs",
+    "test": "node tools/test/gate.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "esbuild": "^0.25.0", "sql.js": "^1.13.0", "wrangler": "^4" }
+}

@@ -1,0 +1,27 @@
+// v95: the Sealed page's opened log and the shelf prices (pages/core.js), run without a browser: node tools/test/sealed-check.mjs
+import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import { fileURLToPath } from 'node:url';
+const src = fs.readFileSync(path.join(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'), 'pages/core.js'), 'utf8').replace(/\r\n/g, '\n');
+const a = src.indexOf('const SHELF = {'), b = src.indexOf('function renderSealed(){');
+let bad = 0; const ok = (c, m) => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m); };
+ok(a > 0 && b > a, 'found the code');
+const c = { document: { addEventListener() {} }, addEventListener() {}, esc: s => String(s).replace(/[&<>"]/g, x => '&#' + x.charCodeAt(0) + ';'), fmtDate: d => d, console }; vm.createContext(c);
+vm.runInContext(src.slice(a, b) + ';this.api = {SHELF, shelfOf, slCostNote, slOpen, slOpenHtml};', c);
+const { shelfOf, slCostNote, slOpen, slOpenHtml, SHELF } = c.api, J = JSON.stringify;
+const po = { id: 'po', name: 'PO', qty: 2, cost: 99, costEst: true, parts: ['pokemon-perfect-order/elite-trainer-box', 'pokemon-perfect-order/booster-bundle'] };
+ok(shelfOf(po)?.cad === 89.99, 'the Perfect Order bundle (as stored) finds its shelf price');
+ok(!shelfOf({ parts: [po.parts[0]] }) && !shelfOf({}), 'the ETB on its own, or no parts, finds none');
+ok(Object.values(SHELF).every(s => s.cad > 0 && /^\d{4}-\d\d-\d\d$/.test(s.at) && s.where && /^https:\/\//.test(s.url)), 'every shelf price says when, where and its page');
+ok(/data-slshelf/.test(slCostNote(po)) && !slCostNote({ ...po, costEst: false }) && !slCostNote({ ...po, cost: null }), 'offered only while the price paid is a guess');
+ok(/receipt/.test(slCostNote({ ...po, parts: ['x'] })) && !/data-slshelf/.test(slCostNote({ ...po, parts: ['x'] })), 'no shelf price seen: asks for the receipt, offers no number');
+const o1 = slOpen.open(po, 'a', '2026-12-24'), x1 = { ...po, ...o1 };
+ok(x1.qty === 1 && x1.opened.length === 1 && x1.opened[0].at === '2026-12-24', 'open one: one fewer sealed, one entry');
+const x2 = { ...x1, ...slOpen.open(x1, 'b', '2026-12-25') };
+ok(x2.qty === 0 && J(x2.opened.map(o => o.id)) === '["b","a"]' && slOpen.open(x2, 'c', 'x') === null, 'newest first; none left means nothing to open');
+let x = { ...x2, ...slOpen.set(x2, 'a', { n: 30 }) }; for (let i = 0; i < 32; i++) x = { ...x, ...slOpen.set(x, 'a', { k: x.opened[1].k + 1 }) };
+ok(x.opened[1].k === 30 && x.opened[0].k === 0, 'packs opened stop at the number inside, and the other entry is untouched');
+x = { ...x, ...slOpen.set(x, 'a', { n: 12 }) }; ok(x.opened[1].k === 12, 'fewer packs inside: the opened count follows');
+x = { ...x, ...slOpen.set(x, 'a', { note: '<b>hit</b>' }) }; ok(x.opened[1].note === '<b>hit</b>' && x.opened[1].n === 12 && !slOpenHtml(x).includes('<b>hit'), 'a note is kept, and shown as text');
+x = { ...x, ...slOpen.set(x, 'a', { n: 0 }) }; ok(x.opened[1].n === null && x.opened[1].k === 0, 'number inside cleared: no pack count');
+x = { ...x, ...slOpen.back(x, 'b') }; ok(x.qty === 1 && x.opened.length === 1 && slOpen.back(x, 'zz') === null, 'put back: one more sealed; an unknown entry changes nothing');
+ok(slOpenHtml(po) === '' && slOpen.open({ qty: 1 }, 'q', 'd').opened.length === 1, 'products saved before this have no log and can start one');
+console.log(bad ? bad + ' failed' : 'sealed-check: all passed'); process.exit(bad ? 1 : 0);

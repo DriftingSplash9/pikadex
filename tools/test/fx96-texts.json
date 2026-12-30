@@ -1,0 +1,485 @@
+{
+ "Counter Gain": {
+  "kind": "Tool",
+  "text": "If you have more Prize cards remaining than your opponent, attacks used by the Pokémon this card is attached to cost {C} less.",
+  "id": "sv08-249",
+  "attacks": []
+ },
+ "Hop's Choice Band": {
+  "kind": "Tool",
+  "text": "Attacks used by the Hop's Pokémon this card is attached to cost {C} less and do 30 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+  "id": "sv09-148",
+  "attacks": []
+ },
+ "Elemental Badge": {
+  "kind": "Tool",
+  "text": "If the Pokémon V this card is attached to has \"Vaporeon,\" \"Jolteon,\" or \"Flareon\" in its name, its attacks cost Colorless less.",
+  "id": "swsh7-147",
+  "attacks": []
+ },
+ "Binding Mochi": {
+  "kind": "Tool",
+  "text": "Attacks used by the Poisoned Pokémon this card is attached to do 40 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+  "id": "sv08.5-095",
+  "attacks": []
+ },
+ "Powerglass": {
+  "kind": "Tool",
+  "text": "At the end of your turn (after your attack), if the Pokémon this card is attached to is in the Active Spot, you may attach a Basic Energy card from your discard pile to it.",
+  "id": "sv06.5-097",
+  "attacks": []
+ },
+ "Sacred Charm": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to takes 30 less damage from attacks from your opponent's Pokémon that have an Ability (after applying Weakness and Resistance).",
+  "id": "me02-122",
+  "attacks": []
+ },
+ "Exp. Share": {
+  "kind": "Tool",
+  "text": "When your Active Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, you may move a Basic Energy from that Pokémon to the Pokémon this card is attached to.",
+  "id": "sv01-174",
+  "attacks": []
+ },
+ "Rugged Helmet": {
+  "kind": "Tool",
+  "text": "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if it is Knocked Out), put an Energy attached to the Attacking Pokémon into your opponent's hand.",
+  "id": "swsh6-228",
+  "attacks": []
+ },
+ "Hero's Medal": {
+  "kind": "Tool",
+  "text": "The Pokémon VMAX this card is attached to gets -100 HP, and if it is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card. You can't attach this card to a Pokémon VMAX that has 100 HP or less remaining.",
+  "id": "swsh4-201",
+  "attacks": []
+ },
+ "Memory Capsule": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can use any attack from its previous Evolutions. (You still need the necessary Energy to use each attack.)",
+  "id": "swsh4-202",
+  "attacks": []
+ },
+ "Big Parasol": {
+  "kind": "Tool",
+  "text": "As long as the Pokémon this card is attached to is in the Active Spot, prevent all effects of attacks from your opponent's Pokémon done to all of your Pokémon. (Existing effects are not removed. Damage is not an effect.)",
+  "id": "swsh3-199",
+  "attacks": []
+ },
+ "Blunder Policy": {
+  "kind": "Tool",
+  "text": "If the Pokémon this card is attached to uses an attack, if you flip any coins for the damage or effect of that attack, and if any of them are tails, draw 3 cards at the end of your turn.",
+  "id": "swsh9-131",
+  "attacks": []
+ },
+ "Tool Jammer": {
+  "kind": "Tool",
+  "text": "As long as the Pokémon this card is attached to is in the Active Spot, Pokémon Tools attached to your opponent's Active Pokémon have no effect, except for Tool Jammer.",
+  "id": "swsh5-136",
+  "attacks": []
+ },
+ "Handheld Fan": {
+  "kind": "Tool",
+  "text": "If the Pokémon this card is attached to is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), move an Energy from the Attacking Pokémon to 1 of your opponent's Benched Pokémon.",
+  "id": "sv06-150",
+  "attacks": []
+ },
+ "Heavy Baton": {
+  "kind": "Tool",
+  "text": "If the Pokémon this card is attached to has a Retreat Cost of exactly 4, is in the Active Spot, and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 3 Basic Energy cards from that Pokémon to your Benched Pokémon in any way you like.",
+  "id": "sv05-151",
+  "attacks": []
+ },
+ "Lillie's Pearl": {
+  "kind": "Tool",
+  "text": "If the Lillie's Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player takes 1 fewer Prize card.",
+  "id": "sv09-151",
+  "attacks": []
+ },
+ "Supereffective Glasses": {
+  "kind": "Tool",
+  "text": "When applying Weakness to damage from the attacks of the Pokémon this card is attached to done to your opponent's Active Pokémon, apply it as ×3.",
+  "id": "swsh10-152",
+  "attacks": []
+ },
+ "Burning Scarf": {
+  "kind": "Tool",
+  "text": "If the Fire Pokémon this card is attached to is in the Active Spot and is damaged by an opponent's attack (even if it is Knocked Out), the Attacking Pokémon is now Burned.",
+  "id": "swsh2-155",
+  "attacks": []
+ },
+ "Forest Seal Stone": {
+  "kind": "Tool",
+  "text": "The Pokémon V this card is attached to can use the VSTAR Power on this card.\nStar Alchemy\nDuring your turn, you may search your deck for a card and put it into your hand. Then, shuffle your deck. (You can't use more than 1 VSTAR Power in a game.)",
+  "id": "swsh12-156",
+  "attacks": []
+ },
+ "Panic Mask": {
+  "kind": "Tool",
+  "text": "Prevent all damage done to the Pokémon this card is attached to by attacks from your opponent's Pokémon that have 40 HP or less remaining.",
+  "id": "swsh11-165",
+  "attacks": []
+ },
+ "Cape of Toughness": {
+  "kind": "Tool",
+  "text": "The Basic Pokémon this card is attached to gets +50 HP, except Pokémon GX",
+  "id": "swsh4-200",
+  "attacks": []
+ },
+ "Technical Machine: Evolution": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+  "id": "sv04-178",
+  "attacks": [
+   {
+    "cost": [
+     "Colorless"
+    ],
+    "name": "Evolution",
+    "effect": "Choose up to 2 of your Benched Pokémon. For each of those Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+   }
+  ]
+ },
+ "Technical Machine: Devolution": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+  "id": "sv04-177",
+  "attacks": [
+   {
+    "cost": [
+     "Colorless"
+    ],
+    "name": "Devolution",
+    "effect": "Devolve each of your opponent's evolved Pokémon by putting the highest Stage Evolution card on it into your opponent's hand."
+   }
+  ]
+ },
+ "Tremendous Bomb": {
+  "kind": "Tool",
+  "text": "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, is in the Active Spot, and takes 240 or more damage from an attack from your opponent's Mega Evolution Pokémon ex (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card.",
+  "id": "me05-113",
+  "attacks": []
+ },
+ "Gravity Gemstone": {
+  "kind": "Tool",
+  "text": "As long as the Pokémon this card is attached to is in the Active Spot, the Retreat Cost of both Active Pokémon is {C} more.",
+  "id": "sv07-137",
+  "attacks": []
+ },
+ "Billowing Smoke": {
+  "kind": "Tool",
+  "text": "If the Pokémon this card is attached to is Knocked Out by damage from an attack from your opponent's Pokémon, that player discards any Prize cards they would take for that Knock Out instead of putting those cards into their hand.",
+  "id": "swsh3-158",
+  "attacks": []
+ },
+ "Windup Arm": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can attack even if it's Asleep or Paralyzed.",
+  "id": "swsh11-170",
+  "attacks": []
+ },
+ "Box of Disaster": {
+  "kind": "Tool",
+  "text": "If the Pokémon V this card is attached to has full HP and is Knocked Out by damage from an attack from your opponent's Pokémon, put 8 damage counters on the Attacking Pokémon.",
+  "id": "swsh11-214",
+  "attacks": []
+ },
+ "Telescopic Sight": {
+  "kind": "Tool",
+  "text": "The attacks of the Pokémon this card is attached to do 30 more damage to your opponent's Benched Pokémon V and Benched Pokémon-GX.",
+  "id": "swsh4-203",
+  "attacks": []
+ },
+ "Paradise Resort": {
+  "kind": "Stadium",
+  "text": "The Retreat Cost of each Psyduck in play (both yours and your opponent's) is {C} less.",
+  "id": "mep-092",
+  "attacks": []
+ },
+ "N's Castle": {
+  "kind": "Stadium",
+  "text": "N's Pokémon in play (both yours and your opponent's) have no Retreat Cost.",
+  "id": "sv09-152",
+  "attacks": []
+ },
+ "Postwick": {
+  "kind": "Stadium",
+  "text": "Attacks used by Hop's Pokémon (both yours and your opponent's) do 30 more damage to the opponent's Active Pokémon (before applying Weakness and Resistance).",
+  "id": "sv09-154",
+  "attacks": []
+ },
+ "Forest of Vitality": {
+  "kind": "Stadium",
+  "text": "Each player's {G} Pokémon can evolve into {G} Pokémon during the turn they play those Pokémon, except during their first turn.",
+  "id": "me03-109",
+  "attacks": []
+ },
+ "Mystery Garden": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may discard an Energy card from their hand in order to draw cards until they have as many cards in their hand as they have {P} Pokémon in play.",
+  "id": "me02.5-194",
+  "attacks": []
+ },
+ "Celebratory Fanfare": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may heal 10 damage from each of their Pokémon. If a player healed any damage in this way, their turn ends.",
+  "id": "mep-120",
+  "attacks": []
+ },
+ "Prism Tower": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may discard 2 cards from their hand in order to draw a card.",
+  "id": "me04-111",
+  "attacks": []
+ },
+ "Battle Cage": {
+  "kind": "Stadium",
+  "text": "Prevent all damage counters from being placed on Benched Pokémon (both yours and your opponent's) by effects of attacks and Abilities from the opponent's Pokémon. (Damage from attacks is still taken.)",
+  "id": "me02-116",
+  "attacks": []
+ },
+ "Festival Grounds": {
+  "kind": "Stadium",
+  "text": "Each Pokémon that has any Energy attached (both yours and your opponent's) recovers from all Special Conditions and can't be affected by any Special Conditions.",
+  "id": "sv08.5-108",
+  "attacks": []
+ },
+ "Surfing Beach": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may switch their Active {W} Pokémon with 1 of their Benched {W} Pokémon.",
+  "id": "me04-114",
+  "attacks": []
+ },
+ "Collapsed Stadium": {
+  "kind": "Stadium",
+  "text": "Each player can't have more than 4 Benched Pokémon. If a player has 5 or more Benched Pokémon, they discard Benched Pokémon until they have 4 Pokémon on the Bench. The player who played this card discards first. If more than one effect changes the number of Benched Pokémon allowed, use the smaller number.",
+  "id": "swsh9-137",
+  "attacks": []
+ },
+ "Gapejaw Bog": {
+  "kind": "Stadium",
+  "text": "Whenever either player puts a Basic Pokémon from their hand onto their Bench, put 2 damage counters on that Pokémon.",
+  "id": "swsh12-213",
+  "attacks": []
+ },
+ "Risky Ruins": {
+  "kind": "Stadium",
+  "text": "Whenever any player puts a Basic non-{D} Pokémon onto their Bench during their turn, place 2 damage counters on that Pokémon.",
+  "id": "me01-127",
+  "attacks": []
+ },
+ "Magma Basin": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may attach a Fire Energy card from their discard pile to 1 of their Benched Fire Pokémon. If a player attached Energy to a Pokémon in this way, put 2 damage counters on that Pokémon.",
+  "id": "swsh9-185",
+  "attacks": []
+ },
+ "Temple of Sinnoh": {
+  "kind": "Stadium",
+  "text": "All Special Energy attached to Pokémon (both yours and your opponent's) provide Colorless Energy and have no other effect.",
+  "id": "swsh10-214",
+  "attacks": []
+ },
+ "Team Rocket's Factory": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, if they played a Supporter card that has \"Team Rocket\" in its name from their hand this turn, they may draw 2 cards.",
+  "id": "sv10-173",
+  "attacks": []
+ },
+ "Team Rocket's Watchtower": {
+  "kind": "Stadium",
+  "text": "{C} Pokémon in play (both yours and your opponent's) have no Abilities.",
+  "id": "sv10-180",
+  "attacks": []
+ },
+ "Academy at Night": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may put a card from their hand on top of their deck.",
+  "id": "sv06.5-054",
+  "attacks": []
+ },
+ "Neutralization Zone": {
+  "kind": "Stadium",
+  "text": "Prevent all damage done to Pokémon that don't have a Rule Box (both yours and your opponent's) by attacks from the opponent's Pokémon ex and Pokémon V. (Pokémon ex, Pokémon V, etc. have Rule Boxes.)\n\nThis card can't be put into your hand or deck from the discard pile.",
+  "id": "sv06.5-060",
+  "attacks": []
+ },
+ "PokéStop": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may discard 3 cards from the top of their deck. If a player discarded any Item cards in this way, they put those Item cards into their hand.",
+  "id": "swsh10.5-068",
+  "attacks": []
+ },
+ "Moonlit Hill": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may discard a Basic {P} Energy card from their hand in order to heal 30 damage from each of their Pokémon.",
+  "id": "sv04.5-081",
+  "attacks": []
+ },
+ "Dizzying Valley": {
+  "kind": "Stadium",
+  "text": "Confused Pokémon (both yours and your opponent's) don't recover from that Special Condition when they evolve or devolve.",
+  "id": "me02-088",
+  "attacks": []
+ },
+ "Grand Tree": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may search their deck for a Stage 1 Pokémon that evolves from 1 of their Basic Pokémon and put it onto that Pokémon to evolve it. If that Pokémon was evolved in this way, that player may search their deck for a Stage 2 Pokémon that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, that player shuffles their deck. (Players can't evolve a Basic Pokémon during their first turn or a Basic Pokémon that was put into play this turn.)",
+  "id": "sv07-136",
+  "attacks": []
+ },
+ "Calamitous Snowy Mountain": {
+  "kind": "Stadium",
+  "text": "Whenever any player attaches an Energy card from their hand to 1 of their Basic non-{W} Pokémon, put 2 damage counters on that Pokémon.",
+  "id": "sv02-174",
+  "attacks": []
+ },
+ "Perilous Jungle": {
+  "kind": "Stadium",
+  "text": "During Pokémon Checkup, put 2 more damage counters on each Poisoned non-{D} Pokémon (both yours and your opponent's).",
+  "id": "sv05-156",
+  "attacks": []
+ },
+ "Lost City": {
+  "kind": "Stadium",
+  "text": "Whenever a Pokémon (either yours or your opponent's) is Knocked Out, put that Pokémon in the Lost Zone instead of the discard pile. (Discard all attached cards.)",
+  "id": "swsh11-161",
+  "attacks": []
+ },
+ "Lake Acuity": {
+  "kind": "Stadium",
+  "text": "All Pokémon that have any Water or Fighting Energy attached (both yours and your opponent's) take 20 less damage from attacks from the opponent's Pokémon (after applying Weakness and Resistance).",
+  "id": "swsh11-160",
+  "attacks": []
+ },
+ "Pokémon League Headquarters": {
+  "kind": "Stadium",
+  "text": "Attacks used by each Basic Pokémon in play (both yours and your opponent's) cost {C} more.",
+  "id": "sv03-192",
+  "attacks": []
+ },
+ "Spikemuth Gym": {
+  "kind": "Stadium",
+  "text": "Once during each player's turn, that player may search their deck for a Marnie's Pokémon, reveal it, and put it into their hand. Then, that player shuffles their deck.",
+  "id": "sv10-169",
+  "attacks": []
+ },
+ "Mist Energy": {
+  "kind": "Special",
+  "text": "As long as this card is attached to a Pokémon, it provides {C} Energy.\n\nPrevent all effects of attacks used by your opponent's Pokémon done to the Pokémon this card is attached to. (Existing effects are not removed. Damage is not an effect.)",
+  "id": "sv05-161",
+  "attacks": []
+ },
+ "Treasure Energy": {
+  "kind": "Special",
+  "text": "As long as this card is attached to a Pokémon, it provides Colorless Energy.\nIf you took this card as a face-down Prize card during your turn, before you put it into your hand, you may attach this card to 1 of your Pokémon.",
+  "id": "swsh7-165",
+  "attacks": []
+ },
+ "Aurora Energy": {
+  "kind": "Special",
+  "text": "You can attach this card to 1 of your Pokémon only if you discard another card from your hand.\n\nAs long as this card is attached to a Pokémon, it provides every type of Energy but provides only 1 Energy at a time.",
+  "id": "swsh1-186",
+  "attacks": []
+ },
+ "Double Colorless Energy": {
+  "kind": "Special",
+  "text": "Double Colorless Energy provides ColorlessColorless Energy.",
+  "id": "xy4-111",
+  "attacks": []
+ },
+ "Rainbow Energy": {
+  "kind": "Special",
+  "text": "This card provides Colorless Energy. While in play, this card provides every type of Energy but provides only 1 Energy at a time. When you attach this card from your hand to 1 of your Pokémon, put 1 damage counter on that Pokémon.",
+  "id": "xy8-152",
+  "attacks": []
+ },
+ "Warp Energy": {
+  "kind": "Special",
+  "text": "This card provides Colorless Energy. \n\nWhen you attach this card from your hand to your Active Pokémon, switch that Pokémon with 1 of your Benched Pokémon.",
+  "id": "sm4-123",
+  "attacks": []
+ },
+ "Counter Energy": {
+  "kind": "Special",
+  "text": "This card provides Colorless Energy. \n\nIf you have more Prize cards remaining than your opponent, and if this card is attached to a Pokémon that isn’t a Pokémon-GX or Pokémon-EX, this card provides every type of Energy but provides only 2 Energy at a time.",
+  "id": "sm4-122",
+  "attacks": []
+ },
+ "Strong Energy": {
+  "kind": "Special",
+  "text": "This card can only be attached to Fighting Pokémon. This card provides Fighting Energy only while this card is attached to a Fighting Pokémon.\n\nThe attacks of the Fighting Pokémon this card is attached to do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).\n\n(If this card is attached to anything other than a Fighting Pokémon, discard this card.)",
+  "id": "xy3-104",
+  "attacks": []
+ },
+ "Memory Energy": {
+  "kind": "Special",
+  "text": "This card provides Colorless Energy.\n\nThe Pokémon this card is attached to can use any attack from its previous Evolutions. (You still need the necessary Energy to use each attack.)",
+  "id": "sm8-194",
+  "attacks": []
+ },
+ "Herbal Energy": {
+  "kind": "Special",
+  "text": "This card can only be attached to Grass Pokémon. This card provides Grass Energy only while this card is attached to a Grass Pokémon.\n\nWhen you attach this card from your hand to 1 of your Grass Pokémon, heal 30 damage from that Pokémon.\n\n(If this card is attached to anything other than a Grass Pokémon, discard this card.)",
+  "id": "xy3-103",
+  "attacks": []
+ },
+ "Triple Acceleration Energy": {
+  "kind": "Special",
+  "text": "This card can only be attached to Evolution Pokémon. If this card is attached to 1 of your Pokémon, discard it at the end of the turn.\n\nThis card provides ColorlessColorlessColorless Energy only while it is attached to an Evolution Pokémon.\n\nIf this card is attached to anything other than an Evolution Pokémon, discard this card.",
+  "id": "sm10-234",
+  "attacks": []
+ },
+ "Draw Energy": {
+  "kind": "Special",
+  "text": "This card provides Colorless Energy. \n\nWhen you attach this card from your hand to a Pokémon, draw a card.",
+  "id": "sm12-271",
+  "attacks": []
+ },
+ "Technical Machine: Blindside": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+  "id": "sv04-176",
+  "attacks": [
+   {
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "name": "Blindside",
+    "effect": "This attack does 100 damage to 1 of your opponent's Pokémon that has any damage counters on it. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+   }
+  ]
+ },
+ "Technical Machine: Turbo Energize": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+  "id": "sv04-179",
+  "attacks": [
+   {
+    "cost": [
+     "Colorless"
+    ],
+    "name": "Turbo Energize",
+    "effect": "Search your deck for up to 2 Basic Energy cards and attach them to your Benched Pokémon in any way you like. Then, shuffle your deck."
+   }
+  ]
+ },
+ "Technical Machine: Crisis Punch": {
+  "kind": "Tool",
+  "text": "The Pokémon this card is attached to can use the attack on this card. (You still need the necessary Energy to use this attack.) If this card is attached to 1 of your Pokémon, discard it at the end of your turn.",
+  "id": "sv04.5-090",
+  "attacks": [
+   {
+    "cost": [
+     "Colorless",
+     "Colorless",
+     "Colorless"
+    ],
+    "name": "Crisis Punch",
+    "effect": "You can use this attack only when your opponent has exactly 1 Prize card remaining.",
+    "damage": 280
+   }
+  ]
+ }
+}

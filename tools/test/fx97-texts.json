@@ -1,0 +1,963 @@
+{
+ "Daruma Headbutt": {
+  "card": "Galarian Darmanitan",
+  "id": "swsh8-72",
+  "cost": [
+   "Water",
+   "Water",
+   "Colorless"
+  ],
+  "damage": "130",
+  "effect": "If this Pokémon has any damage counters on it, this attack can be used for {W}."
+ },
+ "Searing Flame": {
+  "card": "Magmar",
+  "id": "sv09-020",
+  "cost": [
+   "Fire",
+   "Colorless"
+  ],
+  "damage": "30",
+  "effect": "Flip a coin. If heads, your opponent's Active Pokémon is now Burned."
+ },
+ "Bright Flame": {
+  "card": "Cinderace",
+  "id": "swsh1-36",
+  "cost": [
+   "Fire",
+   "Fire",
+   "Colorless"
+  ],
+  "damage": "160",
+  "effect": "Flip a coin. If tails, discard 2 Energy from this Pokémon."
+ },
+ "Burning Licks": {
+  "card": "Heatmor",
+  "id": "swsh5-26",
+  "cost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "70",
+  "effect": "Flip 2 coins. For each heads, discard an Energy from your opponent's Active Pokémon."
+ },
+ "Allergy Storm": {
+  "card": "Vileplume",
+  "id": "swsh11-003",
+  "cost": [
+   "Grass",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "90",
+  "effect": "Flip a coin. If heads, during your opponent's next turn, they can't play any Supporter cards from their hand. If tails, during your opponent's next turn, they can't play any Item cards from their hand."
+ },
+ "Timber Cleave": {
+  "card": "Kleavor",
+  "id": "swsh10tg-TG08",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Flip 2 coins. If both of them are heads, your opponent's Active Pokémon is Knocked Out."
+ },
+ "Expert Splasher": {
+  "card": "Magikarp",
+  "id": "sv02-203",
+  "cost": [
+   "Water"
+  ],
+  "damage": "10+",
+  "effect": "Flip 2 coins. If both of them are heads, this attack does 20 more damage."
+ },
+ "Magical Leaf": {
+  "card": "Floragato",
+  "id": "sv09-017",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "30+",
+  "effect": "Flip a coin. If heads, this attack does 30 more damage, and heal 30 damage from this Pokémon."
+ },
+ "Powerful Dance": {
+  "card": "Bellossom",
+  "id": "sv03-003",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "90×",
+  "effect": "Flip a coin for each Energy attached to this Pokémon. This attack does 90 damage for each heads."
+ },
+ "Nine-Tailed Shapeshifter": {
+  "card": "Ninetales V",
+  "id": "swsh2-177",
+  "cost": [
+   "Fire",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Choose 1 of your opponent's Active Pokémon's attacks and use it as this attack."
+ },
+ "Snow Coating": {
+  "card": "N's Vanilluxe",
+  "id": "me02.5-051",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Double the number of damage counters on each of your opponent's Pokémon."
+ },
+ "Dripping Grudge": {
+  "card": "Hatterene",
+  "id": "swsh4.5sv-SV056",
+  "cost": [
+   "Psychic"
+  ],
+  "damage": "",
+  "effect": "Put 1 damage counter on your opponent's Active Pokémon for each Pokémon in your discard pile."
+ },
+ "Powerful Hand": {
+  "card": "Alakazam",
+  "id": "me01-056",
+  "cost": [
+   "Psychic"
+  ],
+  "damage": "",
+  "effect": "Place 2 damage counters on your opponent's Active Pokémon for each card in your hand."
+ },
+ "Nine-Tailed Transfer": {
+  "card": "Ninetales",
+  "id": "me04-009",
+  "cost": [
+   "Fire"
+  ],
+  "damage": "",
+  "effect": "Move all damage counters from 1 of your Benched Pokémon to your opponent's Active Pokémon."
+ },
+ "Eerie Voice": {
+  "card": "Mismagius",
+  "id": "swsh12-064",
+  "cost": [
+   "Psychic"
+  ],
+  "damage": "",
+  "effect": "Put 2 damage counters on each of your opponent's Pokémon."
+ },
+ "Flower Shower": {
+  "card": "Comfey",
+  "id": "sv07-063",
+  "cost": [
+   "Psychic"
+  ],
+  "damage": "",
+  "effect": "Each player draws 3 cards."
+ },
+ "Swords Dance": {
+  "card": "Pawniard",
+  "id": "swsh5-103",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "During your next turn, this Pokémon's Slash attack does 70 more damage (before applying Weakness and Resistance)."
+ },
+ "Slow-Acting Syncope": {
+  "card": "Grapploct",
+  "id": "sv04.5-052",
+  "cost": [
+   "Fighting"
+  ],
+  "damage": "30",
+  "effect": "At the end of your opponent's next turn, the Defending Pokémon will be Knocked Out."
+ },
+ "Amazing Shield": {
+  "card": "Zamazenta",
+  "id": "swsh4-102",
+  "cost": [
+   "Lightning",
+   "Fighting",
+   "Metal"
+  ],
+  "damage": "180",
+  "effect": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Pokémon VMAX."
+ },
+ "Crag Bash": {
+  "card": "Crustle",
+  "id": "sv04-183",
+  "cost": [
+   "Grass",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "100",
+  "effect": "During your opponent's next turn, this Pokémon takes 100 less damage from attacks from Evolution Pokémon (after applying Weakness and Resistance)."
+ },
+ "Threatening Pattern": {
+  "card": "Masquerain",
+  "id": "swsh2-11",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "30",
+  "effect": "During your opponent's next turn, Energy can't be attached from your opponent's hand to the Defending Pokémon."
+ },
+ "Queenly Heel": {
+  "card": "Tsareena",
+  "id": "sv03-018",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "60",
+  "effect": "During your opponent's next turn, Pokémon can't be played from your opponent's hand to evolve the Defending Pokémon."
+ },
+ "Apply Oil": {
+  "card": "Dolliv",
+  "id": "sv01-200",
+  "cost": [
+   "Grass",
+   "Colorless"
+  ],
+  "damage": "40",
+  "effect": "During your opponent's next turn, if the Defending Pokémon tries to attack, your opponent flips a coin. If tails, that attack doesn't happen."
+ },
+ "Gummy Press": {
+  "card": "Grimer",
+  "id": "sv03.5-088",
+  "cost": [
+   "Darkness"
+  ],
+  "damage": "10",
+  "effect": "During your opponent's next turn, the Defending Pokémon's Retreat Cost is {C} more."
+ },
+ "Shaky Wave": {
+  "card": "Seismitoad",
+  "id": "swsh7-90",
+  "cost": [
+   "Fighting"
+  ],
+  "damage": "60",
+  "effect": "During your opponent's next turn, the Defending Pokémon's attacks cost Colorless more, and its Retreat Cost is Colorless more."
+ },
+ "Scorching Heater": {
+  "card": "Magby",
+  "id": "sv04-186",
+  "cost": null,
+  "damage": "",
+  "effect": "During your opponent's next turn, if this Pokémon is damaged by an attack (even if it is Knocked Out), put 6 damage counters on the Attacking Pokémon."
+ },
+ "Screech": {
+  "card": "Vibrava",
+  "id": "sv08-206",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "During your next turn, the Defending Pokémon takes 50 more damage from attacks (after applying Weakness and Resistance)."
+ },
+ "Clinging Spore": {
+  "card": "Toedscool",
+  "id": "sv04-015",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "",
+  "effect": "Attach a Basic {G} Energy card from your hand to 1 of your Benched Pokémon."
+ },
+ "Jet Cyclone": {
+  "card": "Yanmega ex",
+  "id": "sv10-228",
+  "cost": [
+   "Grass",
+   "Grass",
+   "Grass",
+   "Colorless"
+  ],
+  "damage": "210",
+  "effect": "Move 3 Energy from this Pokémon to 1 of your Benched Pokémon."
+ },
+ "Cellular Evolution": {
+  "card": "Duosion",
+  "id": "sv10.5b-119",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Search your deck for a card that evolves from 1 of your Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+ },
+ "Evo-Powder": {
+  "card": "Vivillon",
+  "id": "sv08-193",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "For each of your Benched Pokémon, search your deck for a card that evolves from that Pokémon and put it onto that Pokémon to evolve it. Then, shuffle your deck."
+ },
+ "Ascension": {
+  "card": "Dwebble",
+  "id": "sv10-011",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Search your deck for a card that evolves from this Pokémon and put it onto this Pokémon to evolve it. Then, shuffle your deck."
+ },
+ "Roasting Burn": {
+  "card": "Camerupt",
+  "id": "me02.5-028",
+  "cost": [
+   "Fire"
+  ],
+  "damage": "110",
+  "effect": "If your opponent's Active Pokémon isn't Burned, this attack does nothing."
+ },
+ "Seventh Kick": {
+  "card": "Medicham",
+  "id": "me02.5-241",
+  "cost": [
+   "Fighting"
+  ],
+  "damage": "150",
+  "effect": "If you don't have exactly 7 cards in your hand, this attack does nothing."
+ },
+ "Justice Kick": {
+  "card": "Palafin",
+  "id": "sv04.5-225",
+  "cost": [
+   "Water",
+   "Water"
+  ],
+  "damage": "210",
+  "effect": "If this Pokémon didn't move from the Bench to the Active Spot this turn, this attack does nothing."
+ },
+ "Dangle Tail": {
+  "card": "Slowpoke",
+  "id": "sv07-057",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Put a Pokémon from your discard pile into your hand."
+ },
+ "Fast Flight": {
+  "card": "Talonflame V",
+  "id": "swsh4-168",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "If you go first, you can use this attack during your first turn. Discard your hand and draw 6 cards."
+ },
+ "Eerie Tentacles": {
+  "card": "Toedscruel",
+  "id": "sv01-026",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "30",
+  "effect": "You may move an Energy from your opponent's Active Pokémon to 1 of their Benched Pokémon."
+ },
+ "Steam Crush": {
+  "card": "Torkoal V",
+  "id": "swsh1-188",
+  "cost": [
+   "Fire",
+   "Fire",
+   "Fire",
+   "Colorless"
+  ],
+  "damage": "120",
+  "effect": "Discard 2 Energy from your opponent's Active Pokémon."
+ },
+ "Tentacular Return": {
+  "card": "Omanyte",
+  "id": "sv03.5-180",
+  "cost": [
+   "Water",
+   "Water"
+  ],
+  "damage": "50",
+  "effect": "Put an Energy attached to your opponent's Active Pokémon into their hand."
+ },
+ "Submerge Silently": {
+  "card": "Hisuian Basculin",
+  "id": "swshp-SWSH273",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "You can use this attack only if you go second, and only during your first turn. During your opponent's next turn, prevent all damage done to this Pokémon by attacks."
+ },
+ "Star Blaze": {
+  "card": "Charizard VSTAR",
+  "id": "swshp-SWSH262",
+  "cost": [
+   "Fire",
+   "Fire",
+   "Fire",
+   "Colorless"
+  ],
+  "damage": "320",
+  "effect": "Discard 2 Energy from this Pokémon. (You can't use more than 1 VSTAR Power in a game.)"
+ },
+ "Drag Off": {
+  "card": "Cryogonal",
+  "id": "sv10.5b-111",
+  "cost": [
+   "Water"
+  ],
+  "damage": "",
+  "effect": "Switch in 1 of your opponent's Benched Pokémon to the Active Spot. This attack does 20 damage to the new Active Pokémon."
+ },
+ "Juggernaut Horn": {
+  "card": "Mega Heracross ex",
+  "id": "me02-108",
+  "cost": [
+   "Grass",
+   "Grass"
+  ],
+  "damage": "100+",
+  "effect": "If this Pokémon was damaged by an attack during your opponent's last turn, this attack does that much more damage."
+ },
+ "Amp You Very Much": {
+  "card": "Iron Hands ex",
+  "id": "sv04-248",
+  "cost": [
+   "Lightning",
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "120",
+  "effect": "If your opponent's Pokémon is Knocked Out by damage from this attack, take 1 more Prize card."
+ },
+ "Critical Slash": {
+  "card": "Golisopod",
+  "id": "me04-026",
+  "cost": [
+   "Water"
+  ],
+  "damage": "30",
+  "effect": "If your opponent's Pokémon is Knocked Out by damage from this attack, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon."
+ },
+ "Prize Count": {
+  "card": "Palkia",
+  "id": "sv04-040",
+  "cost": [
+   "Water",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "80+",
+  "effect": "If you have more Prize cards remaining than your opponent, this attack does 80 more damage."
+ },
+ "Vengeful Kick": {
+  "card": "Hawlucha",
+  "id": "me03-046",
+  "cost": [
+   "Fighting"
+  ],
+  "damage": "30+",
+  "effect": "If your Benched Pokémon have any damage counters on them, this attack does 60 more damage."
+ },
+ "Chain-Crazed": {
+  "card": "Okidogi ex",
+  "id": "sv06.5-090",
+  "cost": [
+   "Darkness",
+   "Darkness",
+   "Colorless"
+  ],
+  "damage": "130+",
+  "effect": "If this Pokémon is Poisoned, this attack does 130 more damage."
+ },
+ "Shocking Web": {
+  "card": "Galvantula",
+  "id": "sv06.5-002",
+  "cost": [
+   "Grass",
+   "Colorless"
+  ],
+  "damage": "50+",
+  "effect": "If this Pokémon has any {L} Energy attached, this attack does 80 more damage."
+ },
+ "Raid": {
+  "card": "Mothim",
+  "id": "swsh9-011",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "30+",
+  "effect": "If this Pokémon evolved from Burmy during this turn, this attack does 90 more damage."
+ },
+ "Power Press": {
+  "card": "Jellicent ex",
+  "id": "sv10.5w-168",
+  "cost": [
+   "Psychic",
+   "Colorless"
+  ],
+  "damage": "80+",
+  "effect": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 80 more damage."
+ },
+ "V Bullet": {
+  "card": "Victini V",
+  "id": "swsh5-144",
+  "cost": [
+   "Fire"
+  ],
+  "damage": "10+",
+  "effect": "If your opponent's Active Pokémon is a Pokémon V, this attack does 50 more damage."
+ },
+ "Gale Slash": {
+  "card": "Mega Gallade ex",
+  "id": "me04-048",
+  "cost": [
+   "Fighting"
+  ],
+  "damage": "50+",
+  "effect": "If this Pokémon has no damage counters on it, this attack does 150 more damage."
+ },
+ "Wide Wing": {
+  "card": "Yanmega",
+  "id": "swsh10-007",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "40+",
+  "effect": "If you have more cards in your hand than your opponent, this attack does 80 more damage."
+ },
+ "Hangry Tackle": {
+  "card": "Morpeko",
+  "id": "swsh5-98",
+  "cost": [
+   "Darkness"
+  ],
+  "damage": "20+",
+  "effect": "If you have no cards in your hand, this attack does 90 more damage."
+ },
+ "Swelling Pulse": {
+  "card": "Gardevoir V",
+  "id": "swshp-SWSH105",
+  "cost": [
+   "Psychic",
+   "Psychic",
+   "Colorless"
+  ],
+  "damage": "120+",
+  "effect": "If this Pokémon was healed during this turn, this attack does 80 more damage."
+ },
+ "Avenging Edge": {
+  "card": "Iron Leaves",
+  "id": "sv06-019",
+  "cost": [
+   "Grass",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "100+",
+  "effect": "If any of your Pokémon were Knocked Out by damage from an attack during your opponent's last turn, this attack does 60 more damage."
+ },
+ "First Impression": {
+  "card": "Golisopod",
+  "id": "swsh10.5-026",
+  "cost": [
+   "Water"
+  ],
+  "damage": "20+",
+  "effect": "If this Pokémon moved from your Bench to the Active Spot this turn, this attack does 90 more damage."
+ },
+ "Welcoming Tail": {
+  "card": "Steelix",
+  "id": "me01-150",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "40+",
+  "effect": "If you have exactly 6 Prize cards remaining, this attack does 200 more damage."
+ },
+ "Blow Through": {
+  "card": "Vivillon",
+  "id": "me03-009",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "60+",
+  "effect": "If a Stadium is in play, this attack does 60 more damage."
+ },
+ "Buddy Bolt": {
+  "card": "Pikachu",
+  "id": "swsh10.5-027",
+  "cost": [
+   "Lightning",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "30+",
+  "effect": "If you played a Supporter card from your hand during this turn, this attack does 30 more damage."
+ },
+ "Jumping Shot": {
+  "card": "Lokix",
+  "id": "me02-010",
+  "cost": [
+   "Colorless",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "150",
+  "effect": "Shuffle this Pokémon and all attached cards into your deck."
+ },
+ "Fade Out": {
+  "card": "Combee",
+  "id": "me06-006",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "10",
+  "effect": "Put this Pokémon and all attached cards into your hand."
+ },
+ "Head Crack": {
+  "card": "Exeggutor",
+  "id": "swsh4-5",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "30",
+  "effect": "Choose 1 of your opponent's Active Pokémon's attacks. During your opponent's next turn, that Pokémon can't use that attack."
+ },
+ "Superpower": {
+  "card": "Gurdurr",
+  "id": "sv06-104",
+  "cost": [
+   "Fighting",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "50+",
+  "effect": "You may do 30 more damage. If you do, this Pokémon also does 30 damage to itself."
+ },
+ "Metallic Hammer": {
+  "card": "Metagross",
+  "id": "me04-061",
+  "cost": [
+   "Metal",
+   "Metal",
+   "Metal",
+   "Colorless"
+  ],
+  "damage": "150+",
+  "effect": "You may discard 3 {M} Energy from this Pokémon and have this attack do 150 more damage."
+ },
+ "Raging and Rocking": {
+  "card": "Whiscash",
+  "id": "sv03-109",
+  "cost": [
+   "Fighting"
+  ],
+  "damage": "",
+  "effect": "For each {F} Energy attached to this Pokémon, discard the top card of your opponent's deck."
+ },
+ "Power Shot": {
+  "card": "Decidueye",
+  "id": "sv06.5-005",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "170",
+  "effect": "Discard a Basic {G} Energy card from your hand. If you can't, this attack does nothing."
+ },
+ "Overhead Throw": {
+  "card": "Heracross",
+  "id": "swsh10-008",
+  "cost": [
+   "Grass",
+   "Grass",
+   "Colorless"
+  ],
+  "damage": "120",
+  "effect": "This attack also does 30 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+ },
+ "Spit Innocently": {
+  "card": "Cramorant",
+  "id": "swsh11-050",
+  "cost": [
+   "Water",
+   "Water",
+   "Colorless"
+  ],
+  "damage": "110",
+  "effect": "This attack's damage isn't affected by Weakness."
+ },
+ "Radar": {
+  "card": "Dottler",
+  "id": "swsh5-64",
+  "cost": [
+   "Psychic"
+  ],
+  "damage": "",
+  "effect": "Look at the top 4 cards of your deck and put them back in any order."
+ },
+ "Magma Purge": {
+  "card": "Groudon",
+  "id": "sv04-199",
+  "cost": [
+   "Fighting",
+   "Fighting",
+   "Colorless"
+  ],
+  "damage": "60×",
+  "effect": "Discard up to 4 Energy from your Pokémon. This attack does 60 damage for each card you discarded in this way."
+ },
+ "Fling Fire": {
+  "card": "Simisear",
+  "id": "swsh8-38",
+  "cost": [
+   "Fire"
+  ],
+  "damage": "60×",
+  "effect": "Discard up to 2 basic Energy cards from your hand. This attack does 60 damage for each card you discarded in this way."
+ },
+ "Lava Burst": {
+  "card": "Ethan's Magcargo",
+  "id": "me02.5-222",
+  "cost": [
+   "Fire",
+   "Fire",
+   "Fire"
+  ],
+  "damage": "70×",
+  "effect": "Discard up to 5 {R} Energy from this Pokémon. This attack does 70 damage for each card you discarded in this way."
+ },
+ "Brighten and Burn": {
+  "card": "Litwick",
+  "id": "sv10.5w-101",
+  "cost": [
+   "Fire"
+  ],
+  "damage": "",
+  "effect": "Look at the top card of your deck. You may discard that card."
+ },
+ "Derisive Roasting": {
+  "card": "Salazzle",
+  "id": "swsh5-28",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "90×",
+  "effect": "This attack does 90 damage for each Special Condition affecting your opponent's Active Pokémon."
+ },
+ "Worst Gift": {
+  "card": "Mimikyu",
+  "id": "swsh11-080",
+  "cost": [
+   "Psychic",
+   "Colorless"
+  ],
+  "damage": "10×",
+  "effect": "This attack does 10 damage for each damage counter on all of your opponent's Pokémon."
+ },
+ "Energy Burst": {
+  "card": "Mimikyu ex",
+  "id": "svp-004",
+  "cost": [
+   "Psychic",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "30×",
+  "effect": "This attack does 30 damage for each Energy attached to both Active Pokémon."
+ },
+ "Verdant Storm": {
+  "card": "Leafeon ex",
+  "id": "sv08.5-144",
+  "cost": [
+   "Grass",
+   "Colorless"
+  ],
+  "damage": "60×",
+  "effect": "This attack does 60 damage for each Energy attached to all of your opponent's Pokémon."
+ },
+ "Shadowy Knot": {
+  "card": "Marshadow",
+  "id": "me05-040",
+  "cost": [
+   "Psychic"
+  ],
+  "damage": "30×",
+  "effect": "This attack does 30 damage for each {C} in your opponent's Active Pokémon's Retreat Cost."
+ },
+ "Big Hammer": {
+  "card": "Tinkaton ex",
+  "id": "sv02-262",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "30×",
+  "effect": "This attack does 30 damage for each card in your hand."
+ },
+ "Steamin' Mad Strike": {
+  "card": "Primeape",
+  "id": "swsh5-67",
+  "cost": [
+   "Fighting",
+   "Fighting"
+  ],
+  "damage": "50×",
+  "effect": "This attack does 50 damage for each of your Benched Pokémon that has any damage counters on it."
+ },
+ "Spirited Rushdown": {
+  "card": "Ludicolo",
+  "id": "swsh2-9",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "60×",
+  "effect": "This attack does 60 damage for each Prize card you have taken."
+ },
+ "Poison Fang": {
+  "card": "Crobat",
+  "id": "sv06.5-029",
+  "cost": [
+   "Darkness",
+   "Colorless"
+  ],
+  "damage": "120",
+  "effect": "Your opponent's Active Pokémon is now Poisoned. During Pokémon Checkup, put 2 damage counters on that Pokémon instead of 1."
+ },
+ "Astonish": {
+  "card": "Seedot",
+  "id": "swsh7-5",
+  "cost": [
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "10",
+  "effect": "Choose a random card from your opponent's hand. Your opponent reveals that card and shuffles it into their deck."
+ },
+ "Vanguard Punch": {
+  "card": "Palafin",
+  "id": "sv05-049",
+  "cost": [
+   "Water"
+  ],
+  "damage": "130",
+  "effect": "This Pokémon also does 10 damage to itself for each damage counter on it."
+ },
+ "Reaping Dash": {
+  "card": "Mow Rotom",
+  "id": "sv07-008",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "30",
+  "effect": "Before doing damage, discard all Pokémon Tools and Special Energy from your opponent's Active Pokémon."
+ },
+ "Icicle Sole": {
+  "card": "Tsareena ex",
+  "id": "sv04-220",
+  "cost": [
+   "Grass"
+  ],
+  "damage": "",
+  "effect": "Put damage counters on 1 of your opponent's Pokémon until its remaining HP is 30."
+ },
+ "Synchrodraw": {
+  "card": "Luvdisc",
+  "id": "swsh7-39",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "Shuffle your hand into your deck. Then, draw a card for each card in your opponent's hand."
+ },
+ "Split Bomb": {
+  "card": "Camerupt",
+  "id": "swsh10.5-014",
+  "cost": [
+   "Fire",
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "This attack does 50 damage to 2 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+ },
+ "Stealthy Slash": {
+  "card": "Greninja ex",
+  "id": "mep-099",
+  "cost": [
+   "Water"
+  ],
+  "damage": "",
+  "effect": "This attack does 30 damage to 1 of your opponent's Pokémon for each damage counter on that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+ },
+ "Volt Switch": {
+  "card": "Vikavolt",
+  "id": "me02.5-230",
+  "cost": [
+   "Lightning"
+  ],
+  "damage": "90",
+  "effect": "Switch this Pokémon with 1 of your Benched {L} Pokémon."
+ },
+ "Knickknack Carrying": {
+  "card": "Meltan",
+  "id": "sv07-103",
+  "cost": [
+   "Metal"
+  ],
+  "damage": "",
+  "effect": "Search your deck for a Pokémon Tool card, reveal it, and put it into your hand. Then, shuffle your deck."
+ },
+ "Heart-Stopping Kiss": {
+  "card": "Jynx ex",
+  "id": "sv03.5-191",
+  "cost": [
+   "Water",
+   "Colorless",
+   "Colorless"
+  ],
+  "damage": "",
+  "effect": "If your opponent's Active Pokémon is Asleep, it is Knocked Out."
+ },
+ "Scorching Horn": {
+  "card": "Hisuian Arcanine",
+  "id": "swsh10-071",
+  "cost": [
+   "Fighting",
+   "Fighting",
+   "Colorless"
+  ],
+  "damage": "80+",
+  "effect": "If this Pokémon has any Fire Energy attached, this attack does 80 more damage, and your opponent's Active Pokémon is now Burned."
+ },
+ "Field Crush": {
+  "card": "Primeape",
+  "id": "swsh5-67",
+  "cost": [
+   "Colorless"
+  ],
+  "damage": "20",
+  "effect": "If your opponent has a Stadium in play, discard it."
+ },
+ "Psyspear": {
+  "card": "Deoxys",
+  "id": "me04-032",
+  "cost": [
+   "Psychic",
+   "Psychic",
+   "Psychic"
+  ],
+  "damage": "120",
+  "effect": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack also does 120 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)"
+ }
+}

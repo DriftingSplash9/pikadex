@@ -1,0 +1,1385 @@
+{
+ "plays": 13365,
+ "total": 13366,
+ "nodata": 1,
+ "kinds": {
+  "Attacks": [
+   11151,
+   11151
+  ],
+  "Pokémon": [
+   11168,
+   11168
+  ],
+  "Abilities": [
+   2506,
+   2506
+  ],
+  "Items": [
+   576,
+   576
+  ],
+  "Supporters": [
+   1000,
+   1000
+  ],
+  "Tools": [
+   267,
+   267
+  ],
+  "Stadiums": [
+   171,
+   171
+  ],
+  "Special Energy": [
+   112,
+   112
+  ],
+  "Basic Energy": [
+   71,
+   71
+  ]
+ },
+ "batches": [
+  {
+   "id": "facts",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "gx",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "oldatt",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "abuse",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "abplay",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "abhit",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "abon",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "supp",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "fossil",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "item",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "board",
+   "texts": 0,
+   "cards": 0
+  },
+  {
+   "id": "att",
+   "texts": 0,
+   "cards": 0
+  }
+ ],
+ "sets": [
+  {
+   "code": "30C",
+   "name": "30th Celebration",
+   "era": "Mega Evolution",
+   "plays": 161,
+   "total": 161,
+   "nodata": 0
+  },
+  {
+   "code": "30CC",
+   "name": "30th Celebration Classic Collection",
+   "era": "Mega Evolution",
+   "plays": 30,
+   "total": 30,
+   "nodata": 0
+  },
+  {
+   "code": "ASC",
+   "name": "Ascended Heroes",
+   "era": "Mega Evolution",
+   "plays": 295,
+   "total": 295,
+   "nodata": 0
+  },
+  {
+   "code": "ASR",
+   "name": "Astral Radiance",
+   "era": "Sword & Shield",
+   "plays": 216,
+   "total": 216,
+   "nodata": 0
+  },
+  {
+   "code": "BST",
+   "name": "Battle Styles",
+   "era": "Sword & Shield",
+   "plays": 182,
+   "total": 182,
+   "nodata": 0
+  },
+  {
+   "code": "BUS",
+   "name": "Burning Shadows",
+   "era": "Sun & Moon",
+   "plays": 169,
+   "total": 169,
+   "nodata": 0
+  },
+  {
+   "code": "CEL",
+   "name": "Celebrations",
+   "era": "Sword & Shield",
+   "plays": 39,
+   "total": 39,
+   "nodata": 0
+  },
+  {
+   "code": "CES",
+   "name": "Celestial Storm",
+   "era": "Sun & Moon",
+   "plays": 183,
+   "total": 183,
+   "nodata": 0
+  },
+  {
+   "code": "CIN",
+   "name": "Crimson Invasion",
+   "era": "Sun & Moon",
+   "plays": 124,
+   "total": 124,
+   "nodata": 0
+  },
+  {
+   "code": "CRE",
+   "name": "Chilling Reign",
+   "era": "Sword & Shield",
+   "plays": 233,
+   "total": 233,
+   "nodata": 0
+  },
+  {
+   "code": "CRI",
+   "name": "Chaos Rising",
+   "era": "Mega Evolution",
+   "plays": 122,
+   "total": 122,
+   "nodata": 0
+  },
+  {
+   "code": "DLR",
+   "name": "Delta Reign",
+   "era": "Mega Evolution",
+   "plays": 141,
+   "total": 141,
+   "nodata": 0
+  },
+  {
+   "code": "DRI",
+   "name": "Destined Rivals",
+   "era": "Scarlet & Violet",
+   "plays": 244,
+   "total": 244,
+   "nodata": 0
+  },
+  {
+   "code": "DRM",
+   "name": "Dragon Majesty",
+   "era": "Sun & Moon",
+   "plays": 78,
+   "total": 78,
+   "nodata": 0
+  },
+  {
+   "code": "EVO",
+   "name": "XY Evolutions",
+   "era": "XY",
+   "plays": 113,
+   "total": 113,
+   "nodata": 0
+  },
+  {
+   "code": "EVS",
+   "name": "Evolving Skies",
+   "era": "Sword & Shield",
+   "plays": 237,
+   "total": 237,
+   "nodata": 0
+  },
+  {
+   "code": "FFI",
+   "name": "Furious Fists",
+   "era": "XY",
+   "plays": 113,
+   "total": 113,
+   "nodata": 0
+  },
+  {
+   "code": "FLF",
+   "name": "Flashfire",
+   "era": "XY",
+   "plays": 109,
+   "total": 109,
+   "nodata": 0
+  },
+  {
+   "code": "FST",
+   "name": "Fusion Strike",
+   "era": "Sword & Shield",
+   "plays": 284,
+   "total": 284,
+   "nodata": 0
+  },
+  {
+   "code": "HIF",
+   "name": "Hidden Fates",
+   "era": "Sun & Moon",
+   "plays": 69,
+   "total": 69,
+   "nodata": 0
+  },
+  {
+   "code": "JTG",
+   "name": "Journey Together",
+   "era": "Scarlet & Violet",
+   "plays": 190,
+   "total": 190,
+   "nodata": 0
+  },
+  {
+   "code": "LOR",
+   "name": "Lost Origin",
+   "era": "Sword & Shield",
+   "plays": 217,
+   "total": 217,
+   "nodata": 0
+  },
+  {
+   "code": "LOT",
+   "name": "Lost Thunder",
+   "era": "Sun & Moon",
+   "plays": 236,
+   "total": 236,
+   "nodata": 0
+  },
+  {
+   "code": "M18",
+   "name": "McDonald's 2018",
+   "era": "McDonald's",
+   "plays": 12,
+   "total": 12,
+   "nodata": 0
+  },
+  {
+   "code": "M19",
+   "name": "McDonald's 2019",
+   "era": "McDonald's",
+   "plays": 12,
+   "total": 12,
+   "nodata": 0
+  },
+  {
+   "code": "M21",
+   "name": "McDonald's 2021",
+   "era": "McDonald's",
+   "plays": 25,
+   "total": 25,
+   "nodata": 0
+  },
+  {
+   "code": "M22",
+   "name": "McDonald's 2022",
+   "era": "McDonald's",
+   "plays": 15,
+   "total": 15,
+   "nodata": 0
+  },
+  {
+   "code": "M23",
+   "name": "McDonald's 2023",
+   "era": "McDonald's",
+   "plays": 15,
+   "total": 15,
+   "nodata": 0
+  },
+  {
+   "code": "M26",
+   "name": "McDonald's 2026",
+   "era": "McDonald's",
+   "plays": 15,
+   "total": 15,
+   "nodata": 0
+  },
+  {
+   "code": "MEG",
+   "name": "Mega Evolution",
+   "era": "Mega Evolution",
+   "plays": 188,
+   "total": 188,
+   "nodata": 0
+  },
+  {
+   "code": "MEW",
+   "name": "Scarlet & Violet 151",
+   "era": "Scarlet & Violet",
+   "plays": 207,
+   "total": 207,
+   "nodata": 0
+  },
+  {
+   "code": "OBF",
+   "name": "Obsidian Flames",
+   "era": "Scarlet & Violet",
+   "plays": 230,
+   "total": 230,
+   "nodata": 0
+  },
+  {
+   "code": "PAF",
+   "name": "Paldean Fates",
+   "era": "Scarlet & Violet",
+   "plays": 245,
+   "total": 245,
+   "nodata": 0
+  },
+  {
+   "code": "PAL",
+   "name": "Paldea Evolved",
+   "era": "Scarlet & Violet",
+   "plays": 279,
+   "total": 279,
+   "nodata": 0
+  },
+  {
+   "code": "PAR",
+   "name": "Paradox Rift",
+   "era": "Scarlet & Violet",
+   "plays": 266,
+   "total": 266,
+   "nodata": 0
+  },
+  {
+   "code": "PBL",
+   "name": "Pitch Black",
+   "era": "Mega Evolution",
+   "plays": 120,
+   "total": 120,
+   "nodata": 0
+  },
+  {
+   "code": "PFL",
+   "name": "Phantasmal Flames",
+   "era": "Mega Evolution",
+   "plays": 130,
+   "total": 130,
+   "nodata": 0
+  },
+  {
+   "code": "PGO",
+   "name": "Pokémon GO",
+   "era": "Sword & Shield",
+   "plays": 88,
+   "total": 88,
+   "nodata": 0
+  },
+  {
+   "code": "PHF",
+   "name": "Phantom Forces",
+   "era": "XY",
+   "plays": 122,
+   "total": 122,
+   "nodata": 0
+  },
+  {
+   "code": "POR",
+   "name": "Perfect Order",
+   "era": "Mega Evolution",
+   "plays": 124,
+   "total": 124,
+   "nodata": 0
+  },
+  {
+   "code": "PRC",
+   "name": "Primal Clash",
+   "era": "XY",
+   "plays": 164,
+   "total": 164,
+   "nodata": 0
+  },
+  {
+   "code": "PRE",
+   "name": "Prismatic Evolutions",
+   "era": "Scarlet & Violet",
+   "plays": 180,
+   "total": 180,
+   "nodata": 0
+  },
+  {
+   "code": "RCL",
+   "name": "Rebel Clash",
+   "era": "Sword & Shield",
+   "plays": 209,
+   "total": 209,
+   "nodata": 0
+  },
+  {
+   "code": "SCR",
+   "name": "Stellar Crown",
+   "era": "Scarlet & Violet",
+   "plays": 175,
+   "total": 175,
+   "nodata": 0
+  },
+  {
+   "code": "SLG",
+   "name": "Shining Legends",
+   "era": "Sun & Moon",
+   "plays": 78,
+   "total": 78,
+   "nodata": 0
+  },
+  {
+   "code": "SSH",
+   "name": "Sword & Shield",
+   "era": "Sword & Shield",
+   "plays": 216,
+   "total": 216,
+   "nodata": 0
+  },
+  {
+   "code": "SSP",
+   "name": "Surging Sparks",
+   "era": "Scarlet & Violet",
+   "plays": 252,
+   "total": 252,
+   "nodata": 0
+  },
+  {
+   "code": "SVI",
+   "name": "Scarlet & Violet",
+   "era": "Scarlet & Violet",
+   "plays": 257,
+   "total": 257,
+   "nodata": 0
+  },
+  {
+   "code": "TEF",
+   "name": "Temporal Forces",
+   "era": "Scarlet & Violet",
+   "plays": 218,
+   "total": 218,
+   "nodata": 0
+  },
+  {
+   "code": "TEU",
+   "name": "Team Up",
+   "era": "Sun & Moon",
+   "plays": 196,
+   "total": 196,
+   "nodata": 0
+  },
+  {
+   "code": "TR",
+   "name": "Team Rocket",
+   "era": "Classic",
+   "plays": 83,
+   "total": 83,
+   "nodata": 0
+  },
+  {
+   "code": "TWM",
+   "name": "Twilight Masquerade",
+   "era": "Scarlet & Violet",
+   "plays": 226,
+   "total": 226,
+   "nodata": 0
+  },
+  {
+   "code": "UNB",
+   "name": "Unbroken Bonds",
+   "era": "Sun & Moon",
+   "plays": 234,
+   "total": 234,
+   "nodata": 0
+  },
+  {
+   "code": "UNM",
+   "name": "Unified Minds",
+   "era": "Sun & Moon",
+   "plays": 258,
+   "total": 258,
+   "nodata": 0
+  },
+  {
+   "code": "UPR",
+   "name": "Ultra Prism",
+   "era": "Sun & Moon",
+   "plays": 173,
+   "total": 173,
+   "nodata": 0
+  },
+  {
+   "code": "VIV",
+   "name": "Vivid Voltage",
+   "era": "Sword & Shield",
+   "plays": 203,
+   "total": 203,
+   "nodata": 0
+  },
+  {
+   "code": "WHT",
+   "name": "White Flare",
+   "era": "Scarlet & Violet",
+   "plays": 173,
+   "total": 173,
+   "nodata": 0
+  },
+  {
+   "code": "XY",
+   "name": "XY",
+   "era": "XY",
+   "plays": 146,
+   "total": 146,
+   "nodata": 0
+  },
+  {
+   "code": "FCO",
+   "name": "Fates Collide",
+   "era": "XY",
+   "plays": 125,
+   "total": 125,
+   "nodata": 0
+  },
+  {
+   "code": "SIT",
+   "name": "Silver Tempest",
+   "era": "Sword & Shield",
+   "plays": 215,
+   "total": 215,
+   "nodata": 0
+  },
+  {
+   "code": "LTR",
+   "name": "Legendary Treasures",
+   "era": "Black & White",
+   "plays": 115,
+   "total": 115,
+   "nodata": 0
+  },
+  {
+   "code": "DAA",
+   "name": "Darkness Ablaze",
+   "era": "Sword & Shield",
+   "plays": 201,
+   "total": 201,
+   "nodata": 0
+  },
+  {
+   "code": "DCR",
+   "name": "Double Crisis",
+   "era": "XY",
+   "plays": 34,
+   "total": 34,
+   "nodata": 0
+  },
+  {
+   "code": "LAL",
+   "name": "Latias & Latios Trainer Kit",
+   "era": "XY",
+   "plays": 1,
+   "total": 1,
+   "nodata": 0
+  },
+  {
+   "code": "AOR",
+   "name": "Ancient Origins",
+   "era": "XY",
+   "plays": 100,
+   "total": 100,
+   "nodata": 0
+  },
+  {
+   "code": "BKT",
+   "name": "BREAKthrough",
+   "era": "XY",
+   "plays": 164,
+   "total": 164,
+   "nodata": 0
+  },
+  {
+   "code": "BKP",
+   "name": "BREAKpoint",
+   "era": "XY",
+   "plays": 123,
+   "total": 123,
+   "nodata": 0
+  },
+  {
+   "code": "ROS",
+   "name": "Roaring Skies",
+   "era": "XY",
+   "plays": 110,
+   "total": 110,
+   "nodata": 0
+  },
+  {
+   "code": "STS",
+   "name": "Steam Siege",
+   "era": "XY",
+   "plays": 116,
+   "total": 116,
+   "nodata": 0
+  },
+  {
+   "code": "GEN",
+   "name": "Generations",
+   "era": "XY",
+   "plays": 83,
+   "total": 83,
+   "nodata": 0
+  },
+  {
+   "code": "PLS",
+   "name": "Plasma Storm",
+   "era": "Black & White",
+   "plays": 138,
+   "total": 138,
+   "nodata": 0
+  },
+  {
+   "code": "PLB",
+   "name": "Plasma Blast",
+   "era": "Black & White",
+   "plays": 105,
+   "total": 105,
+   "nodata": 0
+  },
+  {
+   "code": "SUM",
+   "name": "Sun & Moon",
+   "era": "Sun & Moon",
+   "plays": 172,
+   "total": 172,
+   "nodata": 0
+  },
+  {
+   "code": "GRI",
+   "name": "Guardians Rising",
+   "era": "Sun & Moon",
+   "plays": 169,
+   "total": 169,
+   "nodata": 0
+  },
+  {
+   "code": "FLI",
+   "name": "Forbidden Light",
+   "era": "Sun & Moon",
+   "plays": 146,
+   "total": 146,
+   "nodata": 0
+  },
+  {
+   "code": "CEC",
+   "name": "Cosmic Eclipse",
+   "era": "Sun & Moon",
+   "plays": 271,
+   "total": 271,
+   "nodata": 0
+  },
+  {
+   "code": "CPA",
+   "name": "Champion's Path",
+   "era": "Other",
+   "plays": 80,
+   "total": 80,
+   "nodata": 0
+  },
+  {
+   "code": "SHF",
+   "name": "Shining Fates",
+   "era": "Sword & Shield",
+   "plays": 73,
+   "total": 73,
+   "nodata": 0
+  },
+  {
+   "code": "BRS",
+   "name": "Brilliant Stars",
+   "era": "Sword & Shield",
+   "plays": 186,
+   "total": 186,
+   "nodata": 0
+  },
+  {
+   "code": "CRZ",
+   "name": "Crown Zenith",
+   "era": "Sword & Shield",
+   "plays": 160,
+   "total": 160,
+   "nodata": 0
+  },
+  {
+   "code": "SFA",
+   "name": "Shrouded Fable",
+   "era": "Scarlet & Violet",
+   "plays": 99,
+   "total": 99,
+   "nodata": 0
+  },
+  {
+   "code": "BLK",
+   "name": "Black Bolt",
+   "era": "Scarlet & Violet",
+   "plays": 172,
+   "total": 172,
+   "nodata": 0
+  },
+  {
+   "code": "SHFSV",
+   "name": "Shining Fates Shiny Vault",
+   "era": "Sword & Shield",
+   "plays": 122,
+   "total": 122,
+   "nodata": 0
+  },
+  {
+   "code": "CRZGG",
+   "name": "Crown Zenith Galarian Gallery",
+   "era": "Sword & Shield",
+   "plays": 70,
+   "total": 70,
+   "nodata": 0
+  },
+  {
+   "code": "BRSTG",
+   "name": "Brilliant Stars Trainer Gallery",
+   "era": "Sword & Shield",
+   "plays": 30,
+   "total": 30,
+   "nodata": 0
+  },
+  {
+   "code": "ASRTG",
+   "name": "Astral Radiance Trainer Gallery",
+   "era": "Sword & Shield",
+   "plays": 30,
+   "total": 30,
+   "nodata": 0
+  },
+  {
+   "code": "LORTG",
+   "name": "Lost Origin Trainer Gallery",
+   "era": "Sword & Shield",
+   "plays": 30,
+   "total": 30,
+   "nodata": 0
+  },
+  {
+   "code": "SITTG",
+   "name": "Silver Tempest Trainer Gallery",
+   "era": "Sword & Shield",
+   "plays": 30,
+   "total": 30,
+   "nodata": 0
+  },
+  {
+   "code": "HIFSV",
+   "name": "Hidden Fates Shiny Vault",
+   "era": "Sun & Moon",
+   "plays": 94,
+   "total": 94,
+   "nodata": 0
+  },
+  {
+   "code": "GENRC",
+   "name": "Generations Radiant Collection",
+   "era": "XY",
+   "plays": 32,
+   "total": 32,
+   "nodata": 0
+  },
+  {
+   "code": "LTRRC",
+   "name": "Legendary Treasures Radiant Collection",
+   "era": "Black & White",
+   "plays": 25,
+   "total": 25,
+   "nodata": 0
+  },
+  {
+   "code": "SWSHP",
+   "name": "Sword & Shield Black Star Promos",
+   "era": "Sword & Shield",
+   "plays": 307,
+   "total": 307,
+   "nodata": 0
+  },
+  {
+   "code": "MEP",
+   "name": "Mega Evolution Black Star Promos",
+   "era": "Mega Evolution",
+   "plays": 118,
+   "total": 119,
+   "nodata": 1
+  }
+ ],
+ "rules": [
+  {
+   "group": "Setting up",
+   "rule": "You start with 7 cards and set 6 Prize cards aside",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Setting up",
+   "rule": "No Basic Pokémon in the first hand: shuffle it back and draw again",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Setting up",
+   "rule": "The other player may draw a card for each of those redraws",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Setting up",
+   "rule": "Those extra cards are a choice: take all, some or none",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Setting up",
+   "rule": "Up to 5 Pokémon on the Bench",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Setting up",
+   "rule": "The winner of the coin flip chooses who goes first",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Setting up",
+   "rule": "A deck holds only 1 ACE SPEC card and only 1 Radiant Pokémon",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "Draw a card at the start of each turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "An empty deck at the start of your turn loses the match",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "The player who goes first can’t attack on that turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "The player who goes first can’t play a Supporter on that turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "The second player can attack and play a Supporter straight away",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "One Energy from your hand each turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "One Supporter each turn, and as many Items as you like",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "One Stadium each turn; a new one replaces the old, never one with the same name",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "One Tool on each Pokémon",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Your turn",
+   "rule": "An Ability that says “once during your turn” works once",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "An Evolution goes on the Pokémon it evolves from, and keeps its damage and Energy",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "Evolving cures Special Conditions",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "No evolving on either player’s first turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "Not on the turn a Pokémon was played, and not twice in one turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "A Pokémon BREAK keeps the attacks of the Pokémon under it",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "Evolving into an XY Mega Evolution (M … EX) ends your turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Evolving",
+   "rule": "Fossils are played as Basic Pokémon",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Retreating",
+   "rule": "Retreat once a turn by discarding the Energy it costs",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Retreating",
+   "rule": "Not without the Energy",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Retreating",
+   "rule": "You choose which Energy to discard",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Retreating",
+   "rule": "Going to the Bench cures Special Conditions",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "An attack needs its Energy: the right types, and any type for Colorless",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "Weakness doubles the damage",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "Resistance takes 30 off",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "Attacking ends your turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "One GX attack in a game",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "One VSTAR Power in a game",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Attacking",
+   "rule": "Benched Pokémon ex with the Tera rule take no damage from attacks",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special Conditions",
+   "rule": "Asleep: can’t attack or retreat; a flip between turns wakes it on heads",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special Conditions",
+   "rule": "Paralyzed: can’t attack or retreat for one turn",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special Conditions",
+   "rule": "Confused: tails means the attack fails and it takes 30",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special Conditions",
+   "rule": "Poisoned: 10 damage between turns",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special Conditions",
+   "rule": "Burned: 20 damage between turns, then a flip; heads clears it",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special Conditions",
+   "rule": "Asleep, Paralyzed and Confused replace each other; Poison and Burn add up",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Knock Outs",
+   "rule": "A Knock Out takes 1 Prize card, and everything attached goes to the discard pile",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Knock Outs",
+   "rule": "2 Prize cards for ex, EX, GX and V; 3 for VMAX, TAG TEAM and Mega Evolution ex",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Knock Outs",
+   "rule": "The owner picks which Benched Pokémon comes in",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Winning",
+   "rule": "Take your last Prize card",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Winning",
+   "rule": "The other player has no Pokémon left in play",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Winning",
+   "rule": "Both win at the same moment: a new game decides the match",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special cards",
+   "rule": "V-UNION: four cards that make one Pokémon",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special cards",
+   "rule": "A Pokémon LEGEND: both halves together from the hand",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special cards",
+   "rule": "A Pokémon LV.X goes on the Active Pokémon and keeps its attacks",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special cards",
+   "rule": "Prism Star cards: one of each in a deck, and they go to the Lost Zone",
+   "plays": true,
+   "tested": true
+  },
+  {
+   "group": "Special cards",
+   "rule": "Restored Pokémon come into play only through their Fossil",
+   "plays": true,
+   "tested": true
+  }
+ ],
+ "start": {
+  "facts": 119,
+  "gx": 136,
+  "oldatt": 643,
+  "abuse": 323,
+  "abplay": 150,
+  "abhit": 80,
+  "abon": 646,
+  "supp": 325,
+  "fossil": 16,
+  "item": 264,
+  "board": 169,
+  "att": 1049
+ },
+ "history": [
+  {
+   "v": "v104",
+   "day": "2026-12-25",
+   "plays": 6419,
+   "rules": 37
+  },
+  {
+   "v": "v105",
+   "day": "2026-12-25",
+   "plays": 7081,
+   "rules": 38
+  },
+  {
+   "v": "v106",
+   "day": "2026-12-25",
+   "plays": 7130,
+   "rules": 38
+  },
+  {
+   "v": "v107",
+   "day": "2026-12-25",
+   "plays": 7130,
+   "rules": 38
+  },
+  {
+   "v": "v108",
+   "day": "2026-12-25",
+   "plays": 7130,
+   "rules": 38
+  },
+  {
+   "v": "v112",
+   "day": "2026-12-26",
+   "plays": 8320,
+   "rules": 38
+  },
+  {
+   "v": "v113",
+   "day": "2026-12-26",
+   "plays": 8320,
+   "rules": 38
+  },
+  {
+   "v": "v114",
+   "day": "2026-12-26",
+   "plays": 8419,
+   "rules": 39
+  },
+  {
+   "v": "v115",
+   "day": "2026-12-26",
+   "plays": 8729,
+   "rules": 39
+  },
+  {
+   "v": "v116",
+   "day": "2026-12-26",
+   "plays": 9291,
+   "rules": 39
+  },
+  {
+   "v": "v117",
+   "day": "2026-12-26",
+   "plays": 9699,
+   "rules": 39
+  },
+  {
+   "v": "v118",
+   "day": "2026-12-26",
+   "plays": 10142,
+   "rules": 39
+  },
+  {
+   "v": "v119",
+   "day": "2026-12-26",
+   "plays": 10157,
+   "rules": 39
+  },
+  {
+   "v": "v120",
+   "day": "2026-12-26",
+   "plays": 10377,
+   "rules": 39
+  },
+  {
+   "v": "v121",
+   "day": "2026-12-26",
+   "plays": 10425,
+   "rules": 39
+  },
+  {
+   "v": "v123",
+   "day": "2026-12-26",
+   "plays": 10470,
+   "rules": 39
+  },
+  {
+   "v": "v124",
+   "day": "2026-12-26",
+   "plays": 10501,
+   "rules": 39
+  },
+  {
+   "v": "v125",
+   "day": "2026-12-26",
+   "plays": 10529,
+   "rules": 39
+  },
+  {
+   "v": "v126",
+   "day": "2026-12-26",
+   "plays": 10691,
+   "rules": 39
+  },
+  {
+   "v": "v127",
+   "day": "2026-12-26",
+   "plays": 10871,
+   "rules": 39
+  },
+  {
+   "v": "v128",
+   "day": "2026-12-26",
+   "plays": 11107,
+   "rules": 39
+  },
+  {
+   "v": "v129",
+   "day": "2026-12-26",
+   "plays": 11263,
+   "rules": 39
+  },
+  {
+   "v": "v130",
+   "day": "2026-12-26",
+   "plays": 11281,
+   "rules": 39
+  },
+  {
+   "v": "v131",
+   "day": "2026-12-26",
+   "plays": 11300,
+   "rules": 39
+  },
+  {
+   "v": "v132",
+   "day": "2026-12-27",
+   "plays": 11617,
+   "rules": 41
+  },
+  {
+   "v": "v133",
+   "day": "2026-12-27",
+   "plays": 11617,
+   "rules": 41
+  },
+  {
+   "v": "v135",
+   "day": "2026-12-27",
+   "plays": 12534,
+   "rules": 41
+  },
+  {
+   "v": "v136",
+   "day": "2026-12-27",
+   "plays": 12765,
+   "rules": 41
+  },
+  {
+   "v": "v138",
+   "day": "2026-12-27",
+   "plays": 12765,
+   "rules": 49
+  },
+  {
+   "v": "v139",
+   "day": "2026-12-27",
+   "plays": 13242,
+   "rules": 52
+  },
+  {
+   "v": "v141",
+   "day": "2026-12-27",
+   "plays": 13242,
+   "rules": 52
+  },
+  {
+   "v": "v145",
+   "day": "2026-12-27",
+   "plays": 13247,
+   "rules": 52
+  },
+  {
+   "v": "v155",
+   "day": "2026-12-28",
+   "plays": 13365,
+   "rules": 52
+  },
+  {
+   "v": "v156",
+   "day": "2026-12-28",
+   "plays": 13365,
+   "rules": 52
+  }
+ ]
+}

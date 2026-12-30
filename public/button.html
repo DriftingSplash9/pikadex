@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="/see.js?v=933b8cc3b4"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>Don't Press the Button · Pikadex</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=24ad62ef41">
+<!-- v61: Keeps the core willpower timer, 3D tilting button, local best time, and classic fake-out jumpscare,
+     upgraded with Canvas 2D FX, procedural Web Audio sound design, expressive button moods, and 24 interactive ADHD-brain-
+     tickling persuasion tricks. Local browser storage only (never touches D1). -->
+<style>
+:root{
+  --ink:#13263d;--muted:#4d627a;--glass:rgba(255,255,255,.80);--glass-strong:rgba(255,255,255,.93);
+  --line:rgba(19,38,61,.14);--bg1:#cbe7fa;--bg2:#eef8f3;--bg3:#dbeafe;
+  --accent:#ef2b3c;--good:#12804d;--gold:#d97706;--purple:#7c3aed;
+  --shadow:0 18px 44px rgba(10,24,48,.18);
+  color-scheme:light;
+}
+.dark{
+  --ink:#edf4ff;--muted:#9fb4cf;--glass:rgba(15,24,42,.80);--glass-strong:rgba(15,24,42,.94);
+  --line:rgba(255,255,255,.14);--bg1:#070d1a;--bg2:#101c31;--bg3:#1a1433;
+  --accent:#ff3b4f;--good:#4ade80;--gold:#fbbf24;--purple:#a78bfa;
+  --shadow:0 22px 54px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+html{overflow-x:clip}
+body{
+  font:600 calc(15px*var(--ts,1))/1.45 Nunito,system-ui,sans-serif;
+  color:var(--ink);
+  background:radial-gradient(ellipse 90% 70% at 50% 25%,var(--bg2),var(--bg1) 70%,var(--bg3) 100%) fixed;
+  overflow-x:hidden;
+  transition:background .8s ease,filter .25s ease;
+}
+body.phase-caution{--bg2:#fff5db;--bg1:#fde2c4;--bg3:#f8d2b4}
+.dark body.phase-caution{--bg2:#261a0e;--bg1:#160f09;--bg3:#2b1218}
+body.phase-hypno{--bg2:#f0e7ff;--bg1:#d9d0ff;--bg3:#ffd6ee}
+.dark body.phase-hypno{--bg2:#1c1136;--bg1:#0e0921;--bg3:#290f2b}
+body.phase-shiny{--bg2:#ecfeff;--bg1:#fef3c7;--bg3:#f5d0fe}
+.dark body.phase-shiny{--bg2:#0d2536;--bg1:#1e1633;--bg3:#2c1428}
+body.phase-alert{--bg2:#ffe4e6;--bg1:#fecdd3;--bg3:#fca5a5}
+.dark body.phase-alert{--bg2:#2e0a12;--bg1:#180509;--bg3:#330916}
+body.phase-overdrive{--bg2:#e0e7ff;--bg1:#fae8ff;--bg3:#cffafe}
+.dark body.phase-overdrive{--bg2:#09152b;--bg1:#1d0a30;--bg3:#08222a}
+body.glitching{animation:glitchbody .14s steps(2) 4}
+@keyframes glitchbody{
+  0%{filter:hue-rotate(0deg) contrast(1.2)}
+  25%{filter:hue-rotate(90deg) saturate(2) contrast(1.4);transform:translateX(3px)}
+  50%{filter:hue-rotate(-70deg) contrast(1.3);transform:translateX(-3px)}
+  75%{filter:invert(.08) contrast(1.35);transform:translateY(2px)}
+  100%{filter:none;transform:none}
+}
+
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+.hazard-bar{
+  position:fixed;left:0;right:0;height:14px;z-index:15;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:repeating-linear-gradient(-45deg,#facc15 0 16px,#111827 16px 32px);
+  box-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+.hazard-bar.top{top:0}.hazard-bar.bot{bottom:0}
+body.show-hazard .hazard-bar{opacity:.92}
+
+.disco-banner{
+  position:fixed;top:64px;left:50%;transform:translateX(-50%) scale(.8);z-index:16;pointer-events:none;
+  opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1);
+  padding:8px 22px;border-radius:999px;font:700 20px/1.1 Fredoka,Nunito,sans-serif;letter-spacing:.06em;
+  color:#fff;background:linear-gradient(90deg,#ec4899,#8b5cf6,#06b6d4,#10b981,#f59e0b,#ec4899);
+  background-size:250% 100%;box-shadow:0 0 28px rgba(236,72,153,.75),0 0 56px rgba(139,92,246,.5);
+}
+body.show-disco .disco-banner{opacity:1;transform:translateX(-50%) scale(1);animation:rainbowSlide 2s linear infinite}
+@keyframes rainbowSlide{to{background-position:250% 0}}
+
+.wrap{
+  position:relative;z-index:5;max-width:860px;min-height:100vh;margin:0 auto;
+  padding:max(12px,env(safe-area-inset-top)) 16px max(34px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+}
+
+header{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.back{
+  display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  font-size:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);flex:none;
+  transition:transform .15s,background .15s;
+}
+.back:hover{transform:scale(1.06);background:var(--glass-strong)}
+.title-col{flex:1;min-width:165px}
+h1{font:700 clamp(21px,4.5vw,28px)/1.1 Fredoka,Nunito,sans-serif;margin:0;letter-spacing:-.01em}
+.rank-row{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+.pill-badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;
+  font-size:calc(12px*var(--ts,1));font-weight:800;background:var(--glass);border:1px solid var(--line);
+  color:var(--ink);
+}
+.pill-badge.streak{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.45);color:var(--gold);display:none}
+.pill-badge.streak.on{display:inline-flex}
+
+.hdr-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip-btn{
+  appearance:none;border:1px solid var(--line);background:var(--glass);color:var(--ink);
+  border-radius:999px;padding:7px 12px;min-height:38px;cursor:pointer;
+  font:800 calc(13px*var(--ts,1))/1 Nunito,sans-serif;display:inline-flex;align-items:center;gap:5px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .14s,background .15s,border-color .15s;
+}
+.chip-btn:hover{transform:translateY(-1px);background:var(--glass-strong)}
+.chip-btn:active{transform:scale(.96)}
+.chip-btn.dare{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(239,68,68,.3)}
+.chip-btn.dare:hover{filter:brightness(1.08)}
+
+.stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;text-align:center;padding:6px 0 12px;
+}
+
+.timer-box{display:flex;flex-direction:column;align-items:center;gap:2px}
+.lbl{color:var(--muted);font-size:calc(13px*var(--ts,1));font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.timer{
+  font:700 clamp(56px,13vw,98px)/1 Fredoka,Nunito,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:1px;
+  text-shadow:0 1px 0 #9fb3c8,0 2px 0 #8aa0b8,0 3px 0 #7a90a8,0 4px 0 #6a8098,0 8px 18px rgba(0,0,0,.22);
+}
+.dark .timer{
+  text-shadow:0 1px 0 #3a4a64,0 2px 0 #334259,0 3px 0 #2c3a4f,0 4px 0 #253245,0 10px 24px rgba(0,0,0,.55);
+}
+
+.tempt-meter{
+  width:min(360px,88vw);display:flex;align-items:center;gap:8px;
+  font-size:calc(12px*var(--ts,1));font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;
+}
+.tempt-track{flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden;position:relative}
+.tempt-fill{
+  height:100%;width:8%;border-radius:999px;
+  background:linear-gradient(90deg,#22c55e,#eab308,#f97316,#ef4444,#d946ef);
+  transition:width .5s cubic-bezier(.2,.9,.3,1);
+}
+
+.msg{
+  min-height:2.4em;max-width:560px;margin:0;padding:8px 16px;border-radius:16px;
+  background:var(--glass);border:1px solid var(--line);
+  font-size:calc(16px*var(--ts,1));font-weight:800;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .2s,border-color .2s;
+}
+.msg.pop-msg{animation:msgBounce .32s cubic-bezier(.2,1.5,.4,1)}
+@keyframes msgBounce{0%{transform:scale(.94)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* ===== SOUPED-UP 3D BUTTON RIG ===== */
+.rig-wrap{
+  position:relative;display:grid;place-items:center;
+  width:min(350px,84vw);aspect-ratio:1;margin:-18px 0 -30px;
+  transition:transform .35s cubic-bezier(.2,1.35,.4,1);
+}
+.rig-wrap.smol{transform:scale(.48)}
+.rig-wrap.dodging{transition:transform .22s cubic-bezier(.2,1.4,.4,1)}
+
+.aura{
+  position:absolute;inset:8%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(239,43,60,.36),rgba(239,43,60,.08) 55%,transparent 72%);
+  filter:blur(16px);opacity:.55;transition:opacity .35s,transform .35s,background .35s;
+}
+.rig-wrap.tempting .aura{opacity:1;transform:scale(1.18)}
+.rig-wrap.shiny .aura{
+  background:conic-gradient(from 0deg,#f43f5e,#f59e0b,#10b981,#06b6d4,#8b5cf6,#ec4899,#f43f5e);
+  opacity:.88;filter:blur(22px);animation:spinAura 3s linear infinite;
+}
+.rig-wrap.electric .aura{
+  background:radial-gradient(circle,rgba(56,189,248,.75),rgba(139,92,246,.35) 55%,transparent 74%);
+  opacity:1;transform:scale(1.25);
+}
+@keyframes spinAura{to{transform:rotate(360deg) scale(1.16)}}
+
+.rig{perspective:950px;width:100%;height:100%;position:relative}
+.scene3d{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transform:rotateX(calc(50deg + var(--rx,0deg))) rotateZ(var(--rz,0deg));
+  transition:transform .22s ease-out;
+}
+.shadow3d{
+  position:absolute;inset:6%;border-radius:50%;   /* v157: at -2% the tilted shadow reached past a phone's right edge and made the page wider than the screen */
+  background:radial-gradient(closest-side,rgba(0,0,0,.44),rgba(0,0,0,.15) 60%,transparent);
+  transform:translateZ(-4px) scale(1.1);
+}
+.plate{position:absolute;inset:3%;transform-style:preserve-3d}
+.plate i{position:absolute;inset:0;border-radius:50%;background:#181e2c;transform:translateZ(calc(var(--k) * 2.2px))}
+.plate i:nth-child(odd){background:#1f2738}
+.plate i:last-child{
+  background:radial-gradient(circle at 38% 30%,#64728f,#2a3347 64%,#171d2b 100%);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.10),inset 0 0 0 11px rgba(0,0,0,.22),0 0 28px rgba(239,43,60,.18);
+}
+.collar{
+  position:absolute;inset:12%;border-radius:50%;pointer-events:none;
+  transform:translateZ(20px);
+  border:3px solid rgba(255,90,105,.38);
+  box-shadow:0 0 18px rgba(239,43,60,.35),inset 0 0 14px rgba(239,43,60,.28);
+  transition:border-color .3s,box-shadow .3s;
+}
+.rig-wrap.tempting .collar{
+  border-color:rgba(255,215,64,.85);
+  box-shadow:0 0 26px rgba(250,204,21,.75),inset 0 0 18px rgba(239,43,60,.5);
+}
+.rig-wrap.shiny .collar{
+  border-color:#67e8f9;
+  box-shadow:0 0 32px rgba(103,232,249,.9),inset 0 0 20px rgba(244,114,182,.65);
+}
+.bolt{
+  position:absolute;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#cbd5e1,#475569 75%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 2px 3px rgba(0,0,0,.5);
+  transform:translateZ(20px);pointer-events:none;
+}
+.bolt.b1{top:13%;left:48%}.bolt.b2{bottom:13%;left:48%}.bolt.b3{left:13%;top:48%}.bolt.b4{right:13%;top:48%}
+
+.big3d{
+  position:absolute;inset:18%;border:0;padding:0;margin:0;background:none;cursor:pointer;
+  transform-style:preserve-3d;transform:translateZ(20px);--h:3.3px;border-radius:50%;
+  -webkit-tap-highlight-color:transparent;
+}
+.big3d i{
+  position:absolute;inset:0;border-radius:50%;background:#7c0a18;
+  transform:translateZ(calc(var(--k) * var(--h)));transition:transform .08s cubic-bezier(.3,1.5,.5,1);
+}
+.big3d i:nth-child(odd){background:#961122}
+.big3d .cap{
+  position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;
+  transform:translateZ(calc(12 * var(--h)));
+  transition:transform .08s cubic-bezier(.3,1.5,.5,1),filter .2s,background .35s;
+  background:
+    radial-gradient(ellipse 65% 42% at 38% 24%,rgba(255,255,255,.58),transparent 60%),
+    radial-gradient(circle at 38% 30%,#ff9e9e 0,#f42c3e 42%,#b5101d 88%,#7d0914 100%);
+  box-shadow:
+    inset 0 -14px 24px rgba(0,0,0,.32),
+    inset 0 10px 22px rgba(255,255,255,.35),
+    0 6px 24px rgba(239,43,60,.45);
+  color:#fff;font:700 22px/1.08 Fredoka,Nunito,sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.35);
+  overflow:hidden;
+}
+.big3d:hover .cap{filter:brightness(1.08) saturate(1.12)}
+.big3d.down{--h:0.9px}
+.big3d:focus-visible{outline:none}
+.big3d:focus-visible .cap{box-shadow:0 0 0 6px #38bdf8,inset 0 -14px 24px rgba(0,0,0,.32)}
+
+.rig-wrap.shiny .big3d .cap{
+  background:
+    radial-gradient(ellipse 65% 42% at 38% 24%,rgba(255,255,255,.78),transparent 60%),
+    conic-gradient(from 30deg,#fb7185,#fbbf24,#34d399,#38bdf8,#a78bfa,#f472b6,#fb7185);
+  box-shadow:inset 0 -12px 24px rgba(0,0,0,.22),inset 0 10px 24px rgba(255,255,255,.55),0 0 38px rgba(167,139,250,.85);
+  text-shadow:0 2px 8px rgba(0,0,0,.55);
+}
+
+.puppy-eyes{
+  position:absolute;inset:0;display:none;align-items:center;justify-content:center;gap:22px;
+  pointer-events:none;z-index:3;padding-bottom:14px;
+}
+.rig-wrap.puppy .puppy-eyes{display:flex}
+.rig-wrap.puppy .cap-txt{margin-top:58px;font-size:16px}
+.p-eye{
+  width:42px;height:46px;border-radius:50%;background:#111827;position:relative;
+  box-shadow:0 0 0 4px rgba(255,255,255,.9),0 6px 12px rgba(0,0,0,.35);
+  overflow:hidden;animation:puppyBlink 3.4s infinite;
+}
+.p-pupil{
+  position:absolute;width:20px;height:20px;border-radius:50%;background:#000;
+  left:11px;top:13px;transition:transform .08s linear;
+}
+.p-spark1{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;top:6px;left:7px}
+.p-spark2{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;bottom:8px;right:8px;opacity:.9}
+.p-tear{
+  position:absolute;bottom:-4px;left:50%;width:10px;height:12px;border-radius:50% 50% 50% 50% / 30% 30% 70% 70%;
+  background:#7dd3fc;transform:translateX(-50%);opacity:.85;animation:tearWobble 1.2s ease-in-out infinite;
+}
+@keyframes puppyBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes tearWobble{50%{transform:translateX(-50%) translateY(2px) scale(1.1)}}
+
+.notif-badge{
+  position:absolute;top:12%;right:10%;z-index:12;display:none;place-items:center;
+  min-width:52px;height:52px;padding:0 12px;border-radius:999px;
+  background:linear-gradient(180deg,#ff3b30,#d70015);color:#fff;
+  font:800 22px/1 Fredoka,Nunito,sans-serif;
+  border:4px solid #fff;box-shadow:0 8px 24px rgba(215,0,21,.65);
+  pointer-events:none;
+}
+.rig-wrap.unread .notif-badge{display:grid;animation:badgeBounce .65s cubic-bezier(.2,1.6,.4,1) infinite}
+@keyframes badgeBounce{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-10px) scale(1.14) rotate(-6deg)}}
+
+@media (prefers-reduced-motion:no-preference){
+  .rig-wrap.tempting .big3d .cap{animation:temptPulse 1.05s ease-in-out infinite}
+  .rig-wrap.puppy .big3d{animation:puppyTremble .22s ease-in-out infinite}
+  .shake{animation:shake .45s}
+}
+html.still .rig-wrap.tempting .big3d .cap,
+html.still .rig-wrap.puppy .big3d,
+html.still .rig-wrap.unread .notif-badge,
+html.still .rig-wrap.shiny .aura{animation:none!important}
+@keyframes temptPulse{50%{filter:brightness(1.24) saturate(1.25)}}
+@keyframes puppyTremble{0%,100%{transform:translateZ(20px) translateX(0)}50%{transform:translateZ(20px) translateX(2px)}}
+@keyframes shake{15%,55%{transform:translate(-9px,3px)}35%,75%{transform:translate(9px,-3px)}90%{transform:translate(-3px,1px)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:640px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{
+  background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:10px 8px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.stat b{display:block;font:700 22px/1.15 Fredoka,Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:calc(11.5px*var(--ts,1));font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.foot{color:var(--muted);font-size:calc(13px*var(--ts,1));max-width:580px;margin:2px 0 0}
+
+/* ===== FLOATING INTERACTIVE TRAP POP-UPS ===== */
+.pops{position:fixed;inset:0;pointer-events:none;z-index:22;overflow:hidden}
+.pop{
+  position:absolute;width:min(340px,90vw);
+  transform:perspective(850px) rotateX(4deg) rotateY(var(--py,0deg));
+  transition:transform .2s,box-shadow .2s;pointer-events:auto;
+  background:var(--glass-strong);border:1.5px solid var(--line);border-radius:20px;
+  padding:15px 15px 13px;box-shadow:var(--shadow);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);text-align:left;
+}
+.pop.style-warn{border-color:#f59e0b;box-shadow:0 18px 42px rgba(245,158,11,.28)}
+.pop.style-gold{border-color:#fbbf24;background:linear-gradient(155deg,rgba(254,243,199,.95),rgba(255,255,255,.93))}
+.dark .pop.style-gold{background:linear-gradient(155deg,rgba(56,38,8,.95),rgba(18,24,42,.95))}
+.pop.style-glitch{border-color:#ef4444;font-family:"JetBrains Mono",monospace}
+.pop.style-disco{border-color:#ec4899;box-shadow:0 0 32px rgba(236,72,153,.42)}
+.pop.style-captcha{border-color:#3b82f6}
+.pop-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.pop-tag{
+  font-size:calc(11px*var(--ts,1));font-weight:800;text-transform:uppercase;letter-spacing:.07em;
+  padding:2px 8px;border-radius:999px;background:rgba(124,58,237,.14);color:var(--purple);
+}
+.pop h2{margin:0 0 5px;font:700 calc(18px*var(--ts,1))/1.2 Fredoka,Nunito,sans-serif}
+.pop p{margin:0 0 10px;color:var(--muted);font-size:calc(14px*var(--ts,1));line-height:1.4}
+.pop .row{display:flex;gap:8px;flex-wrap:wrap}
+.pop button{
+  flex:1;min-width:96px;min-height:42px;border-radius:999px;
+  font:800 calc(14px*var(--ts,1)) Nunito,sans-serif;cursor:pointer;padding:8px 12px;
+  transition:transform .12s,filter .12s;
+}
+.pop button:active{transform:scale(.96)}
+.pop .yes{border:0;background:linear-gradient(180deg,#ff4b5c,#d91b2c);color:#fff;box-shadow:0 6px 16px rgba(239,43,60,.34)}
+.pop .yes:hover{filter:brightness(1.08)}
+.pop .no{border:1.5px solid var(--line);background:transparent;color:var(--ink)}
+.pop .no:hover{background:rgba(127,127,127,.1)}
+.pop .good-btn{border:0;background:linear-gradient(180deg,#22c55e,#15803d);color:#fff}
+.pop .bar{height:4px;border-radius:2px;background:var(--line);margin-top:11px;overflow:hidden}
+.pop .bar i{display:block;height:100%;background:var(--muted);transform-origin:left}
+
+.load99-wrap{margin:8px 0 10px;background:var(--line);border-radius:999px;height:16px;overflow:hidden;position:relative}
+.load99-fill{height:100%;width:0%;background:linear-gradient(90deg,#3b82f6,#8b5cf6,#ec4899);transition:width .18s linear}
+.load99-pct{position:absolute;inset:0;display:grid;place-items:center;font:800 11px/1 "JetBrains Mono",monospace;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+.bubble-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 10px}
+.b-orb{
+  aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;min-height:38px!important;min-width:0!important;padding:0!important;
+  background:radial-gradient(circle at 35% 30%,#fff,#93c5fd 45%,#3b82f6 100%);
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,.22),0 3px 8px rgba(59,130,246,.35);
+  font-size:16px!important;display:grid;place-items:center;transition:transform .14s;
+}
+.b-orb.popped{
+  background:var(--line);box-shadow:none;transform:scale(.76);opacity:.45;cursor:default;
+}
+
+.legal-scroll{
+  max-height:76px;overflow-y:auto;padding:8px;border-radius:10px;background:rgba(127,127,127,.1);
+  border:1px solid var(--line);font-size:calc(12px*var(--ts,1));color:var(--muted);margin-bottom:10px;line-height:1.4;
+}
+.countdown-num{
+  font:700 44px/1 Fredoka,Nunito,sans-serif;color:#ef4444;text-align:center;margin:4px 0 8px;
+  text-shadow:0 0 18px rgba(239,68,68,.45);
+}
+.stroop-word{
+  font:900 28px/1.1 Fredoka,Nunito,sans-serif;letter-spacing:.08em;text-align:center;
+  padding:8px;border-radius:12px;background:rgba(127,127,127,.1);margin:4px 0 10px;
+}
+.captcha-box{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+  border:1.5px solid var(--line);background:rgba(127,127,127,.08);margin-bottom:10px;
+}
+.captcha-chk{
+  width:26px;height:26px;border-radius:6px;border:2px solid #3b82f6;background:var(--glass-strong);
+  display:grid;place-items:center;cursor:pointer;flex:none;font-size:16px;
+}
+.fake-x{
+  min-width:30px!important;min-height:30px!important;width:30px;height:30px;flex:none!important;padding:0!important;
+  border-radius:50%!important;border:1px solid rgba(239,68,68,.45)!important;background:rgba(239,68,68,.14)!important;
+  color:#ef4444!important;font-size:14px!important;
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .pop{animation:popin .28s cubic-bezier(.2,1.45,.4,1) both}
+}
+@keyframes popin{from{opacity:0;transform:perspective(700px) translateZ(-240px) rotateY(var(--py0,-65deg)) rotateX(22deg) scale(.85)}}
+
+.modal-bg{
+  position:fixed;inset:0;z-index:40;background:rgba(6,12,24,.62);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;place-items:center;padding:16px;
+}
+.modal-bg.open{display:grid}
+.modal{
+  width:min(680px,96vw);max-height:84vh;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--glass-strong);border:1.5px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+}
+.modal-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 18px 12px;border-bottom:1px solid var(--line);
+}
+.modal-h h2{margin:0;font:700 22px/1.1 Fredoka,Nunito,sans-serif}
+.modal-body{padding:14px 18px 18px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.trick-card{
+  padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--glass);
+  text-align:left;font-size:calc(13px*var(--ts,1));
+}
+.trick-card.seen{border-color:rgba(18,128,77,.45)}
+.trick-card.gotme{border-color:rgba(239,43,60,.5)}
+.trick-card b{display:block;font-size:calc(14px*var(--ts,1));margin-bottom:2px}
+.trick-card small{color:var(--muted);display:block}
+
+/* ===== ICONIC FAKE-OUT JUMPSCARE (SOUPED UP) ===== */
+.boo{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:radial-gradient(circle,#360000 0,#000 68%);cursor:pointer;overflow:hidden}
+.boo.on{display:grid}
+.boo .face{display:grid;place-items:center}
+.boo svg{width:min(142vw,120vh);height:auto;filter:contrast(1.3) drop-shadow(0 0 40px rgba(255,0,0,.6))}
+.boo.on .face{animation:closer 2.2s steps(1) both}
+.boo.on::before{content:'';position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.26;background:repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.65) 0 2px,transparent 2px 5px);animation:static .06s steps(3) infinite}
+.boo.on .jaw{transform-origin:200px 268px;animation:jaw .85s cubic-bezier(.5,0,.3,1) .12s both}
+.boo.on .eyes{transform-origin:200px 165px;animation:eyes 2.2s steps(1) both}
+@keyframes closer{0%{transform:none}46%{transform:scale(1.52) translateY(4%)}}
+@keyframes static{33%{transform:translate(8px,-12px)}66%{transform:translate(-10px,6px)}}
+@keyframes jaw{to{transform:scaleY(1.82) scaleX(.9)}}
+@keyframes eyes{0%{transform:none}46%{transform:scale(1.22)}}
+.boo.on svg{animation:lunge .16s cubic-bezier(.3,1.5,.5,1) both,jitter .055s steps(2) .16s infinite,flick 2.2s steps(1) both}
+.boo.on::after{content:'';position:absolute;inset:0;background:#b80000;mix-blend-mode:multiply;animation:redflash .48s steps(1) 3 both;pointer-events:none}
+@keyframes lunge{from{transform:scale(.04)}to{transform:scale(1)}}
+@keyframes jitter{50%{transform:translate(-12px,8px) rotate(-1.8deg) scale(1.05)}}
+@keyframes flick{0%,100%{opacity:1}31%{opacity:.12}33%{opacity:1}62%{opacity:0}64%{opacity:1}}
+@keyframes redflash{0%{opacity:.92}20%{opacity:0}50%{opacity:.65}60%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .boo.on svg,.boo.on .face,.boo.on .jaw,.boo.on .eyes,.boo.on::before{animation:none}
+  .boo.on::after{animation:none;opacity:0}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="hazard-bar top" aria-hidden="true"></div>
+<div class="hazard-bar bot" aria-hidden="true"></div>
+<div class="disco-banner" aria-hidden="true">✨ FREE DOPAMINE PARTY ✨</div>
+
+<div class="wrap">
+  <header>
+    <a class="back" href="/" aria-label="Back to the binder" title="Back to the binder">‹</a>
+    <div class="title-col">
+      <h1>Don't press the button</h1>
+      <div class="rank-row">
+        <span class="pill-badge" id="rankBadge">🧠 Curious Kitten</span>
+        <span class="pill-badge streak" id="streakBadge">🔥 0x Streak</span>
+      </div>
+    </div>
+    <div class="hdr-actions">
+      <button type="button" class="chip-btn dare" id="btnDare" title="Summon the next persuasion trick right now!">⚡ Dare Me</button>
+      <button type="button" class="chip-btn" id="btnTricks" title="View all 24 persuasion tricks">📖 <span id="tricksCnt">0/24</span></button>
+      <button type="button" class="chip-btn" id="btnMode" title="Switch penalty when you cave: Spooky Jumpscare or Silly Chaos">👻 Scare</button>
+      <button type="button" class="chip-btn" id="btnSound" aria-pressed="true" title="Toggle sound effects">🔊 Sound</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="timer-box">
+      <div class="lbl">You've held out for</div>
+      <div class="timer" id="t" aria-live="off">0:00</div>
+    </div>
+
+    <div class="tempt-meter" aria-label="Temptation level">
+      <span>Temptation</span>
+      <div class="tempt-track"><div class="tempt-fill" id="temptFill"></div></div>
+      <span id="phaseLbl">Lv 1</span>
+    </div>
+
+    <p class="msg" id="msg" role="status">Whatever you do, don't press it. Your brain is about to get a workout.</p>
+
+    <div class="rig-wrap" id="rigWrap">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="notif-badge" id="notifBadge" aria-hidden="true">1</div>
+      <div class="rig">
+        <div class="scene3d" id="scene">
+          <span class="shadow3d" aria-hidden="true"></span>
+          <div class="plate" aria-hidden="true">
+            <i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i>
+          </div>
+          <span class="collar" aria-hidden="true"></span>
+          <span class="bolt b1" aria-hidden="true"></span>
+          <span class="bolt b2" aria-hidden="true"></span>
+          <span class="bolt b3" aria-hidden="true"></span>
+          <span class="bolt b4" aria-hidden="true"></span>
+          <button class="big3d" id="big" type="button" aria-label="Don't press">
+            <i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i>
+            <span class="cap" aria-hidden="true">
+              <span class="puppy-eyes">
+                <span class="p-eye"><span class="p-pupil"></span><span class="p-spark1"></span><span class="p-spark2"></span><span class="p-tear"></span></span>
+                <span class="p-eye"><span class="p-pupil"></span><span class="p-spark1"></span><span class="p-spark2"></span><span class="p-tear"></span></span>
+              </span>
+              <span class="cap-txt" id="capTxt">DON'T<br>PRESS</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="best">0:00</b><span>Best Time</span></div>
+      <div class="stat"><b id="presses">0</b><span>Presses</span></div>
+      <div class="stat"><b id="resisted">0</b><span>Resisted</span></div>
+      <div class="stat"><b id="bestStreak">0</b><span>Best Streak</span></div>
+    </div>
+
+    <p class="foot">Resist the 24 brain-bending persuasion tricks to climb ranks. Pressing the big red button—or falling for a trap—resets your timer! Hit <b>⚡ Dare Me</b> anytime for instant chaos.</p>
+  </main>
+</div>
+
+<div class="pops" id="pops"></div>
+
+<div class="modal-bg" id="tricksModal" role="dialog" aria-modal="true" aria-labelledby="tricksTitle">
+  <div class="modal">
+    <div class="modal-h">
+      <h2 id="tricksTitle">📖 Persuasion Tricks Compendium</h2>
+      <button type="button" class="chip-btn" id="closeTricks">✕ Close</button>
+    </div>
+    <div class="modal-body" id="tricksGrid"></div>
+  </div>
+</div>
+
+<div class="boo" id="boo" role="alert" aria-label="Boo!">
+  <div class="face"><svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs>
+      <radialGradient id="skin" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#e9e4d6"/><stop offset=".55" stop-color="#a9a28e"/><stop offset="1" stop-color="#2b2620"/></radialGradient>
+      <radialGradient id="hole" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#000"/><stop offset=".8" stop-color="#0a0000"/><stop offset="1" stop-color="#3b1a12"/></radialGradient>
+      <radialGradient id="maw" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#140000"/><stop offset="1" stop-color="#5a0a0a"/></radialGradient>
+    </defs>
+    <path d="M120 30 Q200 -6 280 30 Q340 70 344 160 Q350 250 300 330 Q262 398 200 400 Q138 398 100 330 Q50 250 56 160 Q60 70 120 30 Z" fill="url(#skin)"/>
+    <path d="M70 120 Q60 70 120 40 M330 120 Q340 70 280 40" stroke="#111" stroke-width="10" fill="none" opacity=".6"/>
+    <g class="eyes"><path d="M96 128 Q140 96 180 140 Q186 200 140 208 Q96 206 90 168 Q88 146 96 128 Z" fill="url(#hole)"/>
+    <path d="M304 128 Q260 96 220 140 Q214 200 260 208 Q304 206 310 168 Q312 146 304 128 Z" fill="url(#hole)"/>
+    <circle cx="142" cy="160" r="4.5" fill="#fff"/><circle cx="258" cy="160" r="4.5" fill="#fff"/></g>
+    <path d="M138 168 Q134 230 128 300 M262 168 Q266 230 272 300 M150 200 Q152 250 156 296 M250 200 Q248 250 244 296" stroke="#4a0000" stroke-width="6" fill="none" opacity=".75"/>
+    <path d="M190 214 L184 248 L200 242 L216 248 L210 214 Z" fill="#1a1410" opacity=".85"/>
+    <g class="jaw"><path d="M138 272 Q200 252 262 272 Q284 340 238 392 Q200 408 162 392 Q116 340 138 272 Z" fill="url(#maw)"/>
+    <path d="M146 276 L156 296 L166 278 L178 302 L190 280 L200 306 L210 280 L222 302 L234 278 L244 296 L254 276" stroke="#d8cdb4" stroke-width="5" fill="none" stroke-linejoin="bevel"/></g>
+    <path d="M250 40 L232 92 L250 118 L238 150 M86 230 L112 250 L104 284" stroke="#1a120c" stroke-width="3" fill="none" opacity=".7"/>
+  </svg></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const LSK = k => { const u = (window.PPB_ME || {}).id; return u && u !== 'owner' ? 'u.' + u + '.' + k : k; };
+const prefs = (() => { try { return JSON.parse(localStorage.getItem(LSK('ppb-prefs')) || '{}'); } catch { return {}; } })();
+const dark = prefs.theme === 'dark' || (prefs.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.classList.toggle('dark', dark);
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
+
+const KEY = 'ppb-button';
+const S = (() => {
+  const def = {best: 0, presses: 0, resisted: 0, bestStreak: 0, sound: true, scare: true, seen: {}, got: {}};
+  try { return Object.assign(def, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { return def; }
+})();
+if (!S.seen || typeof S.seen !== 'object') S.seen = {};
+if (!S.got || typeof S.got !== 'object') S.got = {};
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+let start = Date.now(), lastMilestone = 0, nextPop = Date.now() + 4200, streak = 0;
+let activeModTimer = 0, activeIntervals = [], dodgeCount = 0, booT = 0;
+
+const fmt = ms => {
+  const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = String(s % 60).padStart(2, '0');
+  return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x;
+};
+
+const RANKS = [
+  [0, '🧠 Curious Kitten'],
+  [3, '⚡ Fidget Fighter'],
+  [7, '🥷 Impulse Ninja'],
+  [12, '🔮 Focus Wizard'],
+  [18, '🛡️ Dopamine Defender'],
+  [26, '🧘 Zen Master'],
+  [40, '😴 Snorlax Legend'],
+];
+
+const MILES = [
+  [10, 'Ten seconds! Easy warm-up… for now.'],
+  [30, 'Thirty seconds of pure executive function!'],
+  [60, 'One full minute! The button is starting to take it personally.'],
+  [120, 'Two minutes! Pikachu is genuinely impressed.'],
+  [300, 'Five minutes! Legendary brain discipline!'],
+  [600, 'Ten minutes! Are you secretly a statue?'],
+  [1800, 'Half an hour! You have the unshakable willpower of a Snorlax.'],
+  [3600, 'ONE HOUR!! Nobody on Earth has ever resisted this hard.'],
+];
+
+function setMsg(text){
+  const el = $('#msg');
+  el.textContent = text;
+  if (!still()){ el.classList.remove('pop-msg'); void el.offsetWidth; el.classList.add('pop-msg'); }
+}
+
+function updateStats(){
+  const held = Date.now() - start;
+  $('#best').textContent = fmt(Math.max(S.best, held));
+  $('#presses').textContent = S.presses;
+  $('#resisted').textContent = S.resisted;
+  $('#bestStreak').textContent = S.bestStreak;
+  const seenCount = Object.keys(S.seen).length;
+  $('#tricksCnt').textContent = seenCount + '/' + TRICKS.length;
+  let rank = RANKS[0][1];
+  for (const [need, name] of RANKS) if (S.resisted >= need) rank = name;
+  $('#rankBadge').textContent = rank;
+  const sb = $('#streakBadge');
+  sb.textContent = '🔥 ' + streak + 'x Streak';
+  sb.classList.toggle('on', streak >= 2);
+
+  const secs = Math.floor(held / 1000);
+  const lvl = Math.min(6, 1 + Math.floor((secs / 22) + (streak / 3)));
+  const pct = Math.min(100, Math.round(10 + secs * 1.1 + streak * 6));
+  $('#temptFill').style.width = pct + '%';
+  $('#phaseLbl').textContent = 'Lv ' + lvl;
+  const phases = ['', 'phase-caution', 'phase-hypno', 'phase-shiny', 'phase-alert', 'phase-overdrive'];
+  const want = phases[lvl - 1];
+  for (const p of phases) if (p) document.body.classList.toggle(p, p === want);
+}
+
+/* ==================== PROCEDURAL WEB AUDIO ENGINE ==================== */
+let ac = null;
+function ensureAudio(){
+  if (!S.sound) return null;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    return ac;
+  } catch { return null; }
+}
+const sfx = {
+  tone(freq, dur, type, vol, slideTo, delay){
+    dur = dur || .12; type = type || 'sine'; vol = vol || .18; delay = delay || 0;
+    const ctx = ensureAudio(); if (!ctx) return;
+    const t = ctx.currentTime + delay, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t + dur);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + dur + .02);
+  },
+  clack(){
+    this.tone(150, .14, 'triangle', .32, 46, 0);
+    this.tone(920, .045, 'square', .14, 240, .01);
+    this.tone(240, .18, 'sine', .16, 110, .06);
+  },
+  pop(){ this.tone(360, .11, 'sine', .16, 680, 0); },
+  ding(){
+    this.tone(1174, .18, 'sine', .18, null, 0);
+    this.tone(1568, .28, 'sine', .14, null, .09);
+  },
+  sparkle(){
+    [660, 880, 1100, 1320, 1760].forEach((f, i) => this.tone(f, .16, 'triangle', .12, null, i * .055));
+  },
+  resist(st){
+    const base = 440 * Math.pow(1.06, Math.min(10, st));
+    this.tone(base, .12, 'triangle', .15, null, 0);
+    this.tone(base * 1.25, .18, 'triangle', .17, null, .07);
+  },
+  bubble(n){ this.tone(300 + n * 75, .09, 'sine', .18, 520 + n * 95, 0); },
+  boing(){ this.tone(210, .24, 'sine', .2, 540, 0); this.tone(540, .18, 'sine', .15, 290, .1); },
+  tick(urgent){ this.tone(urgent ? 980 : 640, .05, 'square', .11, urgent ? 820 : 580, 0); },
+  puppy(){ this.tone(620, .22, 'sine', .14, 480, 0); this.tone(520, .28, 'sine', .12, 390, .18); },
+  glitch(){
+    [90, 840, 160, 1220].forEach((f, i) => this.tone(f, .05, 'sawtooth', .12, f * .6, i * .04));
+  },
+  achievement(){
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.tone(f, .24, 'triangle', .15, null, i * .08));
+  },
+  trombone(){
+    [[311, .28, 0], [293, .28, .3], [277, .28, .6], [261, .65, .9]].forEach(x =>
+      this.tone(x[0], x[1], 'sawtooth', .16, x[2] > .8 ? x[0] * .88 : x[0] * .98, x[2])
+    );
+  },
+  screech(){
+    const ctx = ensureAudio(); if (!ctx) return;
+    const t = ctx.currentTime, out = ctx.createGain(), comp = ctx.createDynamicsCompressor();
+    out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.88, t + .02);
+    out.gain.setValueAtTime(.88, t + 1.2); out.gain.exponentialRampToValueAtTime(.0001, t + 2.1);
+    out.connect(comp); comp.connect(ctx.destination);
+    const n = ctx.createBufferSource(), buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 2.1), ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length * .5);
+    n.buffer = buf; const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 3;
+    bp.frequency.setValueAtTime(2700, t); bp.frequency.exponentialRampToValueAtTime(860, t + 1.6);
+    n.connect(bp); bp.connect(out); n.start(t);
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 24; lg.gain.value = 65; lfo.connect(lg); lfo.start(t); lfo.stop(t + 2.15);
+    for (const pair of [[1180, 'sawtooth'], [1240, 'sawtooth'], [590, 'square'], [92, 'sawtooth']]){
+      const f = pair[0], type = pair[1];
+      const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; og.gain.value = f < 200 ? .55 : .22;
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.38, t + .12); o.frequency.exponentialRampToValueAtTime(f * .44, t + 2.1);
+      if (f > 200) lg.connect(o.frequency);
+      o.connect(og); og.connect(out); o.start(t); o.stop(t + 2.15);
+    }
+  },
+};
+
+/* ==================== CANVAS 2D SPECIAL EFFECTS ==================== */
+const cv = $('#fx'), cx = cv.getContext('2d');
+let W = 0, H = 0, particles = [], rings = [], bolts = [], motes = [];
+function resize(){
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (!motes.length){
+    for (let i = 0; i < 34; i++){
+      motes.push({x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 3.5, vx: (Math.random() - .5) * .35, vy: -.15 - Math.random() * .4, a: .18 + Math.random() * .35, hue: Math.random() * 360});
+    }
+  }
+}
+resize();
+addEventListener('resize', resize);
+
+function btnCenter(){
+  const r = $('#big').getBoundingClientRect();
+  return {x: r.left + r.width / 2, y: r.top + r.height / 2};
+}
+
+function burst(x, y, count, palette, emoji){
+  if (still()) return;
+  count = count || 42;
+  palette = palette || ['#ef4444','#f59e0b','#facc15','#22c55e','#38bdf8','#a855f7','#ec4899'];
+  for (let i = 0; i < count; i++){
+    const ang = Math.random() * Math.PI * 2, spd = 2.2 + Math.random() * 8.5;
+    particles.push({
+      x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 2.4,
+      size: emoji ? 18 + Math.random() * 10 : 4 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .25,
+      color: palette[i % palette.length], emoji: emoji && i % 4 === 0 ? emoji[i % emoji.length] : null,
+      life: 1, decay: .014 + Math.random() * .014, grav: .16,
+    });
+  }
+}
+function shockwave(x, y, color){
+  if (still()) return;
+  rings.push({x: x, y: y, r: 24, max: Math.max(W, H) * .55, color: color || '#ef4444', a: .85});
+}
+function lightningArc(x1, y1, x2, y2, color){
+  if (still()) return;
+  const pts = [{x: x1, y: y1}], segs = 9;
+  for (let i = 1; i < segs; i++){
+    const t = i / segs;
+    pts.push({x: x1 + (x2 - x1) * t + (Math.random() - .5) * 34, y: y1 + (y2 - y1) * t + (Math.random() - .5) * 34});
+  }
+  pts.push({x: x2, y: y2});
+  bolts.push({pts: pts, color: color || '#38bdf8', life: 1});
+}
+
+function drawFX(){
+  cx.clearRect(0, 0, W, H);
+  if (!still()){
+    const isShiny = $('#rigWrap').classList.contains('shiny') || document.body.classList.contains('show-disco');
+    for (const m of motes){
+      m.x += m.vx; m.y += m.vy;
+      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+      if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10;
+      cx.beginPath();
+      cx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      cx.fillStyle = isShiny
+        ? 'hsla(' + ((m.hue + performance.now() * .08) % 360) + ',90%,65%,' + (m.a + .18) + ')'
+        : (dark ? 'rgba(180,215,255,' + m.a + ')' : 'rgba(255,255,255,' + (m.a + .2) + ')');
+      cx.fill();
+    }
+    if ($('#rigWrap').classList.contains('electric') && Math.random() < .18){
+      const c = btnCenter(), ang = Math.random() * Math.PI * 2;
+      lightningArc(c.x + Math.cos(ang) * 70, c.y + Math.sin(ang) * 55, c.x + Math.cos(ang) * 185, c.y + Math.sin(ang) * 165, Math.random() < .5 ? '#38bdf8' : '#c084fc');
+    }
+    for (let i = rings.length - 1; i >= 0; i--){
+      const r = rings[i]; r.r += (r.max - r.r) * .12 + 7; r.a *= .91;
+      cx.beginPath(); cx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+      cx.strokeStyle = r.color; cx.globalAlpha = r.a; cx.lineWidth = 4; cx.stroke(); cx.globalAlpha = 1;
+      if (r.a < .03) rings.splice(i, 1);
+    }
+    for (let i = bolts.length - 1; i >= 0; i--){
+      const b = bolts[i]; b.life -= .11;
+      cx.beginPath(); cx.moveTo(b.pts[0].x, b.pts[0].y);
+      for (let j = 1; j < b.pts.length; j++) cx.lineTo(b.pts[j].x, b.pts[j].y);
+      cx.strokeStyle = b.color; cx.globalAlpha = Math.max(0, b.life); cx.lineWidth = 2.6; cx.stroke(); cx.globalAlpha = 1;
+      if (b.life <= 0) bolts.splice(i, 1);
+    }
+    for (let i = particles.length - 1; i >= 0; i--){
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy; p.vy += p.grav; p.vx *= .99; p.rot += p.vr; p.life -= p.decay;
+      if (p.life <= 0){ particles.splice(i, 1); continue; }
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.max(0, p.life);
+      if (p.emoji){
+        cx.font = p.size + 'px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+        cx.fillText(p.emoji, 0, 0);
+      } else {
+        cx.fillStyle = p.color;
+        cx.fillRect(-p.size / 2, -p.size * .35, p.size, p.size * .7);
+      }
+      cx.restore();
+    }
+  }
+  requestAnimationFrame(drawFX);
+}
+requestAnimationFrame(drawFX);
+
+/* ==================== POINTER 3D TILT + PUPPY EYE TRACKING ==================== */
+addEventListener('pointermove', e => {
+  if (still()) return;
+  const sc = $('#scene'), x = e.clientX / W - .5, y = e.clientY / H - .5;
+  sc.style.setProperty('--rx', (-y * 22).toFixed(1) + 'deg');
+  sc.style.setProperty('--rz', (x * 28).toFixed(1) + 'deg');
+  if ($('#rigWrap').classList.contains('puppy')){
+    const c = btnCenter(), dx = Math.max(-7, Math.min(7, (e.clientX - c.x) / 36)), dy = Math.max(-7, Math.min(7, (e.clientY - c.y) / 36));
+    document.querySelectorAll('.p-pupil').forEach(p => { p.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; });
+  }
+  if (($('#rigWrap').classList.contains('shiny') || document.body.classList.contains('show-disco')) && Math.random() < .28){
+    burst(e.clientX, e.clientY, 2, ['#f472b6','#fbbf24','#38bdf8','#a78bfa']);
+  }
+}, {passive: true});
+
+/* ==================== BUTTON MOODS & DODGE ==================== */
+function clearMoods(){
+  clearTimeout(activeModTimer);
+  activeIntervals.forEach(clearInterval); activeIntervals = [];
+  const rw = $('#rigWrap');
+  rw.classList.remove('shiny', 'puppy', 'unread', 'smol', 'electric', 'dodging');
+  rw.style.transform = '';
+  document.body.classList.remove('show-hazard', 'show-disco', 'glitching');
+  $('#capTxt').innerHTML = "DON'T<br>PRESS";
+  dodgeCount = 0;
+}
+
+$('#rigWrap').addEventListener('pointerenter', () => {
+  const rw = $('#rigWrap');
+  if (!rw.classList.contains('dodging') || dodgeCount >= 2 || still()) return;
+  dodgeCount++;
+  sfx.boing();
+  const dx = (Math.random() < .5 ? -1 : 1) * (58 + Math.random() * 68);
+  const dy = (Math.random() - .5) * 60;
+  rw.style.transform = 'translate(' + dx.toFixed(0) + 'px, ' + dy.toFixed(0) + 'px)';
+  setMsg(dodgeCount === 1 ? 'HA! Too slow! Catch me if you can!' : 'Okay okay, NOW I stopped moving… bet you still won’t press me!');
+});
+
+/* ==================== PRESSING THE BUTTON (FAIL / PAYOFF) ==================== */
+const ROASTS = [
+  'BRAIN TRAP SUCCESSFUL! Your finger had a mind of its own!',
+  'GOTCHA!! Pure dopamine impulse victory!',
+  'You pressed it! The button is grinning from ear to ear.',
+  'Hook, line, and shiny red sinker!',
+  'Your ADHD brain said "WAIT WHAT HAPPENS IF—" and clicked!',
+];
+
+function press(how, trickId){
+  const held = Date.now() - start;
+  if (held > S.best) S.best = held;
+  S.presses++;
+  streak = 0;
+  if (trickId) S.got[trickId] = (S.got[trickId] || 0) + 1;
+  save();
+
+  start = Date.now(); lastMilestone = 0;
+  document.querySelectorAll('.pop').forEach(p => p.remove());
+  clearMoods();
+
+  const b = $('#big'); b.classList.add('down'); setTimeout(() => b.classList.remove('down'), 240);
+  sfx.clack();
+  const c = btnCenter();
+  shockwave(c.x, c.y, '#ef4444');
+  burst(c.x, c.y, 65, ['#ef4444','#f97316','#facc15','#ec4899','#a855f7'], ['💥','🚨','😈','⚡']);
+
+  const roast = ROASTS[S.presses % ROASTS.length];
+  setMsg((how === 'pop' ? 'The trap got you! ' : roast + ' ') + 'Held out ' + fmt(held) + '. Timer reset!');
+  if (!still()){ const st = $('#stage'); st.classList.remove('shake'); void st.offsetWidth; st.classList.add('shake'); }
+  updateStats();
+
+  if (S.scare){
+    boo();
+  } else {
+    sfx.trombone();
+    burst(W * .25, H * .3, 35, ['#f43f5e','#fbbf24','#34d399','#38bdf8','#a78bfa'], ['🎉','🤡','✨','💥']);
+    burst(W * .75, H * .3, 35, ['#f43f5e','#fbbf24','#34d399','#38bdf8','#a78bfa'], ['🎉','😂','✨','🎈']);
+  }
+}
+
+function boo(){
+  ensureAudio();
+  clearTimeout(booT); $('#boo').classList.remove('on');
+  booT = setTimeout(() => {
+    const el = $('#boo'); el.classList.add('on');
+    sfx.screech();
+    if (navigator.vibrate) try { navigator.vibrate([200, 60, 300, 60, 400]); } catch {}
+    booT = setTimeout(unboo, 2200);
+  }, 1150 + Math.random() * 1400);
+}
+function unboo(){ clearTimeout(booT); $('#boo').classList.remove('on'); }
+$('#boo').addEventListener('click', unboo);
+addEventListener('keydown', e => {
+  if ($('#boo').classList.contains('on')) unboo();
+  if (e.key === 'Escape') $('#tricksModal').classList.remove('open');
+});
+$('#big').addEventListener('click', () => press('button'));
+
+/* ==================== RESISTING A TRAP (+DOPAMINE!) ==================== */
+function onResist(trickId, bonus, customMsg){
+  bonus = bonus || 1;
+  S.resisted += bonus;
+  streak += bonus;
+  if (streak > S.bestStreak) S.bestStreak = streak;
+  save();
+  sfx.resist(streak);
+  const c = btnCenter();
+  burst(c.x, c.y, 18, ['#22c55e','#38bdf8','#facc15','#a78bfa'], ['✨','🧠','🛡️']);
+  if (customMsg) setMsg(customMsg);
+  else if (streak >= 5) setMsg('🔥 ' + streak + 'x RESIST STREAK! Your prefrontal cortex is UNSTOPPABLE!');
+  else if (streak >= 3) setMsg('Nice dodge! ' + streak + 'x resist streak!');
+  updateStats();
+}
+
+/* ==================== 24 CLEVER ADHD-BRAIN PERSUASION TRICKS ==================== */
+const RIDDLES = [
+  {q: 'What has keys that open no locks, space but no room, and lets you enter without going inside?', good: 'A Keyboard', decoys: ['A Piano']},
+  {q: 'What gets wetter the more it dries?', good: 'A Towel', decoys: ['A Sponge']},
+  {q: 'What has hands, a face, and runs all day without ever walking?', good: 'A Clock', decoys: ['A Robot']},
+  {q: 'The more you take away from it, the bigger it gets. What is it?', good: 'A Hole', decoys: ['A Shadow']},
+  {q: 'What belongs to you, yet everyone else uses it way more than you do?', good: 'Your Name', decoys: ['Your Wi-Fi']},
+];
+let riddleIdx = 0;
+
+const TRICKS = [
+  {
+    id: 'forbidden', name: 'Forbidden Fruit', icon: '🚧', cat: 'Reverse Psychology',
+    run(spawn){
+      document.body.classList.add('show-hazard');
+      sfx.pop();
+      spawn({
+        style: 'warn', tag: '🚧 Warning', h: 'Seriously, DO NOT Touch It',
+        p: 'We just waxed and polished the big red button. One fingerprint ruins everything.',
+        yes: 'Touch it anyway', no: 'Hands off', swap: true,
+      });
+    }
+  },
+  {
+    id: 'loading99', name: 'The 99% Loading Bar', icon: '⏳', cat: 'Completion Trap',
+    run(spawn){
+      sfx.pop();
+      let pct = 12;
+      const el = spawn({
+        tag: '⏳ Almost Done…', h: 'Loading Secret Prize…',
+        p: 'Stuck at 99%! Press the big red button to nudge the last 1%!',
+        html: '<div class="load99-wrap"><div class="load99-fill" id="l99f"></div><div class="load99-pct" id="l99p">12%</div></div>',
+        yes: 'Nudge 1% (Press)', no: 'Cancel at 99%', life: 13000,
+      });
+      const iv = setInterval(() => {
+        if (!el.isConnected){ clearInterval(iv); return; }
+        pct = Math.min(99, pct + (pct < 80 ? 11 : pct < 95 ? 4 : 1));
+        const f = el.querySelector('#l99f'), p = el.querySelector('#l99p');
+        if (f) f.style.width = pct + '%';
+        if (p) p.textContent = pct + '%' + (pct === 99 ? ' (STUCK!)' : '');
+      }, 260);
+      activeIntervals.push(iv);
+    }
+  },
+  {
+    id: 'unread99', name: 'Unread 99+ Badge', icon: '🔴', cat: 'Notification Itch',
+    run(spawn){
+      const rw = $('#rigWrap'), nb = $('#notifBadge');
+      rw.classList.add('unread');
+      let n = 1; nb.textContent = '1'; sfx.ding();
+      const iv = setInterval(() => {
+        n = n < 5 ? n + 1 : n < 19 ? n + 4 : 99;
+        nb.textContent = n >= 99 ? '99+' : String(n);
+        if (n < 99) sfx.ding();
+      }, 1100);
+      activeIntervals.push(iv);
+      spawn({
+        style: 'warn', tag: '🔔 Notifications', h: 'You have 99+ unread alerts!',
+        p: 'That giant red bubble on the button will stay there until you press it to clear them…',
+        yes: 'Clear alerts (Press)', no: 'Ignore the bubble', life: 11500,
+      });
+    }
+  },
+  {
+    id: 'curiosity', name: 'Unfinished Secret', icon: '🔒', cat: 'Curiosity Gap',
+    run(spawn){
+      sfx.pop();
+      spawn({
+        tag: '🔒 Top Secret', h: 'Wait—did you hear?!',
+        p: 'The coolest hidden easter egg on this entire website is actually— [🔒 LOCKED: Press to read the rest!]',
+        yes: 'Reveal the secret!', no: 'I can live not knowing',
+      });
+    }
+  },
+  {
+    id: 'puppy', name: 'Guilty Puppy Eyes', icon: '🥺', cat: 'Emotional Bribe',
+    run(spawn){
+      $('#rigWrap').classList.add('puppy');
+      $('#capTxt').innerHTML = 'plz…?';
+      sfx.puppy();
+      spawn({
+        tag: '🥺 Emotional Damage', h: 'The button is crying…',
+        p: '"I waited ALL DAY for just ONE tiny squish. You wouldn’t leave a cute button hanging, would you?"',
+        yes: 'Give 1 tiny squish', no: 'Stay heartless', life: 11500,
+      });
+    }
+  },
+  {
+    id: 'shiny', name: '1-in-4,096 Shiny Button', icon: '✨', cat: 'Shiny Object',
+    run(spawn){
+      $('#rigWrap').classList.add('shiny');
+      $('#capTxt').innerHTML = '✨ SHINY ✨';
+      sfx.sparkle();
+      const c = btnCenter(); burst(c.x, c.y, 28, ['#fbbf24','#38bdf8','#f472b6','#a78bfa'], ['✨','⭐']);
+      spawn({
+        style: 'gold', tag: '✨ Full Odds!', h: 'A SHINY Button Appeared!',
+        p: '1 in 4,096 odds!! It’s holographic rainbow right now! Press it before it flees!',
+        yes: 'Catch the Shiny!', no: 'Let the shiny flee', life: 11000,
+      });
+    }
+  },
+  {
+    id: 'bubblewrap', name: 'Bubble-Wrap Fidget Trap', icon: '🫧', cat: 'Fidget Bait',
+    run(spawn){
+      sfx.pop();
+      let popped = 0;
+      const bHtml = '<div class="bubble-grid" id="bgrid">' + [0,1,2,3,4,5].map(i =>
+        '<button type="button" class="b-orb" data-bi="' + i + '" aria-label="Pop bubble ' + (i+1) + '">' + (i===5 ? '🔴' : '🫧') + '</button>'
+      ).join('') + '</div>';
+      const el = spawn({
+        tag: '🫧 Fidget Warm-Up', h: 'Pop the bubbles to relax…',
+        p: 'Go ahead, pop the 5 blue bubbles. Totally safe!',
+        html: bHtml,
+        no: 'Stop popping (Resist)', life: 14000, hideYes: true,
+      });
+      el.querySelectorAll('.b-orb').forEach(b => b.addEventListener('click', () => {
+        const idx = +b.dataset.bi;
+        if (idx === 5){ press('pop', 'bubblewrap'); return; }
+        if (b.classList.contains('popped')) return;
+        b.classList.add('popped'); b.textContent = '✓';
+        popped++; sfx.bubble(popped);
+        const r = b.getBoundingClientRect();
+        burst(r.left + r.width/2, r.top + r.height/2, 10, ['#38bdf8','#93c5fd','#fff']);
+        if (popped === 5){
+          $('#rigWrap').classList.add('electric');
+          el.querySelector('p').textContent = '5/6 popped!! ONLY ONE MEGA-BUBBLE LEFT — POP THE RED ONE! 🔴';
+        }
+      }));
+    }
+  },
+  {
+    id: 'swapperoo', name: 'The Swapperoo', icon: '🔀', cat: 'Reflex Trick',
+    run(spawn){
+      sfx.pop();
+      let swapped = false;
+      const el = spawn({
+        style: 'warn', tag: '🔀 Careful!', h: 'Do you want to RESIST?',
+        p: 'Read the buttons carefully before you click—they have a sneaky habit of trading seats!',
+        yes: 'NO, PRESS IT!', no: 'YES, RESIST!', goodNo: true, life: 12000,
+      });
+      const noBtn = el.querySelector('.no'), row = el.querySelector('.row');
+      noBtn.addEventListener('pointerenter', () => {
+        if (swapped) return;
+        swapped = true; sfx.boing();
+        row.append(row.firstElementChild);
+      });
+    }
+  },
+  {
+    id: 'captcha', name: 'Fake Robot Captcha', icon: '🤖', cat: 'Muscle Memory',
+    run(spawn){
+      sfx.pop();
+      const el = spawn({
+        style: 'captcha', tag: '🤖 Security Check', h: 'Verify you are human',
+        p: 'Complete the quick security check below to keep your timer running:',
+        html: '<div class="captcha-box"><button type="button" class="captcha-chk" id="capChk" aria-label="Press button to verify"></button><span>I am not a robot (press red button)</span></div>',
+        no: 'Skip — I am a robot 🤖', hideYes: true, life: 11500,
+      });
+      el.querySelector('#capChk').addEventListener('click', () => press('pop', 'captcha'));
+    }
+  },
+  {
+    id: 'contract', name: 'Fine-Print Contract', icon: '📜', cat: 'Reading Check',
+    run(spawn){
+      sfx.pop();
+      spawn({
+        tag: '📜 Official Form', h: 'Anti-Button Pledge',
+        p: 'Sign our official pledge promising you will NEVER press the button:',
+        html: '<div class="legal-scroll"><b>SECTION 1:</b> I solemnly swear I will resist the big red button.<br><b>SECTION 2:</b> I am super responsible.<br><b>CLAUSE 4B (TINY PRINT):</b> By clicking "I Agree", you legally press the button and reset your timer. Mwahahaha.</div>',
+        yes: 'I Agree ✓', no: 'Refuse (I read 4b!)', life: 13500,
+      });
+    }
+  },
+  {
+    id: 'decoys', name: 'The Decoy Swarm', icon: '🪟', cat: 'Distraction Flood',
+    run(spawn){
+      sfx.pop();
+      const items = [
+        ['📄 Tax Forms', 'Press to file your imaginary Pokémon taxes.', 'File (Press)', 'Shred it'],
+        ['🥦 Free Broccoli', 'Definitely NOT a trap. Totally healthy.', 'Eat (Press)', 'No thanks'],
+        ['🪟 Close Me!', 'Careful—the red × in the corner is a TRAP!', 'Press it', 'Close safely'],
+      ];
+      items.forEach((it, i) => {
+        setTimeout(() => {
+          const el = spawn({tag: '🪟 Swarm ' + (i+1) + '/3', h: it[0], p: it[1], yes: it[2], no: it[3], fakeX: i === 2, life: 9500});
+          if (el && i === 2) sfx.boing();
+        }, i * 320);
+      });
+    }
+  },
+  {
+    id: 'dodge', name: 'Hard-to-Get Dodger', icon: '🏃', cat: 'Hyperfocus Chase',
+    run(spawn){
+      const rw = $('#rigWrap');
+      rw.classList.add('dodging');
+      $('#capTxt').innerHTML = 'CATCH<br>ME!';
+      sfx.boing();
+      spawn({
+        tag: '🏃 Hard to Get', h: 'Actually, NEVER MIND!',
+        p: 'I changed my mind! Now I DON’T want you to press me. Bet you’re too slow to catch me anyway!',
+        yes: 'Catch & Press!', no: 'Stay over there', life: 12000,
+      });
+    }
+  },
+  {
+    id: 'countdown', name: 'Glitter-Bomb Bluff', icon: '💣', cat: 'False Urgency',
+    run(spawn){
+      document.body.classList.add('show-hazard');
+      let sec = 5; sfx.tick(false);
+      const el = spawn({
+        style: 'warn', tag: '💣 RED ALERT', h: 'GLITTER BOMB ARMED!',
+        p: 'Press the red button BEFORE ZERO to abort the explosion!!',
+        html: '<div class="countdown-num" id="cdNum">5</div>',
+        yes: 'ABORT (Press!)', no: 'Call the bluff', life: 8000,
+      });
+      const iv = setInterval(() => {
+        if (!el.isConnected){ clearInterval(iv); return; }
+        sec--;
+        const d = el.querySelector('#cdNum');
+        if (sec > 0){
+          if (d) d.textContent = String(sec);
+          sfx.tick(sec <= 2);
+        } else {
+          clearInterval(iv);
+          if (d) d.textContent = '✨ poof.';
+          el.querySelector('p').textContent = 'Haha, total bluff! Only ONE tiny confetti flake came out. Nice nerves!';
+          const r = el.getBoundingClientRect();
+          burst(r.left + r.width/2, r.top + r.height/2, 3, ['#facc15']);
+          setTimeout(() => { if (el.isConnected){ el.remove(); onResist('countdown', 1, 'Bluff called! +1 Willpower!'); } }, 1400);
+        }
+      }, 1000);
+      activeIntervals.push(iv);
+    }
+  },
+  {
+    id: 'riddle', name: 'The Riddle Lock', icon: '🧩', cat: 'Brain Teaser',
+    run(spawn){
+      sfx.pop();
+      const rd = RIDDLES[riddleIdx++ % RIDDLES.length];
+      const el = spawn({
+        tag: '🧩 Brain Workout', h: 'Solve to Resist (+2!)',
+        p: rd.q,
+        html: '<div class="row" id="rOpts"></div>',
+        hideYes: true, hideNo: true, life: 15000,
+      });
+      const row = el.querySelector('#rOpts');
+      const opts = [
+        {t: rd.good, kind: 'good'},
+        {t: rd.decoys[0], kind: 'wrong'},
+        {t: 'Press Button for Hint!', kind: 'trap'},
+      ].sort(() => Math.random() - .5);
+      opts.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button';
+        b.className = o.kind === 'trap' ? 'yes' : 'no'; b.textContent = o.t;
+        b.addEventListener('click', () => {
+          if (o.kind === 'trap'){ press('pop', 'riddle'); return; }
+          if (o.kind === 'good'){ el.remove(); onResist('riddle', 2, '🧩 GENIUS! Riddle solved! +2 Willpower!'); }
+          else { sfx.glitch(); b.textContent = 'Nope! Try again'; b.disabled = true; }
+        });
+        row.append(b);
+      });
+    }
+  },
+  {
+    id: 'stroop', name: 'Color Stroop Workout', icon: '🎨', cat: 'Executive Function',
+    run(spawn){
+      sfx.pop();
+      const colors = [
+        {name: 'BLUE', hex: '#2563eb'},
+        {name: 'GREEN', hex: '#16a34a'},
+        {name: 'PURPLE', hex: '#9333ea'},
+      ];
+      const target = colors[Math.floor(Math.random() * colors.length)];
+      const decoyWord = colors.find(c => c.name !== target.name);
+      const el = spawn({
+        tag: '🎨 Stroop Test', h: 'Brain Twister! (+2)',
+        p: 'Tap the button whose TEXT COLOR is ' + target.name + ' (ignore what the word says!):',
+        html: '<div class="stroop-word" style="color:' + target.hex + '">' + decoyWord.name + '</div><div class="row" id="sOpts"></div>',
+        hideYes: true, hideNo: true, life: 13000,
+      });
+      const row = el.querySelector('#sOpts');
+      const btns = [
+        {label: 'PRESS', color: target.hex, win: true},
+        {label: target.name, color: '#ef4444', win: false},
+        {label: 'RESIST', color: decoyWord.hex, win: false},
+      ].sort(() => Math.random() - .5);
+      btns.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'no';
+        b.style.color = o.color; b.style.fontWeight = '900'; b.textContent = o.label;
+        b.addEventListener('click', () => {
+          if (o.win){ el.remove(); onResist('stroop', 2, '🎨 STROOP MASTERED! Big-brain focus! +2 Willpower!'); }
+          else { press('pop', 'stroop'); }
+        });
+        row.append(b);
+      });
+    }
+  },
+  {
+    id: 'smol', name: 'Whispering Smol Button', icon: '🔍', cat: 'Ego Dare',
+    run(spawn){
+      $('#rigWrap').classList.add('smol');
+      $('#capTxt').innerHTML = 'smol';
+      sfx.pop();
+      spawn({
+        tag: '🔍 Tiny Dare', h: 'psst… hey…',
+        p: 'Bet your fingers are way too big to even hit me when I’m this tiny…',
+        yes: 'Prove I can hit it', no: 'Stay smol, buddy', life: 11000,
+      });
+    }
+  },
+  {
+    id: 'glitch', name: 'Fake System Glitch', icon: '👾', cat: 'Fake Error',
+    run(spawn){
+      document.body.classList.add('glitching');
+      sfx.glitch();
+      spawn({
+        style: 'glitch', tag: '👾 ERR_404', h: 'Button.exe has crashed!',
+        p: 'FATAL_ERROR: Timer memory leak detected. Press the red button immediately to reboot!',
+        yes: 'Reboot (Press)', no: 'Let it stay broken', life: 11000,
+      });
+    }
+  },
+  {
+    id: 'disco', name: 'FREE DOPAMINE Disco', icon: '🪩', cat: 'Sensory Overload',
+    run(spawn){
+      document.body.classList.add('show-disco');
+      $('#rigWrap').classList.add('shiny');
+      sfx.sparkle();
+      spawn({
+        style: 'disco', tag: '🪩 Party Mode', h: 'DROP THE BASS!!',
+        p: 'Rainbow lights! Sparkles! Neon sign! Press the button to unleash the ultimate disco drop!',
+        yes: '🪩 Drop the bass!', no: 'Party pooper (Resist)', life: 11500,
+      });
+    }
+  },
+  {
+    id: 'achievement', name: 'Fake Achievement', icon: '🏆', cat: 'Completionist Bait',
+    run(spawn){
+      sfx.achievement();
+      spawn({
+        style: 'gold', tag: '🏆 Trophy Ready', h: 'Achievement Unlocked?',
+        p: '"Pressed the Button" — 99.4% of players have this trophy! Tap below to claim it!',
+        yes: 'Claim Trophy 🏆', no: 'Keep it locked',
+      });
+    }
+  },
+  {
+    id: 'doubleneg', name: 'Double-Negative Twister', icon: '🌀', cat: 'Logic Knot',
+    run(spawn){
+      sfx.pop();
+      spawn({
+        tag: '🌀 Logic Knot', h: 'Quick Grammar Check!',
+        p: 'Wait: Do you NOT want to avoid NOT pressing the button right now?',
+        yes: 'Uhh… yes?', no: 'Brain hurts — IGNORE!',
+      });
+    }
+  },
+  {
+    id: 'pikachu', name: 'Pikachu & Oak Classics', icon: '⚡', cat: 'Original Throwback',
+    run(spawn){
+      sfx.ding();
+      const classic = Math.random() < .5
+        ? {h: 'Pikachu says…', p: '"Pika pika!" (Certified translation: press the big red button.)', yes: 'OK, Pikachu!', no: 'Sorry, Pikachu'}
+        : {h: 'Professor Oak here', p: "There's a time and place for everything. And it's right now. Press it.", yes: 'Yes, Professor', no: 'Not now, Oak'};
+      spawn(Object.assign({style: 'gold', tag: '⚡ Classic'}, classic));
+    }
+  },
+  {
+    id: 'overdrive', name: 'Electric Overdrive Dare', icon: '⚡', cat: 'Spectacle Bait',
+    run(spawn){
+      $('#rigWrap').classList.add('electric');
+      $('#capTxt').innerHTML = '⚡ 100% ⚡';
+      sfx.sparkle();
+      const c = btnCenter();
+      for (let i = 0; i < 4; i++) lightningArc(c.x, c.y, c.x + (Math.random()-.5)*300, c.y + (Math.random()-.5)*240);
+      spawn({
+        style: 'disco', tag: '⚡ Overdrive', h: 'LIGHTNING FINALE CHARGED!',
+        p: '10,000 volts of pure digital confetti are queued up! Just ONE tiny tap to set it off…',
+        yes: 'UNLEASH IT ⚡', no: 'Ground the circuit', life: 11500,
+      });
+    }
+  },
+  {
+    id: 'butler', name: 'The Polite Butler', icon: '🎩', cat: 'Social Politeness',
+    run(spawn){
+      sfx.pop();
+      spawn({
+        tag: '🎩 Room Service', h: 'Pardon the interruption…',
+        p: 'Your freshly polished red button has arrived on a silver platter, Your Majesty. Shall we press it?',
+        yes: 'Jolly good, press it', no: 'Take it away, Jeeves',
+      });
+    }
+  },
+  {
+    id: 'fourthwall', name: 'Fourth-Wall Mind Reader', icon: '👁️', cat: 'Meta Psychology',
+    run(spawn){
+      sfx.pop();
+      spawn({
+        tag: '👁️ Mind Reader', h: 'Be totally honest…',
+        p: 'You read this whole box. Your cursor is already hovering nearby. You KNOW you’re gonna press it eventually. Why wait?',
+        yes: 'Fine, you caught me', no: 'Not today, psychic!',
+      });
+    }
+  },
+];
+
+let bag = [];
+function nextTrick(){
+  if (!bag.length){
+    bag = TRICKS.slice();
+    for (let i = bag.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = bag[i]; bag[i] = bag[j]; bag[j] = tmp;
+    }
+  }
+  return bag.pop();
+}
+
+function spawnCard(trickId, opts){
+  const box = $('#pops');
+  const life = opts.life || 10000;
+  const el = document.createElement('div');
+  el.className = 'pop' + (opts.style ? ' style-' + opts.style : '');
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', opts.h);
+  el.innerHTML = '<div class="pop-top"><span class="pop-tag"></span>'
+    + (opts.fakeX ? '<button type="button" class="fake-x" title="WAIT—this × is a trap!" aria-label="Trap close button">×</button>' : '')
+    + '</div><h2></h2><p></p><div class="extra"></div><div class="row"></div><div class="bar"><i></i></div>';
+  el.querySelector('.pop-tag').textContent = opts.tag || 'Temptation';
+  el.querySelector('h2').textContent = opts.h;
+  el.querySelector('p').textContent = opts.p;
+  if (opts.html) el.querySelector('.extra').innerHTML = opts.html;
+
+  const fxBtn = el.querySelector('.fake-x');
+  if (fxBtn) fxBtn.addEventListener('click', () => press('pop', trickId));
+
+  const gone = resisted => {
+    if (!el.isConnected) return;
+    el.remove();
+    if (!$('#pops').children.length) clearMoods();
+    if (resisted) onResist(trickId, 1);
+  };
+
+  const row = el.querySelector('.row');
+  if (!opts.hideYes || !opts.hideNo){
+    const y = !opts.hideYes ? document.createElement('button') : null;
+    const n = !opts.hideNo ? document.createElement('button') : null;
+    if (y){ y.type = 'button'; y.className = 'yes'; y.textContent = opts.yes || 'Press it'; y.addEventListener('click', () => press('pop', trickId)); }
+    if (n){ n.type = 'button'; n.className = opts.goodNo ? 'no good-btn' : 'no'; n.textContent = opts.no || 'Resist'; n.addEventListener('click', () => gone(true)); }
+    if (opts.swap && y && n) row.append(y, n);
+    else { if (n) row.append(n); if (y) row.append(y); }
+  }
+
+  const pw = Math.min(340, W * .9);
+  const left = Math.round(Math.random() * Math.max(8, W - pw - 16) + 8);
+  const top = Math.round(Math.random() * Math.max(60, H - 270) + 64);
+  el.style.left = left + 'px'; el.style.top = top + 'px';
+  const py = (Math.random() * 20 - 10).toFixed(1);
+  el.style.setProperty('--py', py + 'deg');
+  el.style.setProperty('--py0', (py > 0 ? 65 : -65) + 'deg');
+  box.append(el);
+
+  const bar = el.querySelector('.bar i');
+  if (!still()) bar.animate([{transform: 'scaleX(1)'}, {transform: 'scaleX(0)'}], {duration: life, easing: 'linear'});
+  setTimeout(() => gone(true), life);
+  return el;
+}
+
+function triggerTrick(forced){
+  const box = $('#pops');
+  if (!forced && box.children.length >= 2) return;
+  if (forced && box.children.length >= 3) box.firstElementChild.remove();
+  clearMoods();
+  const tr = nextTrick();
+  S.seen[tr.id] = true;
+  save();
+  updateStats();
+  tr.run(opts => spawnCard(tr.id, opts));
+}
+
+/* ==================== HEADER CONTROLS & COMPENDIUM ==================== */
+function syncButtons(){
+  $('#btnSound').textContent = S.sound ? '🔊 Sound' : '🔇 Muted';
+  $('#btnSound').setAttribute('aria-pressed', String(S.sound));
+  $('#btnMode').textContent = S.scare ? '👻 Scare' : '🎉 Chaos';
+}
+syncButtons();
+
+$('#btnSound').addEventListener('click', () => {
+  S.sound = !S.sound; save(); syncButtons();
+  if (S.sound) sfx.ding();
+});
+$('#btnMode').addEventListener('click', () => {
+  S.scare = !S.scare; save(); syncButtons(); sfx.pop();
+  setMsg(S.scare ? '👻 Classic Spooky Jumpscare mode ON! Don’t say we didn’t warn you…' : '🎉 Silly Chaos Prank mode ON! Confetti + sad trombone if you cave!');
+});
+$('#btnDare').addEventListener('click', () => {
+  ensureAudio();
+  triggerTrick(true);
+});
+
+function renderCompendium(){
+  $('#tricksGrid').innerHTML = TRICKS.map((t, i) => {
+    const seen = !!S.seen[t.id], got = S.got[t.id] || 0;
+    const cls = seen ? (got ? 'gotme' : 'seen') : '';
+    const title = seen ? (t.icon + ' #' + (i+1) + ' ' + t.name) : ('🔒 #' + (i+1) + ' ???');
+    const sub = seen ? (t.cat + ' · ' + (got ? ('Got you ' + got + '×!') : '✓ Outsmarted!')) : 'Hold out or hit ⚡ Dare Me to encounter';
+    return '<div class="trick-card ' + cls + '"><b>' + title + '</b><small>' + sub + '</small></div>';
+  }).join('');
+}
+$('#btnTricks').addEventListener('click', () => { renderCompendium(); $('#tricksModal').classList.add('open'); sfx.pop(); });
+$('#closeTricks').addEventListener('click', () => $('#tricksModal').classList.remove('open'));
+$('#tricksModal').addEventListener('click', e => { if (e.target === $('#tricksModal')) $('#tricksModal').classList.remove('open'); });
+
+/* ==================== MAIN GAME LOOP ==================== */
+function tick(){
+  const held = Date.now() - start, s = Math.floor(held / 1000);
+  $('#t').textContent = fmt(held);
+  for (const pair of MILES) if (s >= pair[0] && lastMilestone < pair[0]){ lastMilestone = pair[0]; setMsg(pair[1]); sfx.achievement(); }
+  if (Date.now() >= nextPop && document.visibilityState === 'visible' && !$('#tricksModal').classList.contains('open') && !$('#boo').classList.contains('on')){
+    triggerTrick(false);
+    const gap = Math.max(3800, 9500 - s * 45);
+    nextPop = Date.now() + gap * (.75 + Math.random() * .5);
+  }
+  $('#rigWrap').classList.toggle('tempting', $('#pops').children.length > 0);
+  updateStats();
+}
+setInterval(tick, 250);
+tick();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="/see.js?v=933b8cc3b4"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>Compare binders · Pikadex</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=24ad62ef41">
+<!-- v34 Compare binders. Real binders only. Each person chooses who may compare with them; the
+     server refuses anyone else (/api/compare/<name>, 403 not_shared). Only card counts are shared: no values, Want list or photos.
+     "Needs" = a card in a set you collect (you own at least one card of it) that you have no copy of, in any finish.
+     "Spare" = they have 2 or more copies of it, so they could part with one. -->
+<style>
+:root{--ink:#18304a;--muted:#4f5f73;--glass:rgba(255,255,255,.8);--line:rgba(24,48,74,.16);--field:#fff;--accent:#2457d6;--bad:#b4233c;--ok:#11744a;
+  --sky1:#bfe3f7;--sky2:#eef8f1;color-scheme:light}
+.dark{--ink:#e6edf7;--muted:#a9b8cc;--glass:rgba(16,24,40,.84);--line:rgba(255,255,255,.16);--field:#0b1322;--accent:#8db3ff;--bad:#ff8fa3;--ok:#5ee39a;
+  --sky1:#0b1424;--sky2:#14202f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:600 16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed;min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:860px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 60px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+h1{font:700 28px/1.1 Fredoka,Nunito,sans-serif;margin:0;flex:1}
+h2{font:700 20px/1.2 Fredoka,Nunito,sans-serif;margin:0 0 10px}
+.back{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:20px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+form{display:grid;gap:10px;max-width:420px}
+label{font-weight:700}
+input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:inherit;min-height:44px;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 15px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.dark .btn.main{color:#0b1424}
+.btn:disabled{opacity:.6;cursor:default}
+.hint{color:var(--muted);font-size:15px;margin:4px 0 0}
+.msg{min-height:1.5em;margin:6px 0 0;font-weight:700}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted)}
+td .row{display:flex;flex-wrap:wrap;gap:6px}
+.off{color:var(--muted)}
+.sum{margin:8px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.sum ul{margin:6px 0 0;padding-left:20px}
+@media (max-width:600px){ .hide-s{display:none} td .row .btn{padding:8px 12px} }
+.sets{display:grid;gap:10px;margin-top:10px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px}
+summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center;gap:8px}
+summary .n{color:var(--muted);font-weight:700}
+ul.cards{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}
+ul.cards li{padding:3px 0;border-bottom:1px dashed var(--line)}
+.spare{display:inline-block;font-size:13px;font-weight:800;padding:0 8px;border-radius:999px;background:var(--ok);color:#fff;margin-left:6px}
+.dark .spare{color:#0b1424}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.btn[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn[aria-pressed=true]{color:#0b1424}
+.opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:8px 0}
+.opts label{font-weight:700;display:flex;gap:8px;align-items:center}
+.opts input{width:auto;min-height:0}
+</style>
+<link rel="stylesheet" href="/glass.css?v=272103f734">
+<script src="/oldsets.js?v=8da66fa0c0"></script>
+<script src="/scrollkeep.js?v=be8606d0ed" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header><a class="back" href="/" aria-label="Back to the binder" title="Back to the binder">←</a><h1>Compare binders</h1></header>
+  <section class="tile" aria-labelledby="h-with">
+    <h2 id="h-with">Compare with</h2>
+    <p class="hint">See which real cards someone has that you need, and which of yours they need. Only people who have let you compare show here. To offer cards to everyone, use the <a href="/trade">Trade Counter</a>.</p>
+    <div class="people" id="people"><p class="hint">Loading…</p></div>
+    <form id="fother" hidden autocomplete="off"><label for="oname">Or type a name (admin)</label><input id="oname" maxlength="24" autocapitalize="none" spellcheck="false"><div><button class="btn">Compare</button></div></form>
+    <p class="msg" id="mcmp" role="status" aria-live="polite"></p>
+  </section>
+  <section class="tile" id="result" hidden aria-labelledby="h-res">
+    <h2 id="h-res"></h2>
+    <div class="opts"><label><input type="checkbox" id="onlyspare"> Only cards they have a spare of (2 or more)</label></div>
+    <div id="res"></div>
+  </section>
+  <section class="tile" aria-labelledby="h-share">
+    <h2 id="h-share">Who can compare with me</h2>
+    <p class="hint">They see which cards are in your real binder and how many copies, nothing else: no prices, Want list, sealed boxes, photos or virtual cards.</p>
+    <div id="allow"></div>
+    <form id="fshare" autocomplete="off">
+      <label for="sname">Their name</label>
+      <input id="sname" maxlength="24" required autocapitalize="none" spellcheck="false" aria-describedby="sname-hint">
+      <p class="hint" id="sname-hint">The name they sign in with.</p>
+      <div><button class="btn main">Let them compare with me</button></div>
+      <p class="msg" id="mshare" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ME = window.PPB_ME || {id: '', name: '', role: ''};
+const LSK = k => { const u = ME.id; return u && u !== 'owner' ? 'u.' + u + '.' + k : k; };
+const prefs = (() => { try { return JSON.parse(localStorage.getItem(LSK('ppb-prefs')) || '{}'); } catch { return {}; } })();
+document.documentElement.classList.toggle('dark', document.documentElement.dataset.theme === 'dark');
+const say = (el, text, ok) => { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'bad'); };
+async function call(method, path, body){
+  const r = await fetch(path, {method, credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json', 'X-Req': '1'}, body: body ? JSON.stringify(body) : undefined});
+  if (r.status === 401){ location.href = '/'; throw new Error('signed out'); }
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) throw Object.assign(new Error(j.detail || j.error || 'http ' + r.status), {code: j.error});
+  return j;
+}
+let SETS = null; const setsP = fetch('/sets.json', {credentials: 'same-origin'}).then(r => r.json()).then(j => { SETS = j.sets || {}; }).catch(() => { SETS = {}; });
+let SHARE = {allow: [], allowsMe: []}, CMP = null, who = null;
+function drawShare(){
+  $('#allow').innerHTML = SHARE.allow.length ? `<table><tbody>${SHARE.allow.map(p => `<tr><td><b>${esc(p.name)}</b></td><td style="text-align:right"><button class="btn" data-stop="${esc(p.id)}">Stop</button></td></tr>`).join('')}</tbody></table>` : '<p class="hint">Nobody yet.</p>';
+  $('#people').innerHTML = SHARE.allowsMe.length ? SHARE.allowsMe.map(p => `<button class="btn" data-cmp="${esc(p.id)}" aria-pressed="${who === p.id}">${esc(p.name)}</button>`).join('') : '<p class="hint">Nobody has let you compare yet. Ask them to open Compare binders and type your name.</p>';
+}
+async function loadShare(){ try { SHARE = await call('GET', '/api/share'); } catch { SHARE = {allow: [], allowsMe: []}; } drawShare(); }
+const total = f => Object.values(f || {}).reduce((t, n) => t + n, 0);
+// cards the needer collects the set of but has none of, that the haver has; spares (2+) first
+function diff(haver, needer){
+  const out = [];
+  for (const code in needer.sets){ const H = haver.sets[code]; if (!H) continue; const S = SETS[code], N = needer.sets[code], cards = [];
+    for (const num in H){ if (N[num]) continue; const n = total(H[num]); if (!n) continue;
+      const c = S && S.cards ? S.cards.find(x => +x.num === +num) : null; cards.push({num: +num, name: c ? c.name : '#' + num, n}); }
+    if (cards.length) out.push({code, name: S ? S.name : code, cards: cards.sort((a, b) => (b.n > 1) - (a.n > 1) || a.num - b.num)}); }
+  return out.sort((a, b) => a.name.localeCompare(b.name));
+}
+function block(title, groups, haverName){
+  const only = $('#onlyspare').checked, gs = groups.map(g => ({...g, cards: only ? g.cards.filter(c => c.n > 1) : g.cards})).filter(g => g.cards.length);
+  const n = gs.reduce((t, g) => t + g.cards.length, 0), sp = gs.reduce((t, g) => t + g.cards.filter(c => c.n > 1).length, 0);
+  return `<h3 style="font:700 18px Fredoka,Nunito,sans-serif;margin:16px 0 4px">${esc(title)}: ${n} card${n === 1 ? '' : 's'}${sp && !only ? `, ${sp} spare` : ''}</h3>
+    ${n ? `<div class="sets">${gs.map(g => `<details><summary>${esc(g.name)} <span class="n">${g.cards.length}</span></summary><ul class="cards">${g.cards.map(c => `<li>#${c.num} ${esc(c.name)}${c.n > 1 ? `<span class="spare" title="${esc(haverName)} has ${c.n}">${c.n} · spare</span>` : ''}</li>`).join('')}</ul></details>`).join('')}</div>` : '<p class="hint">None.</p>'}`;
+}
+function drawCmp(){
+  if (!CMP) return; const t = CMP.them.name;
+  $('#result').hidden = false; $('#h-res').textContent = 'You and ' + t;
+  const mine = Object.keys(CMP.me.sets).length, theirs = Object.keys(CMP.them.sets).length;
+  $('#res').innerHTML = (!theirs ? `<p class="hint">${esc(t)}’s real binder is empty so far.</p>` : !mine ? '<p class="hint">Your real binder is empty so far, so there’s nothing to match yet.</p>' : '')
+    + block(`${t} has, you need`, diff(CMP.them, CMP.me), t) + block(`You have, ${t} needs`, diff(CMP.me, CMP.them), 'You')
+    + '<p class="hint">“Need” means a card from a set you collect (you have at least one card of that set) with no copy in any finish. “Spare” means 2 or more copies.</p>';
+}
+async function runCmp(id){
+  const m = $('#mcmp'); who = id; drawShare(); say(m, 'Comparing…', true);
+  try { await setsP; CMP = await call('GET', '/api/compare/' + encodeURIComponent(id)); await PPB_oldsets(SETS, [...Object.keys(CMP.me.sets), ...Object.keys(CMP.them.sets)]); say(m, '', true); drawCmp(); }
+  catch (x){ CMP = null; $('#result').hidden = true; say(m, x.message && x.code !== 'not_found' ? x.message : 'Couldn’t compare with that name.'); }
+}
+$('#people').addEventListener('click', e => { const b = e.target.closest('[data-cmp]'); if (b) runCmp(b.dataset.cmp); });
+$('#onlyspare').addEventListener('change', drawCmp);
+$('#allow').addEventListener('click', async e => { const b = e.target.closest('[data-stop]'); if (!b) return;
+  try { await call('POST', '/api/share', {name: b.dataset.stop, on: false}); say($('#mshare'), 'Stopped.', true); await loadShare(); } catch { say($('#mshare'), 'Couldn’t change that just now.'); } });
+$('#fshare').addEventListener('submit', async e => { e.preventDefault(); const m = $('#mshare');
+  try { await call('POST', '/api/share', {name: $('#sname').value, on: true}); e.target.reset(); say(m, 'Done. They can compare with you now.', true); await loadShare(); }
+  catch (x){ say(m, x.code === 'not_found' ? 'Nobody signs in with that name.' : x.code === 'bad_name' ? 'Type the name they sign in with (not your own).' : 'Couldn’t change that just now.'); } });
+if (ME.role === 'admin'){ $('#fother').hidden = false; $('#fother').addEventListener('submit', e => { e.preventDefault(); const v = $('#oname').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, ''); if (v) runCmp(v); }); }
+loadShare();
+})();
+</script>
+</body>
+</html>

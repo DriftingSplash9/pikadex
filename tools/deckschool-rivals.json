@@ -1,0 +1,191 @@
+[
+ {
+  "name": "Garchomp & Quaquaval",
+  "type": "Water",
+  "cards": {
+   "PAR|94": 4,
+   "PAL|50": 4,
+   "PAR|95": 2,
+   "PAR|38": 3,
+   "PAL|52": 3,
+   "SVI|53": 2,
+   "MEG|114": 2,
+   "SVI|169": 2,
+   "SVI|172": 2,
+   "PAL|183": 1,
+   "PAL|185": 3,
+   "SVI|176": 1,
+   "TWM|167": 2,
+   "SVI|181": 3,
+   "SVI|188": 2,
+   "SVI|189": 4,
+   "MEG|125": 3,
+   "PAL|188": 2,
+   "SVI|194": 2,
+   "OBF|195": 2,
+   "SVI|196": 3
+  },
+  "en": {
+   "Water": 5,
+   "Fighting": 3
+  }
+ },
+ {
+  "name": "Gyarados & Abomasnow",
+  "type": "Water",
+  "cards": {
+   "PAL|42": 4,
+   "PAL|50": 4,
+   "PAL|10": 4,
+   "SVI|45": 3,
+   "MEG|36": 3,
+   "PAL|52": 3,
+   "SVI|53": 2,
+   "MEG|114": 2,
+   "SVI|168": 2,
+   "PAR|163": 2,
+   "SVI|171": 2,
+   "PAL|185": 3,
+   "SVI|176": 1,
+   "TWM|167": 2,
+   "MEG|121": 1,
+   "SVI|181": 3,
+   "SVI|188": 2,
+   "SVI|189": 4,
+   "MEG|130": 2,
+   "MEG|131": 3
+  },
+  "en": {
+   "Water": 8
+  }
+ },
+ {
+  "name": "Mega Lucario",
+  "type": "Fighting",
+  "cards": {
+   "SVI|123": 3,
+   "SVI|113": 4,
+   "PAR|69": 4,
+   "MEG|77": 3,
+   "PAR|100": 3,
+   "PAL|172": 2,
+   "TWM|146": 2,
+   "SVI|169": 2,
+   "PAR|163": 2,
+   "SVI|171": 2,
+   "PAL|183": 1,
+   "PAL|185": 3,
+   "SVI|176": 1,
+   "PAL|191": 1,
+   "PAR|182": 2,
+   "SVI|181": 3,
+   "SVI|188": 2,
+   "SVI|189": 4,
+   "TEF|159": 1,
+   "MEG|130": 2,
+   "SVI|195": 2,
+   "SVI|196": 3
+  },
+  "en": {
+   "Fighting": 4,
+   "Lightning": 4
+  }
+ },
+ {
+  "name": "Luxray & Tyranitar",
+  "type": "Lightning",
+  "cards": {
+   "OBF|105": 4,
+   "SVI|81": 3,
+   "TWM|66": 4,
+   "PAL|70": 2,
+   "TWM|68": 3,
+   "PAL|111": 2,
+   "OBF|66": 3,
+   "PAL|172": 2,
+   "TEF|144": 2,
+   "SVI|168": 2,
+   "PAR|163": 2,
+   "PAL|183": 1,
+   "PAL|185": 3,
+   "TWM|167": 2,
+   "SVI|180": 1,
+   "SVI|181": 1,
+   "SVI|188": 2,
+   "SVI|190": 4,
+   "SVI|191": 2,
+   "PAL|188": 2,
+   "SVI|194": 2,
+   "MEG|131": 3
+  },
+  "en": {
+   "Lightning": 4,
+   "Fighting": 4
+  }
+ },
+ {
+  "name": "Greninja & Toxtricity",
+  "type": "Fighting",
+  "cards": {
+   "OBF|56": 4,
+   "PAR|69": 4,
+   "OBF|57": 2,
+   "TWM|106": 3,
+   "PAR|100": 3,
+   "PAL|172": 2,
+   "TEF|144": 2,
+   "PAL|177": 1,
+   "SVI|168": 2,
+   "PAR|163": 2,
+   "SVI|171": 2,
+   "PAL|185": 3,
+   "MEG|119": 1,
+   "TWM|158": 2,
+   "TEF|153": 1,
+   "TEF|154": 1,
+   "PAR|182": 2,
+   "SVI|178": 1,
+   "SVI|188": 2,
+   "SVI|190": 4,
+   "MEG|125": 3,
+   "SVI|194": 2,
+   "MEG|131": 3
+  },
+  "en": {
+   "Lightning": 5,
+   "Water": 3
+  }
+ },
+ {
+  "name": "Mega Gengar",
+  "type": "Darkness",
+  "cards": {
+   "TEF|102": 4,
+   "OBF|132": 4,
+   "PFL|55": 2,
+   "OBF|134": 3,
+   "PFL|56": 3,
+   "PAL|172": 2,
+   "PAL|173": 1,
+   "TEF|144": 2,
+   "SVI|171": 2,
+   "SVI|172": 2,
+   "PAL|183": 2,
+   "PAL|185": 3,
+   "PAL|190": 2,
+   "SVI|176": 1,
+   "SVI|178": 1,
+   "SVI|181": 1,
+   "SVI|188": 2,
+   "SVI|189": 4,
+   "MEG|125": 3,
+   "TEF|159": 2,
+   "MEG|130": 2,
+   "SVI|195": 2,
+   "SVI|196": 2
+  },
+  "en": {
+   "Darkness": 8
+  }
+ }
+]

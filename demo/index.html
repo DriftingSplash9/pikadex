@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pikadex demo</title><meta name="description" content="A trading-card collection tracker, running in your browser on a made-up collection.">
+<style>
+:root{color-scheme:light dark;--bg:#eef2f8;--card:#fff;--ink:#1c2030;--muted:#566078;--btn:#234fc4}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1220;--card:#171d2c;--ink:#e8ebf4;--muted:#a5aec4;--btn:#8fb0ff}button{color:#0d1220!important}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(560px,100%);padding:28px;border-radius:16px;background:var(--card)}h1{margin:0 0 8px;font-size:28px}p{margin:0 0 14px}.small{color:var(--muted);font-size:15px;margin:14px 0 0}
+button{min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:var(--btn);color:#fff;font:inherit;font-weight:700;cursor:pointer}button:disabled{opacity:.6;cursor:default}button:focus-visible{outline:3px solid #ffbf3f;outline-offset:3px}
+</style></head><body><main>
+<h1>Pikadex demo</h1>
+<p>A trading-card collection tracker with a pack-opening game and a full card battle mode. This copy runs entirely in your browser, on a made-up collection.</p>
+<p>The real server code runs too: a service worker plays the part of the server, with a small database beside it.</p>
+<button id="go" type="button">Start the demo</button>
+<p id="msg" role="status" class="small">The first start downloads about 5 MB and takes a few seconds.</p>
+<p class="small">A non-commercial fan project. Not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company.</p>
+</main><script>
+const go = document.getElementById('go'), msg = document.getElementById('msg');
+go.addEventListener('click', async () => {
+  go.disabled = true; msg.textContent = 'Setting up the sample collection…';
+  try {
+    if (!('serviceWorker' in navigator)) throw new Error('this browser (or a private window) has no service workers');
+    await navigator.serviceWorker.register('/demo-sw.js'); await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise(r => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }));
+    location.href = '/';
+  } catch (e) { msg.textContent = 'The demo could not start: ' + e.message; go.disabled = false; }
+});
+</script></body></html>

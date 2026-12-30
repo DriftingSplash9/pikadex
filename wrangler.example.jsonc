@@ -1,0 +1,22 @@
+// Copy to wrangler.jsonc and fill in your own values. Never commit the real file.
+// Then: npx wrangler d1 create pikadex-data                               (put the id it prints below)
+//       npx wrangler d1 execute pikadex-data --remote --file schema.sql
+//       npx wrangler secret put PASS_HASH     (the owner's passphrase: pbkdf2$<iterations>$<salt b64>$<hash b64>)
+//       npx wrangler secret put SESSION_KEY   (a long random string)
+//       npx wrangler secret put HELP_TO       (optional: where messages from the Help page are emailed)
+//       npx wrangler deploy
+// Also change pikadex.example.com in src/ to your own address.
+{
+  "name": "pikadex",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "pikadex.example.com", "custom_domain": true }],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true, "html_handling": "none", "not_found_handling": "none" },
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "DB", "database_name": "pikadex-data", "database_id": "<your-d1-database-id>" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "triggers": { "crons": ["*/15 20-23 * * *", "*/2 17-19 * * *"] },
+  "observability": { "enabled": false }
+}

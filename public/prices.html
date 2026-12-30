@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="/see.js?v=933b8cc3b4"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>Price history · Pikadex</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=24ad62ef41">
+<!-- v29.5. A page of its own: it loads none of app.html, battle.js or shop.js. -->
+<style>
+:root{--ink:#18304a;--muted:#5a6b80;--glass:rgba(255,255,255,.72);--line:rgba(24,48,74,.12);--field:rgba(255,255,255,.85);
+  --up:#13834f;--down:#c2334d;--c1:#2f6bff;--c2:#d97706;--snap:#8a94a6;--accent:#2f6bff;--sky1:#bfe3f7;--sky2:#eef8f1;color-scheme:light}
+.dark{--ink:#e6edf7;--muted:#9fb0c6;--glass:rgba(16,24,40,.78);--line:rgba(255,255,255,.12);--field:rgba(8,14,28,.8);
+  --up:#4ade80;--down:#fb7185;--c1:#7aa7ff;--c2:#fbbf24;--snap:#7c8698;--accent:#7aa7ff;--sky1:#0b1424;--sky2:#14202f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:600 15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed;min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 60px}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+h1{font:700 28px/1.1 Fredoka,Nunito,sans-serif;margin:0;flex:1}
+h2{font:700 19px/1.2 Fredoka,Nunito,sans-serif;margin:0 0 8px}
+.back{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:20px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(20,50,90,.08)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--field)}
+.seg button{border:0;background:none;color:var(--ink);font:700 14px Nunito,sans-serif;padding:7px 12px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:11px 16px;font:700 14px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.55;cursor:default}
+.hint{color:var(--muted);font-size:13px;font-weight:600}
+.up{color:var(--up)}.down{color:var(--down)}
+/* v146: The redesign from the mock-up. --pc and --ps are the chart's two colours, checked for colour blindness */
+:root{--pc:#2f6bff;--ps:#c2690a;--gold:#8a5a00;--track:rgba(24,48,74,.1);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.dark{--pc:#5b9bf5;--ps:#d98a1f;--gold:#ffd76a;--track:rgba(0,0,0,.36)}
+.tile{padding:20px}
+.tile h2{font-size:21px;margin:0 0 2px}
+.tile h2+.hint{margin:0 0 14px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 16px;margin-bottom:14px}
+.top h2{font:700 14px/1.3 Nunito,sans-serif;color:var(--muted)}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}
+.big b{font:700 42px/1.15 var(--mono);letter-spacing:-1.5px}
+.big .ch{font:700 17px/1.3 var(--mono)}
+.segs{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:42px;min-width:44px}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:14px;margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:7px}
+.legend i.ln{height:4px;border-radius:2px;vertical-align:4px}
+.chart{position:relative;width:100%;touch-action:pan-y}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--muted);font:600 12px var(--mono)}
+.chart text.g{fill:var(--gold);font:700 12px Nunito,sans-serif;paint-order:stroke;stroke:var(--halo,#fff);stroke-width:3px;stroke-linejoin:round}
+.dark .chart text.g{--halo:#22262b}
+.chart .grid{stroke:var(--line)}
+.tip{position:absolute;z-index:2;pointer-events:none;background:#fff;color:#18304a;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:13px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3);display:none}
+.dark .tip{background:#17191c;color:#f5f6f7}
+.tip b{font-family:var(--mono)}
+.tip .sub{color:inherit;opacity:.85}
+.busy{opacity:.55}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.empty{color:var(--muted);padding:18px 4px}
+.mv{list-style:none;margin:0;padding:0}
+.mv li>*{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(92px,max-content);align-items:center;gap:12px;min-height:44px;width:100%;padding:0;border:0;background:none;color:inherit;font:600 15px/1.25 Nunito,sans-serif;text-align:left}
+.mv button{cursor:pointer;border-radius:8px}.mv button:hover{background:rgba(127,160,200,.14)}
+.mv .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv .t .sub{overflow:hidden;text-overflow:ellipsis}
+.mv .r{text-align:right;font-size:14px}
+.dv{position:relative;height:12px;border-radius:6px;background:var(--track)}
+.dv::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.dv i{position:absolute;top:0;bottom:0;min-width:2px}
+.dv i.up{left:50%;border-radius:0 4px 4px 0;background:var(--up)}.dv i.down{right:50%;border-radius:4px 0 0 4px;background:var(--down)}
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.st .l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-bottom:5px}
+.st .num{margin-left:auto}
+.st .l span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st .num{white-space:nowrap;font-size:14px}
+.st .bar{height:10px;border-radius:5px;background:var(--track)}
+.st .bar i{display:block;height:100%;min-width:3px;border-radius:5px;background:var(--pc)}
+.wl{border-top:1px solid var(--line);padding:12px 0}
+.wrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) 290px;gap:10px 22px;align-items:center}
+.wname{display:flex;gap:10px;align-items:center;min-width:0}
+.wimg{width:44px;height:44px;object-fit:contain;flex:none}
+button.nm{overflow-wrap:anywhere;border:0;background:none;color:inherit;font:800 15px/1.25 Nunito,sans-serif;text-align:left;padding:4px 0;cursor:pointer;min-height:44px;width:100%}
+button.nm .sub{display:block;font-weight:600}
+.rg{position:relative;height:24px}
+.rg::before{content:"";position:absolute;left:0;right:0;top:8px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--up),var(--track) 50%,var(--down))}
+.rg .f{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:var(--gold);box-shadow:0 0 0 2px var(--dot)}
+.rg .d{position:absolute;top:4px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--dot)}
+:root{--dot:#fff}.dark{--dot:#1b1d20}
+.lohi{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.wnow{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 10px}
+.wnow>b{font-size:17px}
+.pill{padding:5px 11px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap;background:var(--track)}
+.pill.hit{background:var(--up);color:#fff}.dark .pill.hit{color:#10241a}
+.tgt{width:104px;min-height:44px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 16px Nunito,sans-serif;text-align:right}
+.tl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 8px}
+.stats div{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted)}
+.stats b{display:block;color:var(--ink);font:700 17px/1.3 var(--mono)}
+.find{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+.find input{flex:0 1 340px;min-width:180px;min-height:44px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 16px Nunito,sans-serif}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--muted)}
+td.r,th.r{text-align:right}
+td.num{font-size:14px;white-space:nowrap}
+tr.row{cursor:pointer}tr.row:hover td{background:rgba(127,160,200,.1)}
+tr.open td{background:rgba(127,160,200,.14)}
+.detail td{padding:12px 6px 14px}
+.nm{font-weight:800}.sub{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.spark{width:120px;height:30px;display:block;margin-left:auto}
+.only-s{display:none}
+.warn{border-left:4px solid var(--gold)}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:0}h1{font-size:24px}.tile{padding:16px 14px}.big b{font-size:34px}.stats{grid-template-columns:1fr 1fr}
+  .wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .mid{grid-column:1/-1;grid-row:2}.top .segs,.top .seg{width:100%}.top .seg button{flex:1;padding:7px 4px}
+  .mv li>*{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(84px,max-content);gap:8px}}
+@media (max-width:620px){.hide-s{display:none}.only-s{display:block}.spark{width:72px}.wnow{flex-direction:column;align-items:flex-end}.wnow .tl{flex-direction:column;align-items:flex-end;gap:2px}.find input{flex:1 1 100%}}
+</style>
+<link rel="stylesheet" href="/glass.css?v=272103f734">
+<script src="/scrollkeep.js?v=be8606d0ed" defer></script>
+<script src="/oldsets.js?v=8da66fa0c0"></script>
+<script src="/pxcalc.js?v=c9f74e2fa7"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/" aria-label="Back to the binder" title="Back to the binder">‹</a>
+    <h1>Price history</h1>
+    <div class="seg" role="group" aria-label="Show prices in"><button data-cur="USD">US$</button><button data-cur="CAD">CA$</button></div>
+  </header>
+  <div id="main"><p class="empty">Loading your prices…</p></div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const LSK = k => { const u = (window.PPB_ME || {}).id; return u && u !== 'owner' ? 'u.' + u + '.' + k : k; }; // v33: per-person keys on a shared device
+const ADMIN = !window.PPB_ME || window.PPB_ME.role === 'admin'; // v33: only the admin starts a price run by hand
+const prefs = (() => { try { return JSON.parse(localStorage.getItem(LSK('ppb-prefs')) || '{}'); } catch { return {}; } })();
+const savePrefs = () => { try { localStorage.setItem(LSK('ppb-prefs'), JSON.stringify(prefs)); } catch {} };
+const dark = document.documentElement.dataset.theme === 'dark';
+document.documentElement.classList.toggle('dark', dark);
+let CUR = prefs.cur === 'CAD' ? 'CAD' : 'USD', FX = prefs.fx && prefs.fx.rate > 0 ? prefs.fx.rate : null;
+const FIN = {R:'Regular',H:'Holo',RH:'Reverse holo',PB:'Poké Ball',MB:'Master Ball',ES:'Energy',FB:'Friend Ball',LB:'Love Ball',QB:'Quick Ball',DB:'Dusk Ball',TR:'Rocket','1st':'1st Edition'};
+const money = (v, sign) => { if (v == null || isNaN(v)) return '–'; const ca = CUR === 'CAD' && FX; const n = ca ? v * FX : v;
+  const s = Math.abs(n).toLocaleString('en-CA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  return (sign ? (n > 0 ? '+' : n < 0 ? '−' : '') : n < 0 ? '−' : '') + (ca ? 'CA$' : '$') + s; };
+const fmtDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', {day: 'numeric', month: 'short', timeZone: 'UTC'});
+const fmtDayY = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+const fmtDayN = d => d.slice(0, 4) === PX.days[PX.days.length - 1].slice(0, 4) ? fmtDay(d) : fmtDayY(d);   // the year only when it isn't this one
+async function get(u){ const r = await fetch(u, {credentials: 'same-origin', cache: 'no-store'}); if (r.status === 401){ location.href = '/'; throw new Error('auth'); } if (!r.ok) throw new Error('http ' + r.status); return r.json(); }
+
+// v146: what is open, how many rows and the search live in the history entry, so Back puts the page back as it was before
+// scrollkeep.js looks for your place on it
+const kept = (history.state && history.state.px) || {};
+const RANGES = ['1W', '1M', '3M', '1Y', 'All'], BACK = {'1W': 7, '1M': 30, '3M': 90, '1Y': 365};
+const st = {range: RANGES.includes(prefs.pxRange) ? prefs.pxRange : '3M', want: null, mode: prefs.pxMode === 'split' ? 'split' : 'total', q: kept.q || '', open: kept.open || null, showN: kept.showN || 60, busy: false, msg: ''};
+const keep = () => { try { history.replaceState({...(history.state || {}), px: {q: st.q, open: st.open, showN: st.showN}}, ''); } catch {} };
+let SETS = {}, owned = {}, sealed = [], PX = {days: [], items: {}}, items = [], BUY = [], W = {items: {}, drop: .05}, LOG = null;
+// v31.7: the server sends only the days a range draws (every day of the last two weeks, then weekly), so a range change reloads
+const pxNeed = r => r === '1W' ? '1M' : r;   // a week is drawn from the month's days
+const pxGet = async r => { const j = await get('/api/prices?r=' + encodeURIComponent(pxNeed(r))); j.need = pxNeed(r); return j; };
+let newest = []; const applyNewest = () => { for (const d of newest) if (SETS[d.id] && d.data.c) for (const c of SETS[d.id].cards) if (d.data.c[c.num]) PXC.latest(c, d.data.c[c.num], d.data.day); };
+async function loadLog(){ try { const j = await get('/api/c/pxlog'); LOG = (j.docs.find(d => d.id === 'last') || {}).data || null; } catch {} }
+
+function curButtons(){ document.querySelectorAll('[data-cur]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === CUR))); }
+document.addEventListener('click', async e => {
+  const c = e.target.closest('[data-cur]');
+  if (c){ CUR = c.dataset.cur; prefs.cur = CUR; prefs.curUS1 = 1; savePrefs(); curButtons(); if (CUR === 'CAD' && !FX) await loadFx(); render(); return; }
+  const r = e.target.closest('[data-range]'); if (r){ setRange(r.dataset.range); return; }
+  const m = e.target.closest('[data-mode]'); if (m){ st.mode = prefs.pxMode = m.dataset.mode; savePrefs(); render(`[data-mode="${st.mode}"]`); return; }
+  if (e.target.closest('.tgt,.tl,a,.chart')) return;
+  const go = e.target.closest('[data-go]'); if (go){ openRow(go.dataset.go, true); return; }
+  const row = e.target.closest('[data-k]'); if (row){ openRow(st.open === row.dataset.k ? null : row.dataset.k, false, row.dataset.k); return; }
+  if (e.target.closest('#more')){ st.showN += 60; keep(); renderList(); return; }
+  if (e.target.closest('#runnow')){ runNow(); return; }
+});
+const nmOf = k => `[data-k="${CSS.escape(k)}"] button.nm`;
+function openRow(k, jump, from){
+  st.open = k; if (jump){ st.q = ''; const i = sorted().findIndex(it => it.k === k); if (i >= st.showN) st.showN = Math.ceil((i + 1) / 60) * 60; }
+  keep(); render(nmOf(k || from));
+  const el = k && $(jump ? `tr[data-k="${CSS.escape(k)}"]` : '.detail'); if (el) el.scrollIntoView({block: jump ? 'start' : 'nearest', behavior: window.PPB_still && PPB_still() ? 'auto' : 'smooth'});
+}
+async function setRange(r){
+  if (r === st.range && !st.want) return;
+  st.want = r; let ok = true;
+  if (PX.need !== pxNeed(r)){ render(`[data-range="${r}"]`);
+    try { const j = await pxGet(r); if (st.want !== r) return; PX = j; build(); } catch { ok = false; if (st.want !== r) return; } }
+  st.want = null; st.err = ok ? '' : 'Couldn’t load that range. Try again.';
+  if (ok){ st.range = r; prefs.pxRange = r; savePrefs(); }
+  render(`[data-range="${r}"]`);
+}
+let rzT = 0, rzW = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rzW) < 40) return; rzW = innerWidth; clearTimeout(rzT); rzT = setTimeout(() => { if (items.length) render(); }, 200); });
+document.addEventListener('input', e => { if (e.target.id === 'q'){ st.q = e.target.value.trim().toLowerCase(); st.showN = 60; keep(); renderList(); } });
+async function loadFx(){ try { const j = await get('/api/fx'); if (j.rate > 0){ FX = j.rate; prefs.fx = {rate: j.rate, date: j.date || ''}; savePrefs(); } } catch {} }
+
+// series for one key: daily TCGplayer/PriceCharting points (snap = 0) and the 29 Nov PriceCharting snapshot (snap = 1), drawn apart
+function seriesOf(k){ const pts = PX.items[k] || []; return {daily: pts.filter(p => !p[2]).map(p => [p[0], p[1]]), snap: pts.filter(p => p[2]).map(p => [p[0], p[1]])}; }
+function build(){
+  items = [];
+  for (const code in owned){ const S = SETS[code]; const c = (owned[code] && owned[code].c) || {};
+    for (const num in c) for (const f in c[num] || {}){ const n = +c[num][f] || 0; if (n <= 0) continue;
+      const card = S && S.cards.find(x => x.num === +num), k = `c|${code}|${num}|${f}`, s = seriesOf(k);
+      // v179: the price is the one the rest of the app shows (pxcalc.js), so this total is Home's total
+      const live = !!card && PXC.live(card, f), last = live && s.daily.length ? s.daily[s.daily.length - 1][1] : null;
+      items.push({k, kind: 'card', n, name: card ? card.name : '#' + num, set: S ? S.name : code, num, f, s, live, last, now: (card && PXC.price(card, f)) ?? null}); } }
+  for (const x of sealed){ if (x.id === '_meta') continue; const k = 's|' + x.id, s = seriesOf(k), last = s.daily.length ? s.daily[s.daily.length - 1][1] : null;
+    items.push({k, kind: 'sealed', n: +x.qty || 0, name: x.name, set: x.set || 'Sealed', f: '', s, live: true, last, now: +x.usd || null}); }
+}
+// One price per shown day for each item (it.v): its latest price on or before that day. v146: an item with no price that far back
+// counts at its first known price, so the value moves only when prices move, and "What moved it" adds up to the change exactly.
+function totals(){
+  const D = PX.days.length, T = {card: new Array(D).fill(0), seal: new Array(D).fill(0)};
+  for (const it of items){ const pts = it.live ? it.s.daily : [], first = pts.length ? pts[0][1] : it.now, end = PXC.newest(PX); it.v = new Array(D); let j = 0, cur = first;
+    for (let d = 0; d < D; d++){ while (j < pts.length && pts[j][0] <= d) cur = pts[j++][1]; if (d >= end || it.now == null) cur = it.now; it.v[d] = cur; if (cur != null && it.n) T[it.kind === 'card' ? 'card' : 'seal'][d] += cur * it.n; } }
+  return T;
+}
+// v179: a range starts on the last day with prices on or before its first day, as on Home (pxcalc.js)
+function cutoff(){ const back = BACK[st.range]; return back ? Math.max(0, PXC.back(PX, back)) : 0; }
+
+/* The one chart on this page. o.lines [{name, color, pts: [[dayIndex, usd]], area}], o.band {lo, hi}, o.avg, o.snap [[dayIndex, usd]],
+   o.zero (start at $0), o.w, o.h, o.label. Drawn at its real width, so the lettering keeps its size on a phone. */
+const HOV = new Map(); let chartId = 0;
+function niceTicks(a, b, n){ const raw = (b - a) / n, p = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 2.5, 5, 10].find(k => k * p >= raw) * p, out = [];
+  for (let v = Math.ceil(a / s - 1e-9) * s; v <= b + s * 1e-6; v += s) out.push(v || 0); return {out, s}; }
+function chart(o){
+  const lines = o.lines.filter(l => l.pts.length), all = [...lines.flatMap(l => l.pts), ...(o.snap || [])];
+  if (!all.length) return '<p class="empty">Nothing recorded in this range yet.</p>';
+  const fx = CUR === 'CAD' && FX ? FX : 1, W = Math.max(260, Math.round(o.w)), H = W < 600 ? Math.round(o.h * .82) : o.h, T = 14, B = 28, R = 12, t = i => Date.parse(PX.days[i] + 'T12:00:00Z');
+  let x0 = Math.min(...all.map(p => t(p[0]))), x1 = Math.max(...all.map(p => t(p[0]))); if (x1 - x0 < 864e5){ x0 -= 2592e5; x1 += 2592e5; }
+  const ys = [...all.map(p => p[1]), ...(o.band ? [o.band.lo, o.band.hi] : [])]; let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = (y1 - y0) * .1 || Math.max(.05, y1 * .08); y0 = o.zero ? 0 : Math.max(0, y0 - pad); y1 += pad;
+  const tk = niceTicks(y0 * fx, y1 * fx, 4), dec = tk.s < 1 ? 2 : tk.s % 1 ? 1 : 0, big = y1 * fx >= 1e5;
+  const lab = v => '$' + (big ? (v / 1000).toLocaleString('en-CA') + 'k' : v.toLocaleString('en-CA', {minimumFractionDigits: dec && 2, maximumFractionDigits: 2}));
+  const L = Math.ceil(Math.max(...tk.out.map(v => lab(v).length), 3) * 7.3) + 12, X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B), n1 = v => v.toFixed(1);
+  let g = o.band ? `<rect x="${L}" width="${W - L - R}" y="${n1(Y(o.band.hi))}" height="${n1(Math.max(1, Y(o.band.lo) - Y(o.band.hi)))}" fill="var(--pc)" fill-opacity=".12"/>` : '';
+  g += tk.out.map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${n1(Y(v / fx))}" y2="${n1(Y(v / fx))}"/><text x="${L - 8}" y="${n1(Y(v / fx) + 4)}" text-anchor="end">${lab(v)}</text>`).join('');
+  const span = (x1 - x0) / 864e5, nx = W < 600 ? 3 : 5, fd = v => new Date(v).toLocaleDateString('en-CA', span > 300 ? {month: 'short', year: 'numeric', timeZone: 'UTC'} : {day: 'numeric', month: 'short', timeZone: 'UTC'});
+  g += Array.from({length: nx}, (_, i) => `<text x="${n1(X(x0 + (x1 - x0) * i / (nx - 1)))}" y="${H - 6}" text-anchor="${i ? i === nx - 1 ? 'end' : 'middle' : 'start'}">${esc(fd(x0 + (x1 - x0) * i / (nx - 1)))}</text>`).join('');
+  for (const l of lines){ const xy = l.pts.map(p => n1(X(t(p[0]))) + ',' + n1(Y(p[1]))), last = l.pts[l.pts.length - 1];
+    if (l.area && xy.length > 1) g += `<polygon fill="${l.color}" fill-opacity="${l.area}" points="${xy.join(' ')} ${n1(X(t(last[0])))},${H - B} ${n1(X(t(l.pts[0][0])))},${H - B}"/>`;
+    if (xy.length > 1) g += `<polyline fill="none" stroke="${l.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points="${xy.join(' ')}"/>`;
+    g += `<circle cx="${n1(X(t(last[0])))}" cy="${n1(Y(last[1]))}" r="5" fill="${l.color}" stroke="var(--dot)" stroke-width="2"/>`; }
+  if (o.avg != null) g += `<line x1="${L}" x2="${W - R}" y1="${n1(Y(o.avg))}" y2="${n1(Y(o.avg))}" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="6 5"/><text class="g" x="${L + 6}" y="${n1(Y(o.avg) - 6)}">Average</text>`;
+  g += (o.snap || []).map(p => `<circle cx="${n1(X(t(p[0])))}" cy="${n1(Y(p[1]))}" r="5" fill="none" stroke="var(--gold)" stroke-width="2.4"/>`).join('');
+  const id = ++chartId; HOV.set(String(id), {W, H, first: o.from0, s: lines.map(l => ({n: l.name, c: l.color, p: l.pts.map(p => [X(t(p[0])), Y(p[1]), p[0], p[1]])}))});
+  return `<div class="chart" data-c="${id}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">${g}<line class="hl" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="4 4" visibility="hidden"/></svg><div class="tip"></div></div>`;
+}
+function hover(e){
+  const ch = e.target.closest && e.target.closest('.chart');
+  for (const c of document.querySelectorAll('.chart')) if (c !== ch){ c.querySelector('.tip').style.display = 'none'; c.querySelector('.hl').setAttribute('visibility', 'hidden'); }
+  const o = ch && HOV.get(ch.dataset.c); if (!o || !o.s.length) return;
+  const r = ch.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * o.W; let best = null;
+  for (const p of o.s[0].p){ const d = Math.abs(p[0] - sx); if (!best || d < best.d) best = {d, p}; }
+  const [x, , day, v] = best.p, tip = ch.querySelector('.tip'), f = o.s[0].p[0], df = v - f[3], l = ch.querySelector('.hl');
+  tip.innerHTML = `<span class="sub">${esc(fmtDayY(PX.days[day]))}</span>` + o.s.map(s => { const p = s.p.find(q => q[2] === day); return p ? `<div>${o.s.length > 1 ? `<span style="color:${s.c}" aria-hidden="true">●</span> ${esc(s.n)} ` : ''}<b>${esc(money(p[3]))}</b></div>` : ''; }).join('') +
+    (day !== f[2] ? `<span class="sub">${Math.abs(df) < .005 ? 'the same as' : (df > 0 ? '▲ ' : '▼ ') + esc(money(Math.abs(df))) + ' from'} ${esc(fmtDayN(PX.days[f[2]]))}</span>` : '');
+  const right = x < o.W / 2; tip.style.display = 'block'; tip.style.top = '6px'; tip.style.left = right ? `calc(${x / o.W * 100}% + 10px)` : 'auto'; tip.style.right = right ? 'auto' : `calc(${100 - x / o.W * 100}% + 10px)`;
+  l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('visibility', 'visible');
+}
+document.addEventListener('pointermove', hover); document.addEventListener('pointerdown', hover);
+
+function spark(it){ const n = PX.days.length, from = n ? new Date(Date.parse(PX.days[n - 1] + 'T12:00:00Z') - 31 * 864e5).toISOString().slice(0, 10) : '', d = it.s.daily.filter(p => PX.days[p[0]] >= from); if (d.length < 2) return '<span class="hint">–</span>';
+  const t = p => Date.parse(PX.days[p[0]]), a = t(d[0]), b = t(d[d.length - 1]), ys = d.map(p => p[1]), lo = Math.min(...ys), hi = Math.max(...ys), z = ys[ys.length - 1] - ys[0];
+  return `<svg class="spark" viewBox="0 0 120 30" aria-hidden="true"><polyline fill="none" stroke="var(--${z > 0 ? 'up' : z < 0 ? 'down' : 'muted'})" stroke-width="2" stroke-linejoin="round" points="${d.map(p => `${((t(p) - a) / (b - a || 1) * 116 + 2).toFixed(1)},${(hi > lo ? 27 - (p[1] - lo) / (hi - lo) * 24 : 15).toFixed(1)}`).join(' ')}"/></svg>`; }
+const chgHtml = v => v == null ? '<span class="hint">–</span>' : Math.abs(v) < .005 ? '<span class="hint">no change</span>' : `<span class="${v > 0 ? 'up' : 'down'}">${esc(money(v, true))}</span>`;
+const mainW = () => $('#main').clientWidth - (innerWidth <= 760 ? 30 : 42);   // a tile's inside
+
+let T = null, i0 = -1, i1 = -1;
+function render(focus){
+  curButtons(); HOV.clear();
+  const from = cutoff(), days = new Set(); for (const it of items) for (const p of it.s.daily) days.add(p[0]);
+  T = totals(); i1 = PX.days.length - 1; i0 = PX.days.findIndex((d, i) => i >= from && days.has(i));
+  const sum = d => T.card[d] + T.seal[d], now = i1 >= 0 ? sum(i1) : 0, can = i0 >= 0 && i0 < i1, chg = can ? now - sum(i0) : null, base = can ? sum(i0) : 0;
+  for (const it of items) it.chg = can && it.live && it.s.daily.length > 1 && it.now != null ? it.v[i1] - it.v[i0] : null;
+  const ds = PX.days.map((d, i) => i).filter(i => i >= i0 && i0 >= 0 && days.has(i)), split = st.mode === 'split';
+  const late = can ? items.filter(it => it.n && it.s.daily.length && it.s.daily[0][0] > i0).length : 0, snapOnly = items.filter(it => it.n && it.last == null && it.now != null).length, none = items.filter(it => it.n && it.now == null).length;
+  const since = can ? fmtDayY(PX.days[i0]) : '', rs = st.want || st.range, warn = jobWarn();
+  const lines = [{name: split ? 'Total' : 'Collection value', color: 'var(--pc)', area: split ? .3 : .22, pts: ds.map(i => [i, sum(i)])}];
+  if (split) lines.push({name: 'Sealed', color: 'var(--ps)', area: .65, pts: ds.map(i => [i, T.seal[i]])});
+  $('#main').innerHTML = `
+    ${warn ? `<p class="tile warn">${warn}</p>` : ''}
+    <section class="tile${st.want ? ' busy' : ''}" aria-busy="${!!st.want}">
+      <div class="top"><div><h2>Collection value</h2><div class="big"><b>${esc(money(now))}</b>${can ? `<span><span class="ch ${chg > 0 ? 'up' : chg < 0 ? 'down' : ''}">${Math.abs(chg) < .005 ? 'No change' : `${chg > 0 ? '▲' : '▼'} ${esc(money(Math.abs(chg)))}${base > 0 ? ` (${Math.abs(chg / base * 100).toFixed(1)}%)` : ''}`}</span> <span class="hint">since ${esc(since)}</span></span>` : ''}</div></div>
+        <div class="segs"><div class="seg" role="group" aria-label="Chart view">${[['total', 'Total'], ['split', 'Cards + sealed']].map(([k, l]) => `<button data-mode="${k}" aria-pressed="${st.mode === k}">${l}</button>`).join('')}</div>
+        <div class="seg" role="group" aria-label="Time range">${RANGES.map(r => `<button data-range="${r}" aria-pressed="${rs === r}">${r}</button>`).join('')}</div></div></div>
+      ${st.err ? `<p class="hint" role="status">${esc(st.err)}</p>` : ''}
+      ${ds.length ? chart({lines, zero: split, w: mainW(), h: 300, label: `Collection value: ${can ? money(base) + ' on ' + since + ', ' : ''}${money(now)} on ${fmtDayY(PX.days[i1])}`}) : '<p class="empty">The chart starts with the first daily reading of your cards.</p>'}
+      <div class="legend">${split ? `<span><i style="background:var(--pc);opacity:.55"></i>Cards <b class="num">${esc(money(i1 >= 0 ? T.card[i1] : 0))}</b></span><span><i style="background:var(--ps)"></i>Sealed <b class="num">${esc(money(i1 >= 0 ? T.seal[i1] : 0))}</b></span><span class="hint">This view starts at $0, so the two parts compare fairly.</span>`
+        : ds.length ? '<span class="hint">Zoomed in on the change. Cards + sealed shows the parts, from $0.</span>' : ''}</div>
+    </section>
+    <div class="cols">
+      <section class="tile"><h2>What moved it</h2>${movesHtml(chg)}</section>
+      <section class="tile"><h2>Where the value sits</h2>${setsHtml(can)}</section>
+    </div>
+    ${watchHtml()}
+    <section class="tile" id="cards"><div class="find"><h2>Your cards and sealed</h2><input id="q" type="search" placeholder="Find a card or set" value="${esc(st.q)}" aria-label="Find a card or set"></div>
+      <div id="list"></div>
+    </section>
+    <section class="tile"><h2>About these prices</h2>
+      <p class="hint">Cards use TCGplayer’s market price from TCGCSV, read once a day after 20:00 UTC. The last two weeks have a reading a day; before that, one a week. Sealed products use PriceCharting’s sealed price. Every day is worked out with the copies you own today.${late ? ` ${late} item${late === 1 ? ' has' : 's have'} no price as far back as ${esc(since)} and count${late === 1 ? 's' : ''} at the first known price until then.` : ''}${snapOnly ? ` ${snapOnly} item${snapOnly === 1 ? ' has' : 's have'} no daily price and use${snapOnly === 1 ? 's' : ''} the starting value.` : ''}${none ? ` ${none} item${none === 1 ? ' has' : 's have'} no price at all and count${none === 1 ? 's' : ''} as $0.` : ''} A hollow dot on a card’s chart is PriceCharting’s value on 29 Nov 2026, a different source.</p>
+      ${ADMIN ? `<p><button class="btn" id="runnow"${st.busy ? ' disabled' : ''}>${st.busy ? 'Reading prices…' : 'Read the latest prices now'}</button></p>` : ''}
+      ${st.msg ? `<p class="hint" role="status">${esc(st.msg)}</p>` : ''}${jobNote()}
+    </section>`;
+  renderList();
+  if (focus){ const f = $(focus); if (f) f.focus({preventScroll: true}); }
+  if (location.hash === '#watch' && !st.jumped){ st.jumped = true; const w = $('#watch'); if (w && !(history.state && history.state.ppbY)) w.scrollIntoView(); }
+}
+const where = it => esc(it.kind === 'sealed' ? 'Sealed' : it.set) + (it.f ? ' · ' + esc(FIN[it.f] || it.f) : '') + (it.n > 1 ? ' · ×' + it.n : '');
+// the cards behind the change: price change times copies, biggest first; the last row holds the rest, so the rows add up to the change
+function movesHtml(chg){
+  if (chg == null) return '<p class="empty">This fills in once your cards have prices on two different days.</p>';
+  const L = items.filter(it => it.n && it.chg != null && Math.abs(it.chg * it.n) >= .005).map(it => ({it, v: it.chg * it.n})).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
+  if (!L.length) return '<p class="hint">Nothing changed price in this range.</p>';
+  const top = L.slice(0, 8), rest = L.length - top.length, rv = chg - top.reduce((s, m) => s + m.v, 0), mx = Math.max(...top.map(m => Math.abs(m.v)));   // the rest has no bar: in a big collection it would flatten all the others
+  const row = (name, sub, v, bar = true) => `<span class="t">${name}<span class="sub">${sub}</span></span>${bar ? `<span class="dv" aria-hidden="true"><i class="${v > 0 ? 'up' : 'down'}" style="width:${(Math.abs(v) / mx * 50).toFixed(1)}%"></i></span>` : '<span></span>'}<span class="r num">${chgHtml(v)}</span>`;
+  return `<p class="hint">The items behind the ${esc(money(chg, true))}, biggest first.</p><ul class="mv">${top.map(m => `<li><button type="button" data-go="${esc(m.it.k)}">${row(esc(m.it.name), where(m.it), m.v)}</button></li>`).join('')}${rest ? `<li><div>${row('Everything else', `${rest} item${rest === 1 ? '' : 's'}`, rv, false)}</div></li>` : ''}</ul>`;
+}
+function setsHtml(can){
+  const M = new Map(); for (const it of items){ if (!it.n || it.now == null) continue; const k = it.kind === 'sealed' ? 'Sealed products' : it.set, m = M.get(k) || M.set(k, {k, v: 0, c: 0}).get(k); m.v += it.now * it.n; m.c += (it.chg || 0) * it.n; }
+  const L = [...M.values()].sort((a, b) => b.v - a.v); if (!L.length) return '<p class="empty">Nothing priced yet.</p>';
+  const top = L.length > 7 ? L.slice(0, 6) : L, rest = L.slice(top.length), mx = L[0].v || 1; if (rest.length) top.push({rest: 1, k: `Everything else (${rest.length} sets)`, v: rest.reduce((s, m) => s + m.v, 0), c: rest.reduce((s, m) => s + m.c, 0)});
+  return `<p class="hint">Value by set${can ? `, with its change since ${esc(fmtDayN(PX.days[i0]))}` : ''}.</p><ul class="st">${top.map(m => `<li><div class="l"><span>${esc(m.k)}</span><span class="num">${esc(money(m.v))}${can ? ' ' + chgHtml(m.c) : ''}</span></div>${m.rest ? '' : `<div class="bar" aria-hidden="true"><i style="width:${(m.v / mx * 100).toFixed(1)}%"></i></div>`}</li>`).join('')}</ul>`;
+}
+// one item's chart, opened in place: the shaded band is low to high in the range shown, the dashed line the average
+function detail(name, daily, snap, extra){
+  const from = cutoff(), d = daily.filter(p => p[0] >= from), sn = st.range === 'All' ? snap : [], v = d.map(p => p[1]), lo = Math.min(...v), hi = Math.max(...v), avg = v.reduce((a, b) => a + b, 0) / v.length, some = v.length > 1;
+  return chart({lines: [{name: 'Price', color: 'var(--pc)', pts: d}], snap: d.length ? sn : snap, band: some ? {lo, hi} : null, avg: some ? avg : null, w: mainW() - 12, h: 250, label: name + ' price over time' + (some ? `: low ${money(lo)}, high ${money(hi)}, now ${money(v[v.length - 1])}` : '')})
+    + (some ? `<div class="stats"><div>Low, ${st.range}<b>${esc(money(lo))}</b></div><div>High, ${st.range}<b>${esc(money(hi))}</b></div><div>Average, ${st.range}<b>${esc(money(avg))}</b></div><div>Readings<b>${v.length}</b></div></div>` : '') + extra;
+}
+/* v30.
+   Every Buy list item still to get, cards and sealed (boxes, ETBs, bundles, tins, packs), with today's TCGplayer market price,
+   the change since it was added and over a week, a target price, and a flag when it drops. The numbers and flags come from the
+   Worker (/api/prices/watch, pxWatch); this page only draws them and saves targets. v180: the target is the Want list's own (pages/targets.js):
+   the amount as typed with its currency, and PXC says when it is met. */
+const atTarget = r => PXC.met(r.b, r.w.now, FX);
+function watchRows(){
+  return BUY.filter(b => !b.got && W.items[b.id]).map(b => { const w = W.items[b.id], S = SETS[b.set], sl = b.kind === 'sealed';
+    const card = !sl && S && S.cards.find(x => x.num === +b.num);
+    return {b, w, k: 'w|' + b.id, s: seriesOf(w.k), name: b.name || (card && card.name) || '', sub: sl ? (b.gname || 'Sealed') : (S ? S.name : b.set) + ' · ' + (FIN[b.finish || 'R'] || ''), sl}; })
+    .sort((x, y) => atTarget(y) - atTarget(x) || (y.w.flags.length > 0) - (x.w.flags.length > 0) || (x.w.pAdd ?? 0) - (y.w.pAdd ?? 0)); }
+function watchHtml(){
+  const L = watchRows(), drops = L.filter(r => r.w.flags.includes('drop')).length;
+  if (!L.length) return `<section class="tile" id="watch"><h2>Want list watch</h2><p class="empty">Nothing to watch yet. Add cards, boxes, packs or tins to your <a href="/#buy">Want list</a> and their prices show here every day.</p></section>`;
+  const cur = CUR === 'CAD' && FX ? 'CAD' : 'USD';
+  const rows = L.map(r => { const {b, w} = r, T = PXC.shown(b, cur, FX), goal = PXC.goal(b, FX), tcur = T ? T.cur : cur, open = st.open === r.k, now = w.now ?? w.base, rg = w.now != null && w.hi90 > w.lo90, pos = v => Math.min(100, Math.max(0, (v - w.lo90) / (w.hi90 - w.lo90) * 100)).toFixed(1);
+    const p = w.pAdd, since = p == null ? '' : Math.abs(p) < .0005 ? 'Same as when added' : `${p < 0 ? '▼' : '▲'} ${Math.abs(p * 100).toFixed(1)}% since added`;
+    const pills = [atTarget(r) ? '<span class="pill hit">At your target</span>' : '', since ? `<span class="pill ${p < 0 ? 'up' : p > 0 ? 'down' : ''}">${since}</span>` : '', w.flags.includes('low') ? '<span class="pill up">Lowest in 90 days</span>' : ''].join('');
+    return `<div class="wl" data-k="${esc(r.k)}"><div class="wrow"><div class="wname">${r.sl && b.img ? `<img class="wimg" src="${esc(b.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-err="none">` : ''}<button type="button" class="nm" aria-expanded="${open}">${esc(r.name)}<span class="sub">${esc(r.sub)}${w.base != null ? ' · added at ' + esc(money(w.base)) : ''}</span></button></div>
+      <div class="mid">${rg ? `<div class="rg" role="img" aria-label="${esc(`90-day low ${money(w.lo90)}, high ${money(w.hi90)}, now ${money(w.now)}${goal ? ', your target ' + money(goal) : ''}`)}">${goal ? `<span class="f" style="left:${pos(goal)}%"></span>` : ''}<span class="d" style="left:${pos(w.now)}%"></span></div><div class="lohi num" aria-hidden="true"><span>${esc(money(w.lo90))}</span><span>${esc(money(w.hi90))}</span></div>` : `<span class="hint">${w.now == null ? 'First daily price still to come' : 'One price so far'}</span>`}</div>
+      <div class="wnow"><b class="num">${esc(money(now))}</b><label class="tl">Target ${tcur === 'CAD' ? 'CA$' : 'US$'} <input class="tgt" type="number" inputmode="decimal" min="0" step="0.01" data-tgt="${esc(b.id)}" data-tcur="${tcur}" placeholder="none" value="${T ? T.v.toFixed(2) : ''}" aria-label="Target price for ${esc(r.name)} in ${tcur === 'CAD' ? 'CA$' : 'US$'}"></label></div></div>
+      ${pills ? `<div class="legend">${pills}</div>` : ''}${open ? `<div class="detail" style="margin-top:12px">${detail(r.name, r.s.daily, [], `<p class="hint">${w.p7 != null ? `${w.p7 < 0 ? '▼' : '▲'} ${Math.abs(w.p7 * 100).toFixed(1)}% over a week · ` : ''}added ${esc(fmtDayY(String(b.added || '').slice(0, 10) || W.today))}</p>`)}</div>` : ''}</div>`; }).join('');
+  return `<section class="tile" id="watch"><h2>Want list watch</h2>
+    <p class="hint">Each bar runs from the cheapest price in 90 days, on the left, to the highest. The dot is today and the gold mark is your target. ${drops ? `${drops} item${drops === 1 ? ' is' : 's are'} down ${Math.round(W.drop * 100)}% or more. ` : ''}Green is good news here: the price fell.</p>${rows}</section>`;
+}
+// v31.7 (12 Dec audit, item 2): what the price job last did, and a warning when a day looks missed or short
+function jobWarn(){
+  if (!LOG) return '';
+  const behind = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(LOG.day)) / 864e5);
+  if (behind >= 2 || (behind === 1 && new Date().getUTCHours() >= 22)) return `⚠️ No new prices since ${esc(fmtDayY(LOG.day))}. The daily job may have missed a day.`;
+  return LOG.left > 0 && LOG.at < new Date(Date.now() - 3 * 36e5).toISOString() ? `⚠️ The day isn’t finished: ${LOG.left} items had no price at the last run.` : '';
+}
+function jobNote(){
+  if (!LOG) return '';
+  const when = new Date(LOG.at).toLocaleString(undefined, {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+  const bits = [`last worked ${esc(when)} for ${esc(fmtDayY(LOG.day))}`, LOG.targets ? `${LOG.priced ?? '?'} of ${LOG.targets} items priced` : '', LOG.left ? `${LOG.left} still to read` : '', LOG.fails ? `${LOG.fails} problem${LOG.fails === 1 ? '' : 's'}${LOG.errs && LOG.errs.length ? ' (latest: ' + esc(LOG.errs[LOG.errs.length - 1]) + ')' : ''}` : ''].filter(Boolean);
+  return `<p class="hint">Price job: ${bits.join(' · ')}.</p>`;
+}
+async function loadWatch(){ try { W = await get('/api/prices/watch'); } catch {} }
+document.addEventListener('change', async e => { const t = e.target.closest('[data-tgt]'); if (!t) return;
+  const v = Math.round(parseFloat(t.value) * 100) / 100, set = v > 0 ? {target: v, targetCur: t.dataset.tcur} : {target: null, targetCur: null}, b = BUY.find(x => x.id === t.dataset.tgt); if (!b) return;
+  t.disabled = true;
+  try { const r = await fetch('/api/d/buylist/' + encodeURIComponent(b.id), {method: 'PATCH', credentials: 'same-origin', headers: {'Content-Type': 'application/json', 'X-Req': '1'}, body: JSON.stringify(set)});
+    if (r.status === 401){ location.href = '/'; return; } if (!r.ok) throw new Error('http'); Object.assign(b, set); st.msg = set.target ? 'Target saved.' : 'Target cleared.'; }
+  catch { st.msg = 'Couldn’t save that target. Try again.'; }
+  render(); });
+const sorted = () => items.filter(it => it.n && (!st.q || (it.name + ' ' + it.set).toLowerCase().includes(st.q))).sort((a, b) => (b.now || 0) * b.n - (a.now || 0) * a.n);
+function renderList(){
+  const list = sorted(), rows = list.slice(0, st.showN).map(it => {
+    const open = st.open === it.k;
+    const row = `<tr class="row${open ? ' open' : ''}" data-k="${esc(it.k)}"><td><button type="button" class="nm" aria-expanded="${open}">${esc(it.name)}<span class="sub">${where(it)}</span></button></td>
+      <td class="r num">${esc(money(it.now))}${it.last == null && it.now != null ? `<span class="sub">${it.kind === 'card' ? '29 Nov' : 'last read'}</span>` : ''}<span class="only-s">${chgHtml(it.chg)}</span></td><td class="r num hide-s">${chgHtml(it.chg)}</td><td>${spark(it)}</td></tr>`;
+    if (!open) return row;
+    return row + `<tr class="detail"><td colspan="4">${detail(it.name, it.s.daily, it.s.snap, (it.n > 1 ? `<p class="hint">Your ${it.n} copies are worth ${esc(money((it.now || 0) * it.n))}.</p>` : '') + (it.kind === 'card' ? `<p><a class="btn" style="display:inline-block;text-decoration:none" href="/#card-${esc(encodeURIComponent(it.k.split('|')[1]))}-${esc(it.num)}">Open the card page</a></p>` : ''))}</td></tr>`;
+  }).join('');
+  $('#list').innerHTML = list.length ? `<table><thead><tr><th>Item</th><th class="r">Price</th><th class="r hide-s">Change, ${esc(st.range)}</th><th class="r">30 days</th></tr></thead><tbody>${rows}</tbody></table>
+    ${list.length > st.showN ? `<p><button class="btn" id="more">Show ${Math.min(60, list.length - st.showN)} more of ${list.length - st.showN}</button></p>` : ''}` : `<p class="empty">${st.q ? 'Nothing matches.' : 'No cards or sealed products in your collection yet.'}</p>`;
+}
+async function runNow(){
+  if (st.busy) return; st.busy = true; st.msg = ''; render();
+  try { let left = 1, rounds = 0, wrote = 0;
+    while (left > 0 && rounds < 8){ const r = await fetch('/api/prices/run', {method: 'POST', credentials: 'same-origin', headers: {'X-Req': '1'}});
+      if (r.status === 401){ location.href = '/'; return; } const j = await r.json(); if (!r.ok) throw new Error(j.error || 'http'); left = j.left; wrote += j.wrote; rounds++;
+      st.msg = `Read ${wrote} prices; ${left} still to read today.`; render(); if (!j.wrote) break; }
+    PX = await pxGet(st.range); await Promise.all([loadWatch(), loadLog(), get('/api/c/pxlatest').then(j => { newest = j.docs; applyNewest(); }), get('/api/c/sealed').then(j => { sealed = j.docs.map(d => ({id: d.id, ...d.data})); })]); build(); st.msg = left ? `Read ${wrote} prices; the rest (${left}) follow in the background.` : 'Everything has today’s price.';
+  } catch (e){ st.msg = 'Couldn’t read prices just now. The automatic readings keep going.'; }
+  st.busy = false; render();
+}
+(async () => {
+  try {
+    const [sj, o, s, px, bl, w, , xs, lt] = await Promise.all([get('/sets.json'), get('/api/c/owned'), get('/api/c/sealed'), pxGet(st.range), get('/api/c/buylist'), get('/api/prices/watch').catch(() => W), loadLog(), get('/api/c/xsets').catch(() => ({docs: []})), get('/api/c/pxlatest').catch(() => ({docs: []}))]);
+    BUY = bl.docs.map(d => ({id: d.id, ...d.data})); W = w;
+    SETS = sj.sets || {}; for (const d of o.docs) owned[d.id] = d.data; sealed = s.docs.map(d => ({id: d.id, ...d.data})); PX = px;
+    for (const d of xs.docs) if (!d.data.extend && !SETS[d.id] && Array.isArray(d.data.cards)) SETS[d.id] = {name: d.data.name, cur: 'USD', cards: d.data.cards.map(([num, name, , , fm]) => ({num, name, ...(fm & 8 ? {x: {'1st': null}} : {})}))};
+    await PPB_oldsets(SETS, [...Object.keys(owned), ...BUY.map(b => b.set || '')]);
+    for (const d of xs.docs) if (d.data.extend && SETS[d.id]) for (const [num, name] of d.data.cards || []) if (!SETS[d.id].cards.some(c => c.num === num)) SETS[d.id].cards.push({num, name});
+    for (const k in SETS) PXC.toUsd(SETS[k]); newest = lt.docs; applyNewest();
+    if (!FX && (CUR === 'CAD' || BUY.some(b => b.target > 0 && b.targetCur === 'CAD'))) await loadFx();
+    build(); render();
+  } catch (e){ if (String(e.message) !== 'auth') $('#main').innerHTML = '<p class="empty">Couldn’t load your prices. Reload the page to try again.</p>'; }
+})();
+})();
+</script>
+</body>
+</html>

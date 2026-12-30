@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="/see.js?v=933b8cc3b4"></script>
+<meta name="robots" content="noindex, nofollow">
+<title>Trade Counter · Pikadex</title>
+<link rel="stylesheet" href="/fonts/fonts.css?v=24ad62ef41">
+<!-- v36 Trade corner. Real binders only. Each person picks cards from their own real binder for a trade list (and can
+     offer every spare copy), and switches the list on for the people who can compare with them or for everyone who signs in. Others
+     see only those cards, with a rough value per card. Nobody sees the rest of anyone's binder or any total. Server: /api/trade. -->
+<style>
+:root{--ink:#18304a;--muted:#4f5f73;--glass:rgba(255,255,255,.8);--line:rgba(24,48,74,.16);--field:#fff;--accent:#2457d6;--bad:#b4233c;--ok:#11744a;--warn:#8a5a00;
+  --sky1:#bfe3f7;--sky2:#eef8f1;color-scheme:light}
+.dark{--ink:#e6edf7;--muted:#a9b8cc;--glass:rgba(16,24,40,.84);--line:rgba(255,255,255,.16);--field:#0b1322;--accent:#8db3ff;--bad:#ff8fa3;--ok:#5ee39a;--warn:#ffd27a;
+  --sky1:#0b1424;--sky2:#14202f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font:600 16px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2)) fixed;min-height:100vh}
+a{color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 14px 60px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+h1{font:700 28px/1.1 Fredoka,Nunito,sans-serif;margin:0;flex:1}
+h2{font:700 20px/1.2 Fredoka,Nunito,sans-serif;margin:0 0 10px}
+h3{font:700 18px/1.2 Fredoka,Nunito,sans-serif;margin:16px 0 8px}
+.back{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:20px}
+.tile{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+label{font-weight:700}
+input,select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:inherit;min-height:44px}
+input[type=checkbox],input[type=radio]{flex:none;min-height:0;width:20px;height:20px;padding:0;accent-color:var(--accent)}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:9px 16px;font:700 15px Nunito,sans-serif;cursor:pointer;min-height:44px}
+.btn:disabled{opacity:.5;cursor:default}
+.hint{color:var(--muted);font-size:15px;margin:4px 0 0}
+.msg{min-height:1.5em;margin:6px 0 0;font-weight:700}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 4px}
+.bar label{display:flex;gap:8px;align-items:center}
+.bar .grow{flex:1;min-width:180px}
+.bar .grow input{width:100%}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:8px 0;padding:8px 14px 12px}
+legend{font-weight:800;padding:0 6px}
+fieldset label{display:flex;gap:10px;align-items:center;padding:5px 0;font-weight:700}
+.state{display:inline-block;font-weight:800;padding:2px 12px;border-radius:999px;border:1px solid var(--line);background:var(--field)}
+.state.on{background:var(--ok);border-color:var(--ok);color:#fff}.dark .state.on{color:#0b1424}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:8px}
+.card{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:4px}
+.card img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px;background:rgba(127,127,127,.08)}
+.card .nm{font-weight:800;line-height:1.25}
+.card .sub{color:var(--muted);font-size:14px;line-height:1.3}
+.card .val{font-weight:800}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;font-weight:800;padding:0 8px;border-radius:999px;border:1px solid var(--line)}
+.tag.buy{background:var(--accent);border-color:var(--accent);color:#fff}.dark .tag.buy{color:#0b1424}
+.tag.need{background:var(--ok);border-color:var(--ok);color:#fff}.dark .tag.need{color:#0b1424}
+.tag.have{color:var(--muted)}
+.who{font-size:14px;color:var(--muted)}
+details.set{border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px;margin:8px 0}
+details.set summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center;gap:8px}
+details.set summary .n{color:var(--muted);font-weight:700}
+table{width:100%;border-collapse:collapse}
+td{padding:6px 6px;border-bottom:1px dashed var(--line);vertical-align:middle}
+td.r{text-align:right;white-space:nowrap}
+td img{width:40px;height:56px;object-fit:contain;border-radius:4px;display:block}
+.step{display:inline-flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:800 20px/1 Nunito,sans-serif;cursor:pointer}
+.step button:disabled{opacity:.35;cursor:default}
+.step output{min-width:3.2em;text-align:center;font-weight:800}
+tr.listed td{background:rgba(17,116,74,.08)}
+.more{margin-top:10px}
+.kinds{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.kinds a{padding:10px 18px;border-radius:999px;background:var(--glass);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;min-height:44px}
+.kinds a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff}.dark .kinds a[aria-current=page]{color:#0b1424}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){ .cols{grid-template-columns:1fr} }
+.side{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--field)}
+.side h3{margin:0 0 6px}
+.pick{max-height:420px;overflow:auto;margin-top:6px}
+.pick td{padding:4px 4px}
+.basket{margin:6px 0;padding:0;list-style:none}
+.basket li{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}.dark .btn.main{color:#0b1424}
+.offer{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--field)}
+.offer .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){ .offer .two{grid-template-columns:1fr} }
+.offer ul{margin:4px 0;padding-left:18px}
+.offer .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+/* v101: "are you sure?" on the page */
+#ask{margin:auto;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:18px;color:var(--ink);background:#fff!important}.dark #ask{background:#0f1a2c!important}
+#ask::backdrop{background:rgba(11,20,36,.7)}
+#ask h2{margin:0 0 10px}#ask ul{margin:4px 0;padding-left:18px}#ask .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#ask .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+@media (max-width:600px){ #ask .two{grid-template-columns:1fr} #ask .acts .btn{flex:1} }
+.fair{font-weight:800}
+/* v37.1 Trade counter look */
+.counter{display:block;position:relative;overflow:hidden;border-radius:22px;margin:0 0 16px;padding:18px 18px 54px;color:#fff;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,#e2384d,#c51d3a 55%,#8e1230);box-shadow:0 10px 30px rgba(142,18,48,.25)}
+.counter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:repeating-linear-gradient(90deg,#fff 0 28px,#f3d9de 28px 56px);border-top:4px solid #ffd23f}
+.counter .row{display:flex;align-items:center;gap:12px}
+.counter h1{flex:none;color:#fff;font-size:32px;text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.counter .tag-line{margin:6px 0 0;font-weight:800;font-size:17px;max-width:38em}
+.counter .back{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);color:#fff}
+.counter .lamp{width:16px;height:16px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 4px rgba(125,255,176,.25),0 0 18px #7dffb0;animation:lamp 2.4s ease-in-out infinite}
+@keyframes lamp{50%{box-shadow:0 0 0 7px rgba(125,255,176,.12),0 0 26px #7dffb0}}
+.counter .ball{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;opacity:.16;
+  background:linear-gradient(#fff 0 46%,#18304a 46% 54%,#fff 54%);border:10px solid #fff}
+.counter .ball::after{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#fff;border:8px solid #18304a}
+.kinds a{display:inline-flex;align-items:center;gap:6px;font-size:16px}
+.tile h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tile h2 .ico{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#e2384d,#8e1230);color:#fff;font-size:20px;flex:none}
+.window{border-top:5px solid #e2384d}
+.card{transition:transform .15s ease,box-shadow .15s ease}.card:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(24,48,74,.15)}
+.btn.main{background:linear-gradient(135deg,#e2384d,#b11a35);border-color:#b11a35;color:#fff}.dark .btn.main{color:#fff}
+.btn.main:not(:disabled):hover{filter:brightness(1.08)}
+.offer{border-left:5px solid #ffd23f}
+.offer.in{border-left-color:#e2384d}
+.offer .two>div{background:rgba(127,127,127,.06);border-radius:10px;padding:6px 10px}
+.see{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0 4px;font-weight:800}
+.see .beam{width:min(260px,40vw);height:10px;border-radius:5px;background:linear-gradient(90deg,#2457d6,#e2384d);transition:transform .4s ease;transform-origin:50% 50%}
+.see .pivot{display:block;width:0;height:0;margin:0 auto 2px;border:9px solid transparent;border-bottom:14px solid #ffd23f;border-top:0}
+.see .l{text-align:right}.see small{display:block;color:var(--muted);font-weight:700}
+.empty{display:flex;gap:12px;align-items:center;padding:10px 12px;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
+.empty b{color:var(--ink)}.empty .big{font-size:30px}
+/* the swap show */
+#swap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle,rgba(11,20,36,.88),rgba(11,20,36,.97));opacity:0;transition:opacity .25s}
+#swap.on{opacity:1}
+#swap .stage{position:relative;width:min(560px,92vw);height:300px}
+#swap .c{position:absolute;top:40px;width:150px;height:210px;border-radius:12px;background:#fff center/contain no-repeat;box-shadow:0 0 0 3px #fff,0 0 30px rgba(255,210,63,.8)}
+#swap .c.a{left:0;animation:swapA 1.6s cubic-bezier(.6,0,.3,1) .3s forwards}
+#swap .c.b{right:0;animation:swapB 1.6s cubic-bezier(.6,0,.3,1) .3s forwards}
+#swap .c .n{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;color:#fff;font:800 15px Nunito,sans-serif}
+@keyframes swapA{0%{transform:none}50%{transform:translate(calc(min(560px,92vw)/2 - 75px),-40px) rotateY(540deg) scale(.7)}100%{transform:translateX(calc(min(560px,92vw) - 150px)) rotateY(1080deg)}}
+@keyframes swapB{0%{transform:none}50%{transform:translate(calc(75px - min(560px,92vw)/2),40px) rotateY(-540deg) scale(.7)}100%{transform:translateX(calc(150px - min(560px,92vw))) rotateY(-1080deg)}}
+#swap .flash{position:absolute;left:50%;top:145px;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;opacity:0;animation:flash .7s ease-out 1.05s}
+@keyframes flash{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(30)}}
+#swap .who{position:absolute;bottom:0;width:150px;text-align:center;color:#ffd23f;font:800 15px Nunito,sans-serif}
+#swap .who.l{left:0}#swap .who.r{right:0}
+#swap .done{position:absolute;left:0;right:0;bottom:-70px;text-align:center;color:#fff;font:700 30px Fredoka,Nunito,sans-serif;opacity:0;animation:pop .5s ease 1.9s forwards}
+#swap .done small{display:block;font:700 15px Nunito,sans-serif;color:#cfe0ff}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+#swap .ok{position:absolute;left:50%;bottom:-130px;transform:translateX(-50%);opacity:0;animation:pop .4s ease 2.3s forwards}
+@media (prefers-reduced-motion:reduce){ #swap .c.a,#swap .c.b{animation:none} #swap .c.a{left:auto;right:0} #swap .c.b{right:auto;left:0}
+  #swap .flash{display:none} #swap .done,#swap .ok{animation:none;opacity:1} .counter .lamp{animation:none} .card:hover{transform:none} }
+@media (max-width:600px){ #swap .c{width:110px;height:154px} #swap .stage{height:260px}
+  @keyframes swapA{50%{transform:translate(calc(46vw - 55px),-40px) rotateY(540deg) scale(.7)}100%{transform:translateX(calc(92vw - 110px)) rotateY(1080deg)}}
+  @keyframes swapB{50%{transform:translate(calc(55px - 46vw),40px) rotateY(-540deg) scale(.7)}100%{transform:translateX(calc(110px - 92vw)) rotateY(-1080deg)}}
+  #swap .who{width:110px} .counter h1{font-size:26px} }
+@media (max-width:600px){ .hide-s{display:none} .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))} }
+/* v43 Trading booth: the binder's lake scenery behind frosted panels, as on
+   every other page, and a market booth up top: a scalloped striped awning, wooden posts, a hanging sign and a plank counter. */
+.tile,.kinds a,.back{backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1)}
+.tile{border-radius:22px;border-color:rgba(255,255,255,.45);box-shadow:0 10px 30px rgba(10,20,30,.18)}
+.dark .tile{border-color:rgba(255,255,255,.1)}
+.booth{display:block;position:relative;margin:0 0 18px;filter:drop-shadow(0 12px 22px rgba(10,20,30,.3))}
+.awning{position:relative;z-index:2;height:58px;border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(90deg,#e2384d 0 44px,#fff6e8 44px 88px);
+  -webkit-mask:radial-gradient(22px 15px at 22px 43px,#000 98%,transparent) 0 0/44px 100% repeat-x,linear-gradient(#000 0 43px,transparent 43px);
+  mask:radial-gradient(22px 15px at 22px 43px,#000 98%,transparent) 0 0/44px 100% repeat-x,linear-gradient(#000 0 43px,transparent 43px)}
+.awning::after{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:rgba(0,0,0,.14)}
+.booth-in{position:relative;margin:-14px 14px 0;padding:30px 26px 22px;border-radius:0 0 6px 6px;
+  background:linear-gradient(180deg,rgba(255,248,234,.9),rgba(255,240,214,.82));color:#3a2410;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+.dark .booth-in{background:linear-gradient(180deg,rgba(44,30,18,.9),rgba(30,20,12,.86));color:#ffe9c7}
+.post{position:absolute;top:-14px;bottom:-14px;width:14px;border-radius:4px;background:linear-gradient(90deg,#7a4a22,#b37a43 45%,#6b3d19)}
+.post.l{left:-14px}.post.r{right:-14px}
+.booth .back{grid-row:1;background:rgba(255,255,255,.6);border-color:rgba(58,36,16,.25);color:#3a2410}
+.dark .booth .back{background:rgba(255,255,255,.1);color:#ffe9c7;border-color:rgba(255,233,199,.25)}
+.sign{position:relative;justify-self:start;display:flex;align-items:center;gap:14px;padding:8px 20px;border-radius:12px;transform:rotate(-1.2deg);
+  background:linear-gradient(180deg,#c48a4f,#9a6331);box-shadow:inset 0 0 0 3px #6b3d19,inset 0 -6px 0 rgba(0,0,0,.15),0 6px 12px rgba(0,0,0,.2)}
+.sign h1{flex:none;color:#fff8e6;font-size:32px;text-shadow:0 2px 0 #6b3d19}
+.chain{position:absolute;top:-28px;width:3px;height:28px;background:repeating-linear-gradient(#8a8f99 0 5px,#c9ced6 5px 8px)}
+.chain.l{left:22%}.chain.r{right:22%}
+.open{display:inline-flex;align-items:center;gap:7px;padding:3px 10px 3px 7px;border-radius:999px;background:#163a24;color:#7dffb0;font:800 13px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.booth .lamp{width:11px;height:11px;border-radius:50%;background:#7dffb0;box-shadow:0 0 0 3px rgba(125,255,176,.25),0 0 12px #7dffb0;animation:lamp 2.4s ease-in-out infinite}
+.booth .tag-line{grid-column:1/-1;margin:2px 0 0;font-weight:800;font-size:17px;max-width:40em}
+.wares{position:absolute;right:26px;top:22px;display:flex;gap:6px}
+.wares i{display:block;width:34px;height:47px;border-radius:5px;border:2px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.25);transform:rotate(var(--r));
+  background:linear-gradient(135deg,var(--a),var(--b))}
+.wares i:nth-child(1){--r:-12deg;--a:#ffd84a;--b:#f08a24}.wares i:nth-child(2){--r:-5deg;--a:#5fc98a;--b:#1f8a5b;margin-top:-6px}
+.wares i:nth-child(3){--r:3deg;--a:#36b6e6;--b:#2457d6;margin-top:-9px}.wares i:nth-child(4){--r:9deg;--a:#a06bf0;--b:#6b3fd0;margin-top:-6px}.wares i:nth-child(5){--r:15deg;--a:#f06ab8;--b:#c51d6a}
+.plank{position:relative;height:22px;margin:0 2px;border-radius:6px;background:linear-gradient(180deg,#c48a4f,#8f5a2c 70%,#6b3d19);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 10px rgba(0,0,0,.25)}
+.plank::before{content:"";position:absolute;inset:7px 0 auto;height:2px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 120px,transparent 120px 220px)}
+.window{border-top:0;position:relative;padding-top:24px}
+.window::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#b37a43,#8f5a2c)}
+.kinds a{background:var(--glass)}
+@media (max-width:760px){ .wares{display:none} .booth-in{padding:26px 16px 18px;margin:-14px 10px 0} .sign{padding:6px 14px} .sign h1{font-size:24px} }
+@media (prefers-reduced-motion:reduce){ .booth .lamp{animation:none} }
+</style>
+<link rel="stylesheet" href="/glass.css?v=272103f734">
+<script src="/oldsets.js?v=8da66fa0c0"></script>
+<script src="/scrollkeep.js?v=be8606d0ed" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="booth"><div class="awning" aria-hidden="true"></div>
+    <div class="booth-in"><span class="post l" aria-hidden="true"></span><span class="post r" aria-hidden="true"></span>
+      <a class="back" href="/" aria-label="Back to the binder" title="Back to the binder">←</a>
+      <div class="sign"><span class="chain l" aria-hidden="true"></span><span class="chain r" aria-hidden="true"></span><h1>Trade Counter</h1><span class="open"><span class="lamp" aria-hidden="true"></span>Open</span></div>
+      <p class="tag-line">Step up to the booth! Hunt for the cards you’re missing, swap your doubles, and watch your new cards come across.</p>
+      <div class="wares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="plank" aria-hidden="true"></div></header>
+
+  <nav class="kinds" aria-label="Real or virtual cards"><a href="#real" id="k-real" aria-current="page">📒 Real cards</a><a href="#virtual" id="k-virt">✨ Virtual cards</a></nav>
+  <div id="realpane">
+  <section class="tile window" aria-labelledby="h-browse">
+    <h2 id="h-browse"><span class="ico" aria-hidden="true">🔍</span>What’s on the counter</h2>
+    <p class="hint">Real cards other collectors are ready to swap. Spot one you need? Tick “Only cards I don’t have yet” to find the gaps in your binder. Prices are rough, for one copy, so you can keep a swap fair.</p>
+    <div class="bar">
+      <label>From <select id="fwho"><option value="">Everyone</option></select></label>
+      <label>Set <select id="fset"><option value="">All sets</option></select></label>
+      <label>Sort <select id="fsort"><option value="val">Value, high to low</option><option value="set">Set and number</option><option value="name">Card name</option></select></label>
+    </div>
+    <div class="bar">
+      <label><input type="checkbox" id="fbuy"> Only cards on my Want list</label>
+      <label><input type="checkbox" id="fneed"> Only cards I don’t have yet</label>
+    </div>
+    <p class="msg" id="mbrowse" role="status" aria-live="polite"></p>
+    <div id="browse"></div>
+  </section>
+
+  <section class="tile" aria-labelledby="h-mine">
+    <h2 id="h-mine"><span class="ico" aria-hidden="true">🎒</span>My swap pile <span class="state" id="mystate">Closed</span></h2>
+    <p class="hint">Put the cards you’d part with on the counter. Nobody sees them until you open up. Even then, people see just those cards and a rough price, never the rest of your binder, your totals, Want list, sealed boxes, photos or virtual cards.</p>
+    <fieldset>
+      <legend>Who can see my swap pile</legend>
+      <label><input type="radio" name="who" value="off"> Nobody yet (closed)</label>
+      <label><input type="radio" name="who" value="share"> Just my binder buddies (people I let compare binders with me)</label>
+      <label><input type="radio" name="who" value="all"> Every collector who signs in</label>
+    </fieldset>
+    <p class="hint" id="sharehint"></p>
+    <label style="display:flex;gap:10px;align-items:center;margin:10px 0 4px"><input type="checkbox" id="spares"> Throw in all my doubles too (every copy past the first of a card and finish)</label>
+    <p class="msg" id="msave" role="status" aria-live="polite"></p>
+    <h3>Pick cards for the pile</h3>
+    <div class="bar">
+      <div class="grow"><label for="q" style="display:block">Find a card</label><input id="q" type="search" placeholder="Name or number" autocomplete="off"></div>
+      <label><input type="checkbox" id="onlylisted"> Only cards on my list</label>
+    </div>
+    <div id="mine"><p class="hint">Loading…</p></div>
+  </section>
+  </div>
+  <div id="virtpane" hidden>
+  <section class="tile window" aria-labelledby="h-vopen">
+    <h2 id="h-vopen"><span class="ico" aria-hidden="true">🏪</span>Open my trade window <span class="state" id="vstate">Closed</span></h2>
+    <p class="hint">Virtual cards really change hands at this counter. Send an offer, and the moment the other trainer accepts, the cards, PSA slabs and game money fly across to their new binders. Nothing moves until both of you agree. People can peek at your virtual cards and slabs, but never your game money.</p>
+    <fieldset id="vwho">
+      <legend>Who can peek at my Virtual Collections and send me offers</legend>
+      <label><input type="radio" name="vwho" value="off"> Nobody yet (window closed)</label>
+      <label><input type="radio" name="vwho" value="share"> Just my binder buddies (people I let compare binders with me)</label>
+      <label><input type="radio" name="vwho" value="all"> Every collector who signs in</label>
+    </fieldset>
+    <p class="msg" id="mvwho" role="status" aria-live="polite"></p>
+  </section>
+  <section class="tile window" aria-labelledby="h-offers">
+    <h2 id="h-offers"><span class="ico" aria-hidden="true">📬</span>Trade inbox</h2>
+    <div id="offers"><p class="hint">Loading…</p></div>
+  </section>
+  <section class="tile window" aria-labelledby="h-make">
+    <h2 id="h-make"><span class="ico" aria-hidden="true">🤝</span>Build a trade</h2>
+    <div class="bar"><label>Trading with <select id="vto"></select></label></div>
+    <div id="maker"></div>
+  </section>
+  </div>
+</div>
+<script src="/trade-virtual.js?v=39d2fba470" defer></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ME = window.PPB_ME || {id: '', name: '', role: ''};
+const LSK = k => { const u = ME.id; return u && u !== 'owner' ? 'u.' + u + '.' + k : k; };
+const prefs = (() => { try { return JSON.parse(localStorage.getItem(LSK('ppb-prefs')) || '{}'); } catch { return {}; } })();
+document.documentElement.classList.toggle('dark', document.documentElement.dataset.theme === 'dark');
+// the binder's own currency choice and Hide $ switch
+const FXR = prefs.cur === 'CAD' && prefs.fx && prefs.fx.rate > 0 ? prefs.fx.rate : 0;
+const money = v => v == null ? 'no price yet' : prefs.hide ? (FXR ? 'CA$ ••' : '$ ••') : '~' + (FXR ? 'CA$' + (v * FXR).toFixed(2) : 'US$' + v.toFixed(2));
+const FIN = {R:'Regular',H:'Holo',RH:'Reverse holo',PB:'Poké Ball',MB:'Master Ball',ES:'Energy',FB:'Friend Ball',LB:'Love Ball',QB:'Quick Ball',DB:'Dusk Ball',TR:'Rocket','1st':'1st Edition'};
+const say = (el, text, ok) => { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'bad'); };
+async function call(method, path, body){
+  const r = await fetch(path, {method, credentials: 'same-origin', cache: 'no-store', headers: {'Content-Type': 'application/json', 'X-Req': '1'}, body: body ? JSON.stringify(body) : undefined});
+  if (r.status === 401){ location.href = '/'; throw new Error('signed out'); }
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) throw Object.assign(new Error(j.detail || j.error || 'http ' + r.status), {code: j.error});
+  return j;
+}
+let SETS = {};
+const setsP = fetch('/sets.json', {credentials: 'same-origin'}).then(r => r.json()).then(j => { SETS = j.sets || {}; }).catch(() => {});
+const cardOf = (s, n) => { const S = SETS[s]; return S && S.cards ? S.cards.find(c => +c.num === +n) : null; };
+const setName = s => SETS[s] ? SETS[s].name : s;
+const cardName = (s, n) => { const c = cardOf(s, n); return c ? c.name : '#' + n; };
+const art = (s, n) => { const S = SETS[s]; if (S && S.img) return S.img[n] ? `/timg/${S.img[n].split('/').map(encodeURIComponent).join('/')}/low.webp` : ''; return `/art/${encodeURIComponent(s)}/${n}?s=small&v=3`; };
+const img = (s, n) => { const u = art(s, n); return u ? `<img src="${esc(u)}" alt="" loading="lazy" decoding="async" data-err="hide">` : '<img alt="">'; };
+
+/* ---------- browse ---------- */
+let B = null, SHOWN = 60;
+async function loadBrowse(){
+  try { B = await call('GET', '/api/trade'); } catch { B = null; say($('#mbrowse'), 'Couldn’t load the trade lists just now. Reload to try again.'); return; }
+  const sets = new Set(); for (const p of B.people) for (const c of p.cards) sets.add(c.set);
+  await setsP; await PPB_oldsets(SETS, sets);
+  $('#fwho').innerHTML = '<option value="">Everyone</option>' + B.people.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');
+  $('#fset').innerHTML = '<option value="">All sets</option>' + [...sets].sort((a, b) => setName(a).localeCompare(setName(b))).map(s => `<option value="${esc(s)}">${esc(setName(s))}</option>`).join('');
+  drawBrowse();
+}
+function drawBrowse(){
+  if (!B) return;
+  if (!B.people.length){ $('#browse').innerHTML = '<div class="empty"><span class="big" aria-hidden="true">🪧</span><span><b>The counter’s quiet right now.</b><br>Nobody has opened their swap pile to you yet. When they do, their cards land here.</span></div>'; return; }
+  const who = $('#fwho').value, set = $('#fset').value, onlyBuy = $('#fbuy').checked, onlyNeed = $('#fneed').checked, sort = $('#fsort').value;
+  let list = [];
+  for (const p of B.people) if (!who || p.id === who) for (const c of p.cards) if ((!set || c.set === set) && (!onlyBuy || c.buy) && (!onlyNeed || !c.mine)) list.push({...c, who: p.name});
+  const name = c => cardName(c.set, c.num);
+  list.sort(sort === 'val' ? (a, b) => (b.usd ?? -1) - (a.usd ?? -1) || a.num - b.num
+    : sort === 'name' ? (a, b) => name(a).localeCompare(name(b)) || a.num - b.num
+    : (a, b) => setName(a.set).localeCompare(setName(b.set)) || a.num - b.num);
+  const shown = list.slice(0, SHOWN);
+  $('#mbrowse').textContent = ''; $('#mbrowse').className = 'msg';
+  $('#browse').innerHTML = !list.length ? '<div class="empty"><span class="big" aria-hidden="true">🤷</span><span>No cards match. Try fewer filters.</span></div>'
+    : `<p class="hint">${list.length} card${list.length === 1 ? '' : 's'}${list.length > shown.length ? `, showing the first ${shown.length}` : ''}.</p>
+      <div class="grid">${shown.map(c => `<div class="card">${img(c.set, c.num)}
+        <div class="nm">${esc(name(c))}</div>
+        <div class="sub">${esc(setName(c.set))} #${c.num} · ${esc(FIN[c.f] || c.f)}${c.n > 1 ? ` · ${c.n} copies` : ''}</div>
+        <div class="val">${esc(money(c.usd))}</div>
+        <div class="tags">${c.buy ? '<span class="tag buy">On my Want list</span>' : ''}${!c.mine && c.collect ? '<span class="tag need">I need this</span>' : ''}${c.mine ? `<span class="tag have">I have ${c.mine}</span>` : ''}</div>
+        <div class="who">${esc(c.who)}${c.spare ? ' · a spare' : ''}</div></div>`).join('')}</div>
+      ${list.length > shown.length ? '<div class="more"><button class="btn" id="showmore">Show more</button></div>' : ''}
+      <p class="hint">Found a keeper? Make the deal in person or by message, then swap the real cards. “I need this” means you collect that set and have no copy of the card. Values: newest TCGplayer market price where the binder has one, else the 29 Nov price.</p>`;
+}
+for (const id of ['#fwho', '#fset', '#fsort', '#fbuy', '#fneed']) $(id).addEventListener('change', () => { SHOWN = 60; drawBrowse(); });
+$('#browse').addEventListener('click', e => { if (e.target.id === 'showmore'){ SHOWN += 60; drawBrowse(); } });
+
+/* ---------- my list ---------- */
+let M = null, timer = 0, ver = 0;
+function drawState(){
+  const who = M.on ? M.who : 'off';
+  for (const r of document.querySelectorAll('input[name=who]')) r.checked = r.value === who;
+  $('#spares').checked = M.spares;
+  const st = $('#mystate'); st.textContent = M.on ? 'Open' : 'Closed'; st.className = 'state' + (M.on ? ' on' : '');
+  $('#sharehint').innerHTML = who === 'share' ? 'You choose who can compare with you on <a href="/compare">Compare binders</a>.' : who === 'all' ? 'Anyone with an account on this binder can see your trade list.' : '';
+}
+function rowsFor(s){
+  const q = $('#q').value.trim().toLowerCase(), only = $('#onlylisted').checked, rows = [];
+  const nums = Object.keys(M.owned[s]).map(Number).sort((a, b) => a - b);
+  for (const n of nums) for (const f in M.owned[s][n]){ const have = M.owned[s][n][f], k = `${s}|${n}|${f}`, v = M.items[k] || 0, nm = cardName(s, n);
+    if (only && !v) continue; if (q && !nm.toLowerCase().includes(q) && String(n) !== q && '#' + n !== q) continue;
+    rows.push(`<tr class="${v ? 'listed' : ''}"><td class="hide-s">${img(s, n)}</td><td><b>${esc(nm)}</b><br><span class="hint" style="margin:0">#${n} · ${esc(FIN[f] || f)} · I have ${have} · ${esc(money(M.usd[k]))}</span></td>
+      <td class="r"><span class="step" role="group" aria-label="Copies of ${esc(nm)} (${esc(FIN[f] || f)}) for trade"><button data-k="${esc(k)}" data-d="-1" aria-label="One fewer ${esc(nm)} for trade" ${v ? '' : 'disabled'}>−</button><output>${v} of ${have}</output><button data-k="${esc(k)}" data-d="1" aria-label="One more ${esc(nm)} for trade" ${v < have ? '' : 'disabled'}>+</button></span></td></tr>`); }
+  return rows;
+}
+const openSets = new Set();
+function drawMine(){
+  if (!M) return;
+  const codes = Object.keys(M.owned).sort((a, b) => setName(a).localeCompare(setName(b)));
+  if (!codes.length){ $('#mine').innerHTML = '<div class="empty"><span class="big" aria-hidden="true">📒</span><span>Your real binder is empty so far. Add cards on the Binder page, then come back to build your pile.</span></div>'; return; }
+  const filtering = $('#q').value.trim() || $('#onlylisted').checked, out = [];
+  for (const s of codes){ const rows = rowsFor(s); if (!rows.length) continue;
+    const listed = Object.keys(M.items).filter(k => k.startsWith(s + '|')).reduce((t, k) => t + M.items[k], 0);
+    out.push(`<details class="set" data-set="${esc(s)}"${filtering || openSets.has(s) ? ' open' : ''}><summary>${esc(setName(s))} <span class="n">${listed ? listed + ' on my list' : ''}</span></summary><table><tbody>${rows.join('')}</tbody></table></details>`); }
+  $('#mine').innerHTML = out.length ? out.join('') : '<p class="hint">No cards match.</p>';
+}
+async function loadMine(){
+  try { M = await call('GET', '/api/trade/mine'); } catch { $('#mine').innerHTML = '<p class="hint">Couldn’t load your binder just now. Reload to try again.</p>'; return; }
+  await PPB_oldsets(SETS, Object.keys(M.owned || {})); drawState(); drawMine();
+}
+function save(now){
+  clearTimeout(timer); say($('#msave'), 'Saving…', true); const v = ++ver;
+  timer = setTimeout(async () => {
+    try { const j = await call('POST', '/api/trade/mine', {on: M.on, who: M.who, spares: M.spares, items: M.items});
+      if (v !== ver) return;   // a newer change is on its way
+      say($('#msave'), j.on ? `Saved! ${j.offering} card${j.offering === 1 ? ' is' : 's are'} on the counter.` : 'Saved. Your swap pile is closed, so nobody sees it.', true); }
+    catch { if (v === ver) say($('#msave'), 'Couldn’t save just now. Try again in a moment.'); }
+  }, now ? 0 : 700);
+}
+document.querySelector('fieldset').addEventListener('change', e => { if (e.target.name !== 'who' || !M) return;
+  M.on = e.target.value !== 'off'; if (M.on) M.who = e.target.value; drawState(); save(true); });
+$('#spares').addEventListener('change', e => { if (!M) return; M.spares = e.target.checked; save(true); });
+$('#mine').addEventListener('toggle', e => { const d = e.target; if (d.dataset && d.dataset.set) d.open ? openSets.add(d.dataset.set) : openSets.delete(d.dataset.set); }, true);
+$('#mine').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b || !M) return;
+  const k = b.dataset.k, [s, n, f] = k.split('|'), have = ((M.owned[s] || {})[n] || {})[f] || 0;
+  const v = Math.max(0, Math.min(have, (M.items[k] || 0) + +b.dataset.d)); if (v) M.items[k] = v; else delete M.items[k];
+  const row = b.closest('tr'); row.classList.toggle('listed', !!v); row.querySelector('output').textContent = `${v} of ${have}`;
+  const [minus, plus] = row.querySelectorAll('button'); minus.disabled = !v; plus.disabled = v >= have;
+  const det = b.closest('details'), listed = Object.keys(M.items).filter(x => x.startsWith(s + '|')).reduce((t, x) => t + M.items[x], 0);
+  det.querySelector('summary .n').textContent = listed ? listed + ' on my list' : '';
+  save(false); });
+let qt = 0; $('#q').addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(drawMine, 200); });
+$('#onlylisted').addEventListener('change', drawMine);
+setsP.then(() => { loadBrowse(); loadMine(); });
+})();
+</script>
+</body>
+</html>
